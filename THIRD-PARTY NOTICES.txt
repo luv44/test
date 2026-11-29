@@ -1,0 +1,70 @@
+BLIZMATT AI VIDEO SKILL (INDIA EDITION) — THIRD-PARTY NOTICES
+Version 1.0 · 20 November 2026 · Made by Blizmatt
+
+The Blizmatt AI Video Skill is © 2026 Blizmatt and is licensed to you under LICENSE.txt. It includes, or downloads
+when you ask it to, the third-party parts listed below. Each part keeps its own licence, and nothing in LICENSE.txt
+takes away the rights those licences give you for that part.
+
+
+A. INCLUDED IN THIS PACKAGE
+
+1. Fonts (blizmatt/fonts and blizmatt/fonts/extra)
+   Licence: SIL Open Font License 1.1. The full licence text and each font's copyright line are in
+   blizmatt/fonts/OFL-NOTICE.txt.
+   Inter, Figtree, Instrument Serif, Playfair Display, Space Grotesk, JetBrains Mono, IBM Plex Mono, Anton,
+   Barlow Condensed, Nunito, VT323, Noto Sans Devanagari and Archivo.
+   You may use them in your videos, including commercially. The fonts may not be sold on their own.
+
+2. Map data (blizmatt/styles/map-story/assets/map-data.json)
+   Country and state shapes and names come from Natural Earth (naturalearthdata.com), which is in the public
+   domain. Blizmatt simplified and converted them. India's boundary is drawn as it appears on the official map of
+   India, using Natural Earth's disputed-area data.
+
+3. Hero silhouettes (blizmatt/styles/filmy-poster/assets/heroes)
+   Blizmatt rendered these images in Blender from the MakeHuman / MPFB system assets (makehumancommunity.org).
+   Those assets are CC0 1.0 (public domain). The rendered images are part of the Product.
+
+4. Sound effects (blizmatt/audio/sfx/cc0)
+   Public-domain recordings (CC0 1.0), found through Openverse (openverse.org) and mostly from Freesound. The source
+   page and creator of each file are listed in blizmatt/audio/sfx/cc0/credits.json. You may use them freely,
+   including commercially, and no credit is required.
+   The Product's own code generates all the other sound effects and all the music. These are original to Blizmatt,
+   and you may use them in your videos under LICENSE.txt, section 2.
+
+
+B. INSTALLED OR DOWNLOADED BY YOU (NOT INCLUDED IN THIS PACKAGE)
+
+5. npm packages, installed into blizmatt/node_modules by "npm install":
+   - Playwright 1.63.0 (Microsoft): Apache License 2.0
+   - three.js 0.186.1: MIT License
+   Their licence files are in blizmatt/node_modules/<package>/ after installation.
+
+6. Chromium headless shell, downloaded by "npm run browser" (through Playwright).
+   Chromium is open source (a BSD-style licence plus the licences of its components). Its notices come with the
+   download.
+
+7. ffmpeg, installed by you with your system's package manager (winget, Homebrew or apt).
+   Licensed under the LGPL 2.1 or later, or the GPL 2.0 or later, depending on the build. The Product only runs it
+   as a separate program.
+
+8. For the optional 3D Story style only. "blz blender setup" asks before it downloads anything, and keeps all of it in
+   one folder outside this workspace (Blizmatt in your user data folder, or the folder set in BLIZMATT_DATA).
+   - Blender 4.5 LTS (Blender Foundation, blender.org): GNU General Public License.
+   - The MPFB add-on (MakeHuman Community, from Blender's extensions platform): GNU General Public License.
+   - The MakeHuman asset packs from makehumancommunity.org: the system assets (skins, hair, eyes, clothes), shoes01
+     and faceunits01 (facial expression targets): CC0 1.0 (public domain).
+   - Textures and a sky from Poly Haven (polyhaven.com): CC0 1.0 (public domain), no credit required.
+   The GPL covers those programs. It does not cover the pictures and videos you make with them.
+
+9. Online services you choose to use, each with your own account and under its own terms:
+   - ElevenLabs: voices and speech-to-text.
+   - Google Fonts: extra fonts, under the OFL 1.1 or the Apache License 2.0.
+   - Openverse: more CC0 sound effects. Their sources are saved to credits.json.
+
+
+C. NAMES AND TRADEMARKS
+   Platform, product and brand names that appear in the guides (for example Instagram, YouTube, TikTok, ElevenLabs,
+   Claude, Blender) belong to their owners. They are used only to describe compatibility. The styles are original
+   designs and do not copy any brand's logo, app or user interface.
+
+Questions: contact@blizmatt.com

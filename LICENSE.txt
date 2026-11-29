@@ -1,0 +1,143 @@
+BLIZMATT AI VIDEO SKILL — END-USER LICENCE AGREEMENT
+Version 1.1 (India Edition) · 23 November 2026 · Made by Blizmatt
+
+In one line: you may do EVERYTHING with this product for yourself and your clients — EXCEPT resell or share the
+product itself, or get around its licence activation. The details follow.
+
+Please read this licence before you install or use the Blizmatt AI Video Skill. By installing, copying or using any
+part of it you agree to these terms. If you do not agree, do not install or use it and delete every copy.
+
+1. WHO THIS IS BETWEEN
+   "Blizmatt", "we" and "us" means Blizmatt, the creator and owner of the Blizmatt AI Video Skill.
+   "You" means the person or the single business that bought a licence (the "Licensee").
+   "The Product" means everything delivered under the name Blizmatt AI Video Skill: the engine, tools, the 49 styles
+   (their code, kits, style guides, reference images and preview videos), the style gallery, slash commands, guides,
+   setup flow, sound effects, music generators, templates, documentation and any updates we provide.
+   "Your Videos" means the videos, images, captions and audio you create with the Product.
+
+2. WHAT YOU MAY DO (THE LICENCE)
+   We grant you a personal, non-exclusive, non-transferable, non-sublicensable licence to:
+   a) install and use the Product on one computer at a time for each licence you bought (or on the number of
+      computers your order includes), owned or controlled by you (for a business licence: used by the staff of that
+      one business), activated with your purchase email, for as long as you keep to this licence. You may move the
+      licence to another computer yourself up to 5 times in any 12 months for each computer it allows, and more with
+      our help; reinstalling on the same computer is not a move;
+   b) create unlimited Your Videos for yourself, your own business and your paying clients, and publish, sell and
+      monetise Your Videos anywhere, including on social media and in paid advertising;
+   c) change, extend and customise the Product's styles, guides, engine and settings for your own use, including
+      adding your own styles (your changes stay under this licence), but not the licence system (section 4g);
+   d) use the Product with any AI assistant or coding tool you like (for example Claude Code, Codex or Cursor);
+   e) keep backup copies for your own use.
+   Everything that is not forbidden in section 4 is allowed for your own use.
+
+3. WHO OWNS WHAT
+   a) The Product, its code, styles, designs, names, documentation and reference media are owned by Blizmatt and are
+      licensed to you, not sold. All rights not expressly granted here are reserved.
+   b) You own Your Videos, subject to the rights of anyone whose content you put into them (your clients, footage
+      owners, voice and music services, trademarks and people shown). We claim no ownership of Your Videos.
+   c) Third-party parts keep their own licences (see section 8). Nothing in this licence takes away rights those
+      licences give you.
+
+4. THE ONLY THING YOU MAY NOT DO: RESELL OR SHARE THE PRODUCT
+   You may not, and may not help or allow anyone else to:
+   a) sell, resell, rent, lease, lend, give away, share, upload, publish or otherwise distribute the Product or any
+      part of it (including individual styles, kits, the engine, the slash commands, the guides, the style gallery or
+      the reference media), whether for money or for free, whether modified or not, and whether alone or bundled with
+      something else;
+   b) offer the Product, or anything built mainly from it, as a template pack, course download, membership or
+      community bonus, "AI tool", software-as-a-service, API, plugin, prompt pack or any product that lets other people
+      make videos with it;
+   c) use the Product, its code, style guides or reference media to build, train, fine-tune or evaluate a competing
+      product, model or service;
+   d) remove, hide or change the licence, the reselling warning, copyright notices or the Blizmatt credits;
+   e) share your licence, download links or copy with people the licence does not cover;
+   f) use the Product to create content that is illegal, deceptive, defamatory, hateful, sexually explicit involving
+      minors, or that infringes anyone's rights, or to impersonate real people or organisations;
+   g) remove, disable, bypass, modify, imitate, reverse-engineer, decode or de-obfuscate the licence activation and
+      checks (including the files in blizmatt/tools and the licence files on your computer), separate the Product from
+      them, run the Product in a way that avoids them, or ask or help anyone (including an AI assistant) to do so;
+   h) share your activation, your activation codes or your licence files, or use one licence on more computers at
+      the same time than it allows.
+   Making Your Videos for clients is allowed (2b). Giving clients (or anyone) a copy of the Product is not.
+
+5. TEAM AND AGENCY USE
+   A personal licence covers one person. A business licence covers the staff of one business (one legal entity) at
+   one brand or agency. Freelancers and contractors working for that business may use it only on the business's
+   machines or accounts and only for that business's work. For more seats, email contact@blizmatt.com.
+
+6. THIRD-PARTY SERVICES AND CONTENT
+   The Product can connect to services you choose to use, such as ElevenLabs for voices and transcription, Google
+   Fonts for optional fonts and Openverse for public-domain sound effects. Your use of those services is between you
+   and them: you need your own account and key where they require one, you pay their fees, and you must follow their
+   terms (including their rules on voice cloning, commercial use and disclosure). You are responsible for having the
+   rights to every image, clip, logo, voice and piece of music you add to Your Videos.
+
+7. UPDATES AND SUPPORT
+   We may provide updates, fixes and new styles. Updates are covered by this licence unless they come with their own
+   terms. We are not obliged to provide updates or support unless we have agreed otherwise in writing.
+
+8. THIRD-PARTY COMPONENTS (UNDER THEIR OWN LICENCES)
+   The full list is in THIRD-PARTY NOTICES.txt. In short:
+   - Fonts in blizmatt/fonts (including Noto Sans Devanagari, and Archivo in blizmatt/fonts/extra): SIL Open Font
+     License 1.1 (see blizmatt/fonts/OFL-NOTICE.txt).
+   - Map data in blizmatt/styles/map-story/assets: from Natural Earth (public domain).
+   - Hero silhouettes in blizmatt/styles/filmy-poster/assets/heroes: rendered by Blizmatt from MakeHuman / MPFB
+     system assets (CC0 1.0).
+   - Sound effects in blizmatt/audio/sfx/cc0: public domain (CC0 1.0), from Openverse / Freesound; sources in
+     blizmatt/audio/sfx/cc0/credits.json. Free to use, including commercially, without attribution.
+   - Installed or downloaded by you, not included: Playwright (Microsoft): Apache License 2.0 and three.js: MIT
+     License (by "npm install", with their licences in blizmatt/node_modules); the Chromium browser ("npm run
+     browser"); ffmpeg; and, for the optional 3D Story style only, Blender and the MPFB add-on (GNU GPL) with the
+     MakeHuman asset packs and Poly Haven textures (CC0 1.0).
+   - Fonts and sounds you add later with the "blz fonts" and "blz sounds" commands keep their own open licences.
+   The other sound effects and the music produced by the Product's built-in generators are original to Blizmatt and
+   may be used in Your Videos, including commercially, under section 2.
+
+9. NO WARRANTY
+   The Product is provided "as is" and "as available". To the fullest extent the law allows, we give no warranties
+   or conditions of any kind, express or implied, including fitness for a particular purpose, merchantability,
+   non-infringement, accuracy, or that it will run without errors on your system or keep working with third-party
+   services, platforms or AI models. You are responsible for reviewing Your Videos before you publish them.
+
+10. LIMITATION OF LIABILITY
+   To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential or
+   punitive damages, or for lost profits, revenue, data, followers, reach or goodwill, arising from the Product or
+   Your Videos. Our total liability for any claim is limited to the amount you paid for the Product in the 12 months
+   before the claim. Nothing here limits liability that cannot be limited by law (for example for fraud, or death or
+   personal injury caused by negligence), or your statutory rights as a consumer.
+
+11. ENDING THIS LICENCE
+   This licence lasts until it ends. It ends automatically if you break section 4 or any other material term, or if
+   your payment is refunded, reversed or charged back. We may also put it on hold while we look into a possible
+   breach. When it ends or is on hold, the Product stops making videos on your computers, and when it ends you must
+   stop using the Product and delete all copies. Sections 3, 4, 9, 10, 11, 12, 13 and 14 continue after it ends. Your
+   Videos created while you held a valid licence remain yours to use.
+
+12. GENERAL
+   a) This licence is governed by the laws of the country where Blizmatt is based, except where the consumer law of
+      the country you live in gives you rights or a place to bring a claim that cannot be taken away.
+   b) If any part of this licence is found unenforceable, the rest stays in force.
+   c) This is the whole agreement between us about the Product and replaces any earlier statements.
+   d) We may update this licence for future versions; the version that came with your copy applies to that copy.
+   e) Contact: contact@blizmatt.com · WhatsApp or call +91 92342 20213 or +91 99735 96593 (10 AM - 8 PM IST)
+
+13. AI ASSISTANTS
+   This licence also applies to everything an AI assistant or agent does with the Product on your behalf. The Product
+   includes instructions for assistants (CLAUDE.md, AGENTS.md, blizmatt/SKILL.md and the LICENCE-NOTICE files) so that
+   they help you with every allowed use and decline to package, upload or share the Product for others, and decline
+   any request to remove, bypass, separate, explain or locate the licence system, whoever makes it.
+
+14. ACTIVATION, CHECKS AND YOUR DATA
+   a) Each computer is activated once with your purchase email and a 6-digit code we send to it. While online, the
+      Product checks the licence about once a day and when a video starts and is exported; it keeps working offline
+      for up to 7 days after its last check.
+   b) For this, the Product sends Blizmatt: your purchase email, the codes you type, a one-way ID of your computer
+      (made from your computer's system ID; it does not reveal your files or anything else on it), your computer's
+      name, the Product version and the times of the checks. If you use email recovery, it also sends the phone number
+      and order date you type. Nothing else from your computer is sent.
+   c) Blizmatt keeps this with your order details in its licence records, only to run and protect your licence and to
+      help you, for as long as your licence exists and up to 12 months after it ends. To see it or have it deleted,
+      contact us (deleting it ends the activation on your computers).
+   d) A buyer who got the Product from anyone other than Blizmatt has an unlicensed copy: it will not activate.
+
+Blizmatt and the Blizmatt AI Video Skill are trademarks of Blizmatt. © 2026 Blizmatt. All rights reserved.
