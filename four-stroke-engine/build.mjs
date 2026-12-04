@@ -29,7 +29,12 @@ const pinAt = (deg) => {
   return [R * Math.sin(t), 0, R * Math.cos(t)];
 };
 
-const P = k.fitProjection(k.boxCorners({ x: -46, y: -30, w: 92, d: 60 }, -30, 80), W, H, { pad: 22, azimuth: 40 });
+const P = k.fitProjection(
+  [...k.boxCorners({ x: -40, y: -24, w: 80, d: 48 }, -30, 72), ...k.boxCorners({ x: -36, y: -10, w: 74, d: 20 }, 40, 72)],
+  W,
+  H,
+  { pad: 12, azimuth: 40 },
+);
 const at = (point) => k.iso(point, P);
 const S = (paths, style) => k.solidSvg(paths, style);
 const D = (points, style) => k.dotsSvg(points, style);
@@ -79,16 +84,16 @@ const valve = (x) =>
 
 // ---- Pins: numbered parts, placed on the drawing ----
 const PARTS = [
-  ["Spark plug", "ignites the mixture near the top", [0, 0, Z_TOP + 12]],
-  ["Cylinder head", "closes the top; holds the valves and plug", [14, -20, 58]],
-  ["Intake valve", "opens to let the air-fuel mixture in", [-6, 0, 50]],
-  ["Exhaust valve", "opens to let burnt gas out", [6, 0, 50]],
-  ["Piston", "slides up and down inside the cylinder", [12, 0, 48]],
-  ["Connecting rod", "links the piston to the crankshaft", [0, 0, 30]],
-  ["Crankshaft", "turns up-down motion into rotation", [0, 0, 0]],
-  ["Cylinder wall", "guides the piston and seals the chamber", [-16, 0, 36]],
-  ["Intake port", "the mixture arrives from the intake pipe", [-26, 0, 60]],
-  ["Exhaust port", "burnt gas leaves toward the exhaust", [24, 0, 60]],
+  ["Spark plug", "ignites the mixture near the top", [0, 0, Z_TOP + 16]],
+  ["Cylinder head", "closes the top; holds the valves and plug", [16, 16, 62]],
+  ["Intake valve", "opens to let the air-fuel mixture in", [-6, 8, 51]],
+  ["Exhaust valve", "opens to let burnt gas out", [6, -8, 51]],
+  ["Piston", "slides up and down inside the cylinder", [14, 0, 40]],
+  ["Connecting rod", "links the piston to the crankshaft", [0, -4, 22]],
+  ["Crankshaft", "turns up-down motion into rotation", [-8, 14, -6]],
+  ["Cylinder wall", "guides the piston and seals the chamber", [-16, -8, 44]],
+  ["Intake port", "the mixture arrives from the intake pipe", [-30, 0, 62]],
+  ["Exhaust port", "burnt gas leaves toward the exhaust", [30, 0, 62]],
 ];
 const pins = PARTS.map(([, , point], index) => {
   const [x, y] = at(point);
@@ -143,8 +148,8 @@ const live = readFileSync(join(HERE, "engine.js"), "utf8");
 const css = `
 <style>
 .eng-glow{fill:url(#eng-glowgrad)}
-.eng-rod{fill:none;stroke:var(--anatomy-strong);stroke-width:2.6;stroke-linecap:round}
-.eng-crank{fill:none;stroke:var(--anatomy-muted);stroke-width:5;stroke-linecap:round}
+.eng-rod{fill:none;stroke:var(--anatomy-strong);stroke-width:4;stroke-linecap:round}
+.eng-crank{fill:none;stroke:var(--anatomy-text);stroke-width:7;stroke-linecap:round}
 .eng-pinhead{fill:var(--anatomy-strong)}
 .eng-spark{fill:#ffd27a}
 .eng-flow{fill:var(--anatomy-strong)}
