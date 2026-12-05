@@ -64,6 +64,8 @@ var _wall_run_left: float = 0.0
 var _wall_cooldown: float = 0.0
 var _no_wall_time: float = 0.0
 var _safe_timer: float = 0.0
+var _preview_tick: int = 0
+var _preview_dirty: bool = true
 
 var _visual: Node3D
 var _tether_mesh: MeshInstance3D
@@ -262,10 +264,17 @@ func _record_safe_position(delta: float) -> void:
 # ---------------------------------------------------------------- tether
 
 func _update_preview() -> void:
-	preview_valid = false
 	if city == null or cam == null:
+		preview_valid = false
 		_marker.visible = false
 		return
+	# The anchor search is brute force over the city: refresh at 30 Hz (every 4th tick at 120 Hz).
+	_preview_tick += 1
+	if _preview_tick % 4 != 0 and not _preview_dirty:
+		_refresh_marker()
+		return
+	_preview_dirty = false
+	preview_valid = false
 	var aim: Vector3 = -cam.global_transform.basis.z
 	aim = Vector3(aim.x, maxf(aim.y, 0.35), aim.z).normalized()
 	var origin: Vector3 = global_position + Vector3.UP * 1.0
@@ -283,9 +292,18 @@ func _update_preview() -> void:
 			preview_point = p
 			preview_valid = true
 			break
-	_marker.visible = preview_valid and state != State.SWING
-	if _marker.visible:
-		_marker.global_position = preview_point
+	_refresh_marker()
+
+
+## Orb at the pivot: shows the ready anchor, and stays on it while swinging.
+func _refresh_marker() -> void:
+	if state == State.SWING:
+		_marker.visible = true
+		_marker.global_position = anchor
+	else:
+		_marker.visible = preview_valid
+		if preview_valid:
+			_marker.global_position = preview_point
 
 
 func _handle_tether_input() -> void:
@@ -299,6 +317,7 @@ func _handle_tether_input() -> void:
 
 
 func _attach(point: Vector3) -> void:
+	_preview_dirty = true
 	anchor = point
 	rope_len = SwingMath.rope_length_for(_hand_position().distance_to(point))
 	if is_on_floor():
@@ -416,7 +435,9 @@ func _try_wall_states() -> void:
 		_enter(State.CLIMB)
 		return
 	var hv: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
-	if _wall_cooldown <= 0.0 and _wall_run_left > 0.0 and hv.length() >= wall_run_min_speed and _wish_dir().length() > 0.2:
+	# shallow approach only: a head-on hit must not fling the player sideways along the wall
+	var shallow: bool = hv.length() > 0.01 and absf(hv.normalized().dot(n)) < 0.75
+	if shallow and _wall_cooldown <= 0.0 and _wall_run_left > 0.0 and hv.length() >= wall_run_min_speed and _wish_dir().length() > 0.2:
 		_wall_normal = n
 		_enter(State.WALL_RUN)
 

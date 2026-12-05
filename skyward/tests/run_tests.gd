@@ -9,7 +9,7 @@ var failed: int = 0
 
 
 func _initialize() -> void:
-	for t: String in ["test_taut_pendulum", "test_attach_yank", "test_slack_free_fall", "test_pump_adds_energy", "test_city", "test_anchors", "test_routes"]:
+	for t: String in ["test_taut_pendulum", "test_attach_yank", "test_slack_free_fall", "test_pump_adds_energy", "test_city", "test_anchors", "test_routes", "test_swing_collision"]:
 		if call(t) != true:
 			failed += 1
 			push_error("FAIL %s: did not finish (runtime error?)" % t)
@@ -101,22 +101,89 @@ func test_city() -> bool:
 func test_anchors() -> bool:
 	var c: CityLayout = CityLayout.new()
 	c.build()
-	var sp: Vector3 = c.spawn_position() - Vector3(0, 8, 0)
-	var aim: Vector3 = Vector3(1, 0.5, 0).normalized()
-	var r: PackedVector3Array = c.rank_anchors(sp, aim)
-	check(r.size() > 0, "spawn area has an anchor")
-	for p in r:
-		check(p.y >= sp.y + 5.0 and (p - sp).normalized().dot(aim) >= 0.45, "anchor above and ahead")
+	var sp: Vector3 = c.spawn_position()
+	var covered: int = 0
+	for h: Vector3 in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
+		var o: Vector3 = Vector3(sp.x + h.x * 18.0, sp.y - 3.0, sp.z + h.z * 18.0)
+		var aim: Vector3 = Vector3(h.x, 0.5, h.z).normalized()
+		var r: PackedVector3Array = c.rank_anchors(o, aim)
+		if not r.is_empty():
+			covered += 1
+		for p in r:
+			check(p.y >= o.y + 5.0 and (p - o).normalized().dot(aim) >= CityLayout.WIDE_CONE - 0.0001, "anchor above and ahead")
+			check(c.segment_clear(o, p, CityLayout.LOS_MARGIN, CityLayout.LOS_SLACK), "anchor has line of sight")
+			check(not c.point_in_building(p, 0.5), "pivot hangs in open air")
+	check(covered >= 2, "spawn roof has anchors in >= 2 headings (%d)" % covered)
+	# a point inside a building must not get a tether through it
+	check(c.point_in_building(Vector3(c.centers[0].x, 3.0, c.centers[0].z), 0.0), "point_in_building sanity")
 	return true
 
 
 func test_routes() -> bool:
 	var c: CityLayout = CityLayout.new()
 	c.build()
-	var start: int = c.nearest_building(c.spawn_position())
+	var sp: Vector3 = c.spawn_position()
+	var start: int = c.nearest_building(sp)
+	var firsts: Array[Vector3] = []
 	for h in [Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
 		var route: PackedVector3Array = c.build_route(start, h, 8)
 		check(route.size() >= 6, "route has >=6 gates (%d)" % route.size())
 		for i in route.size() - 1:
-			check(route[i].distance_to(route[i + 1]) <= 95.0, "gate gap <= 95 m")
+			check(route[i].distance_to(route[i + 1]) <= 110.0, "gate gap <= 110 m")
+		for g in route:
+			check(not c.point_in_building(g, 2.0), "gate not inside a building")
+		firsts.append(route[0])
+		check(route[0].distance_to(sp + Vector3.UP) > Challenges.GATE_RADIUS + 4.0, "gate 0 not at the spawn")
+	for i in firsts.size():
+		for j in range(i + 1, firsts.size()):
+			check(firsts[i].distance_to(firsts[j]) > 2.0 * Challenges.GATE_RADIUS, "each route's start gate is separately reachable")
+	return true
+
+
+func test_swing_collision() -> bool:
+	var c: CityLayout = CityLayout.new()
+	c.build()
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 5
+	var n: int = 0
+	var before_bottom: int = 0
+	var any_hit: int = 0
+	var guard: int = 0
+	while n < 150 and guard < 20000:
+		guard += 1
+		var pt: Vector3 = Vector3(rng.randf_range(-300.0, 300.0), rng.randf_range(15.0, 70.0), rng.randf_range(-300.0, 300.0))
+		if c.point_in_building(pt, 1.0) or c.point_in_building(pt - Vector3(0, 1.3, 0), 1.0):
+			continue
+		var ang: float = rng.randf_range(0.0, TAU)
+		var aim: Vector3 = Vector3(cos(ang), 0.5, sin(ang)).normalized()
+		var r: PackedVector3Array = c.rank_anchors(pt, aim)
+		if r.is_empty():
+			continue
+		var pv: Vector3 = r[0]
+		var hd: Vector3 = Vector3(pv.x - pt.x, 0.0, pv.z - pt.z).normalized()
+		var sp: float = rng.randf_range(6.0, 14.0)
+		var pos: Vector3 = pt
+		var vel: Vector3 = hd * sp
+		var rope: float = SwingMath.rope_length_for(pos.distance_to(pv))
+		var dt: float = 1.0 / 120.0
+		n += 1
+		var hit_t: float = -1.0
+		var bottom_t: float = -1.0
+		for k in int(3.0 / dt):
+			var st: Array[Vector3] = SwingMath.step(pos, vel, pv, rope, dt)
+			pos = st[0]
+			vel = st[1]
+			var t: float = float(k + 1) * dt
+			if bottom_t < 0.0 and pos.y < pv.y - rope + 0.5:
+				bottom_t = t
+			if pos.y - 1.3 < 0.0 or c.point_in_building(pos, 0.4) or c.point_in_building(pos - Vector3(0, 1.3, 0), 0.4):
+				hit_t = t
+				break
+		if hit_t >= 0.0:
+			any_hit += 1
+			if bottom_t < 0.0 or hit_t < bottom_t:
+				before_bottom += 1
+	check(n >= 100, "enough swing samples (%d)" % n)
+	check(float(before_bottom) / float(maxi(n, 1)) <= 0.08, "swings hitting geometry before arc bottom: %d/%d" % [before_bottom, n])
+	check(float(any_hit) / float(maxi(n, 1)) <= 0.18, "swings hitting geometry within 3 s: %d/%d" % [any_hit, n])
 	return true

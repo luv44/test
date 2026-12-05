@@ -5,13 +5,19 @@ Stage 1 (traversal) is **written, not executed**. Project root: `skyward/` insid
 Branch: `ccr-5de9d850-rosrbd`.
 
 ## What was verified (exactly)
-- `python3 -I skyward/tools/verify_logic.py`: ALL PASS: pendulum energy conservation (60/120/144 Hz), bounded attach yank, pump adds energy, speed cap, slack=free fall, 313 buildings / no overlaps / deterministic heights, spawn on roof, anchor availability by altitude (98.8% / 99.8% / 94.2% / 67.2% for 2-10 / 10-30 / 30-60 / 60-100 m), anchors always above and ahead, 4 gate routes each >= 6 gates with gaps <= 95 m.
-- A real bug was found and fixed by that sim: adding the corrective pull each step accumulated inward speed (attach became a 62 m/s launcher); now the radial speed is *set*.
-- `check_godot_project.py skyward` -> 0 errors, 0 warnings.
-- Structural grep: tab indentation only, bracket balance, unique class names, no `:=` on min/max/clamp/abs/lerp or subscripts.
+- `python3 -I skyward/tools/verify_logic.py` -> ALL PASS. It is a **Python mirror** of `swing_math.gd` and `city_layout.gd` (not the GDScript itself):
+  - Pendulum: taut-rope energy gain <= 0.13% of g*L at 60/120/144 Hz, stretch < 0.02 m; attach yank bounded (0.2 g*L, 24.9 m/s peak); pump adds energy; 62 m/s cap; slack rope = free fall.
+  - City: 313 buildings, no overlaps, 56 distinct heights, spawn on a roof (chosen by anchor coverage).
+  - Anchor availability in free air (random aim / any of 8 headings): y 2-10 m 80% / 83%, 10-30 m 86% / 93%, 30-60 m 59% / 83%, 60-100 m 40% / 54%. The test thresholds are **regression floors set just under these measured baselines**, not design targets. Coverage falls with altitude because there are few taller roofs to tether to.
+  - Anchors are always above (>= 5 m) and ahead (cone), have box line of sight, and a predicted arc clear of geometry.
+  - **Swing-vs-building collision (600 swings toward the chosen pivot, 3 s, no release):** 2.5% hit geometry before the arc bottom, 5.7% hit anywhere. The *first design* (anchors exactly on roof edges) was 82% colliding in a first probe; that is what the advisor warned about, and it is why pivots are now pushed 4 m out over the street, with arc and line-of-sight filtering.
+  - Gate runs: 3 routes (7-8 gates), no gate inside a building, start gates >= 25 m apart and >= 18 m from the spawn (before the fix all three shared one start gate sitting above the spawn, so two runs could never start).
+- A real bug found by the sim and fixed: adding the corrective rope pull each step accumulated inward speed (attach became a 62 m/s launcher); the radial speed is now *set*.
+- `check_godot_project.py skyward` -> 0 errors, 0 warnings, 11 files.
+- Structural scan: tab indentation only, bracket balance, unique class names, no `:=` on min/max/clamp/abs/lerp or subscripts.
 
 ## NOT verified
-Godot parse/run, tests/run_tests.gd, controller feel, performance (no frame times exist), export. The GDScript mirrors the Python but is a separate implementation.
+Godot parse/run, `tests/run_tests.gd` (written, never executed), controller feel, performance (no frame times exist), export. The GDScript mirrors the Python but is a separate implementation, so the Python numbers are evidence for the design, not for the GDScript. The Python mirror has no capsule/`move_and_slide` collision response, no camera and no wall-run/climb.
 
 ## Next steps
 1. Open in Godot 4.3+, import, F5. Fix parse/runtime errors.
