@@ -1,0 +1,29 @@
+{
+    "name": "construction-master",
+    "version": "0.1.0",
+    "description": "Construction Master: a 3D construction simulator (browser + YouTube Playables builds)",
+    "private": true,
+    "type": "module",
+    "license": "UNLICENSED",
+    "scripts": {
+        "dev:web": "vite --config vite/config.mjs --mode web",
+        "dev:youtube": "vite --config vite/config.mjs --mode youtube",
+        "build:web": "vite build --config vite/config.mjs --mode web",
+        "build:youtube": "vite build --config vite/config.mjs --mode youtube",
+        "build:all": "npm run build:web && npm run build:youtube",
+        "test:sim": "node --test tests/sim/*.test.mjs",
+        "test:browser": "node tests/browser/run-all.mjs",
+        "test": "npm run test:sim && npm run build:all && npm run test:browser",
+        "size": "du -sh dist/web dist/youtube"
+    },
+    "dependencies": {
+        "@recast-navigation/core": "0.44.0",
+        "@recast-navigation/generators": "0.44.0",
+        "jolt-physics": "1.1.2",
+        "three": "0.183.2"
+    },
+    "devDependencies": {
+        "terser": "5.34.1",
+        "vite": "5.4.8"
+    }
+}
