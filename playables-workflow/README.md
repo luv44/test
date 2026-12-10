@@ -28,3 +28,6 @@ Testing and limits
 Optional 3D libraries
 - `playables-workflow/add-lib.sh <game> physics|nav|all [--demo]` adds Jolt Physics / Recast Navigation to one game only.
   See `templates/phaser-optional-libs/README.md`. A game without them is byte-for-byte as small as before (verified: no lib code in its dist).
+
+Skill
+- `/game-studio <concept>` (`.claude/skills/game-studio/`) drives this whole workflow: analyse, scaffold, build, verify, package. `games/orb-dodge` is its starter output.
