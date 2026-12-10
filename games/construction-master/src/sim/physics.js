@@ -106,6 +106,7 @@ export class PhysicsWorld {
         this.bodies.SetPositionAndRotation(h.id, this._v, this._q, this.Jolt.EActivation_Activate);
     }
     setVelocity(h, v) { this._vel.Set(v[0], v[1], v[2]); this.bodies.SetLinearVelocity(h.id, this._vel); }
+    setAngularVelocity(h, v) { this._vel.Set(v[0], v[1], v[2]); this.bodies.SetAngularVelocity(h.id, this._vel); }
     activate(h) { this.bodies.ActivateBody(h.id); }
 
     position(h) { const p = h.body.GetPosition(); return [p.GetX(), p.GetY(), p.GetZ()]; }

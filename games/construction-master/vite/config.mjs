@@ -5,6 +5,11 @@ const YT_SDK = /\s*<script[^>]*youtube\.com\/game_api\/v1[^>]*><\/script>/;
 
 const target = (mode) => ({
     name: 'dual-target',
+    generateBundle() {
+        if (mode !== 'web') return;   // Netlify static hosting: long-lived caching for hashed assets, revalidate the page
+        this.emitFile({ type: 'asset', fileName: '_headers', source: '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/index.html\n  Cache-Control: no-cache\n/*\n  X-Content-Type-Options: nosniff\n' });
+        this.emitFile({ type: 'asset', fileName: 'netlify.toml', source: '[build]\n  publish = "."\n[[redirects]]\n  from = "/*"\n  to = "/index.html"\n  status = 200\n' });
+    },
     transformIndexHtml(html) { return mode === 'web' ? html.replace(YT_SDK, '') : html; },
     transform(code, id) {
         if (mode === 'web' && id.endsWith('YouTubePlayables.js')) {

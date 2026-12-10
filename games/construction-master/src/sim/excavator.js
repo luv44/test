@@ -1,6 +1,7 @@
 // Excavator: tracked base, swinging cab, independently controlled boom, arm and bucket (forward kinematics).
 import { fwd, clamp, approach, fromLocal } from './geometry.js';
 import { Bucket } from './bucket.js';
+import { quatYawPitch } from './physics.js';
 
 const D = Math.PI / 180;
 export const EXC = {
@@ -65,6 +66,8 @@ export class Excavator {
         this._lastTip = tip;
         this.bucket.update(dt, tip, this.mouthDownCos(), world.terrain, (x, y, z, v) => world.spawnClump(x, y, z, v), tipSpeed);
     }
+    buildBodies(p) { this.parts = { body: p.addKinematicBox([2.3, 0.7, 1.5], [this.x, 0.9, this.z]), cab: p.addKinematicBox([1.3, 1.0, 1.2], [this.x, 2.2, this.z]) }; }
+    syncBodies(p, dt) { p.moveKinematic(this.parts.body, [this.x, 0.9, this.z], quatYawPitch(this.yaw), dt); p.moveKinematic(this.parts.cab, [this.x, 2.2, this.z], quatYawPitch(this.cabYaw()), dt); }
     footprint() { return { x: this.x, z: this.z, yaw: this.yaw, hx: this.hx, hz: this.hz }; }
     toJSON() { return { x: this.x, z: this.z, yaw: this.yaw, swing: this.swing, boomA: this.boomA, armA: this.armA, bucketA: this.bucketA, fill: this.bucket.fill }; }
 }

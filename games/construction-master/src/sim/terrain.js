@@ -119,5 +119,16 @@ export class Terrain {
         return { cells: n, mean: n ? sum / n : 0, maxDev, withinTol: n ? ok / n : 0, compaction: n ? comp / n : 0 };
     }
 
+    _cellsIn(z, fn) {
+        for (let j = 0; j <= this.n; j++) for (let i = 0; i <= this.n; i++) {
+            const x = i * this.cs - this.half, zz = j * this.cs - this.half;
+            if (z.r !== undefined ? Math.hypot(x - z.x, zz - z.z) <= z.r : (x >= z.x0 && x <= z.x1 && zz >= z.z0 && zz <= z.z1)) fn(this.idx(i, j));
+        }
+    }
+    /** Share (0..1) of cells in a zone whose height is <= y (excavation depth check). */
+    shareBelow(z, y) { let n = 0, k = 0; this._cellsIn(z, (c) => { n++; if (this.h[c] <= y) k++; }); return n ? k / n : 0; }
+    /** Share of cells in a zone compacted to at least `thr`. */
+    shareCompacted(z, thr) { let n = 0, k = 0; this._cellsIn(z, (c) => { n++; if (this.compaction[c] >= thr) k++; }); return n ? k / n : 0; }
+
     _touch() { this.dirty = true; this.version++; }
 }

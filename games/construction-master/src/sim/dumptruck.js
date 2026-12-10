@@ -1,5 +1,6 @@
 // Dump truck: bicycle-model steering, hydraulic tipping bed with a tailgate that opens when tilted.
 import { fwd, clamp, approach } from './geometry.js';
+import { quatYawPitch } from './physics.js';
 
 export const TRUCK = { wheelbase: 4.4, maxSteer: 0.6, maxFwd: 11, maxRev: 4, accel: 4.5, brake: 9, tiltMax: 58 * Math.PI / 180, tiltRate: 0.42, hx: 3.6, hz: 1.4,
     bed: { len: 5.0, wid: 2.5, wall: 1.0, floorY: 1.45, hingeX: -3.0 }, capacity: 7 };
@@ -32,6 +33,27 @@ export class DumpTruck {
         if (Math.abs(this.speed) < 1.2) this.tilt = clamp(this.tilt + clamp(c.tip, -1, 1) * T.tiltRate * dt, 0, T.tiltMax);
         this.moving = Math.min(1, Math.abs(this.speed) / T.maxFwd + Math.abs(c.throttle) * 0.3);
         this.gate = approach(this.gate, this.tailgateOpen() ? 1 : 0, 2.2 * dt);     // slides, never teleports (keeps Jolt velocities sane)
+    }
+    buildBodies(p) {
+        const B = TRUCK.bed, m = this;
+        m.parts = {
+            chassis: p.addKinematicBox([TRUCK.hx - 0.2, 0.55, TRUCK.hz - 0.2], [m.x, 1.0, m.z]),
+            floor: p.addKinematicBox([B.len / 2, 0.12, B.wid / 2], [m.x, B.floorY, m.z]),
+            left: p.addKinematicBox([B.len / 2, B.wall / 2, 0.1], [m.x, B.floorY + B.wall / 2, m.z]),
+            right: p.addKinematicBox([B.len / 2, B.wall / 2, 0.1], [m.x, B.floorY + B.wall / 2, m.z]),
+            front: p.addKinematicBox([0.1, B.wall / 2 + 0.3, B.wid / 2], [m.x, B.floorY + B.wall / 2, m.z]),
+            gate: p.addKinematicBox([0.1, B.wall / 2, B.wid / 2], [m.x, B.floorY + B.wall / 2, m.z])
+        };
+    }
+    syncBodies(p, dt) {
+        const m = this, B = TRUCK.bed, q = quatYawPitch(m.yaw, m.tilt), qy = quatYawPitch(m.yaw, 0);
+        p.moveKinematic(m.parts.chassis, [m.x, 1.0, m.z], qy, dt);
+        const put = (h, lx, ly, lz, rot) => p.moveKinematic(h, m.bedToWorld(lx, ly, lz), rot, dt);
+        put(m.parts.floor, B.hingeX + B.len / 2, B.floorY, 0, q);
+        put(m.parts.left, B.hingeX + B.len / 2, B.floorY + B.wall / 2, -B.wid / 2, q);
+        put(m.parts.right, B.hingeX + B.len / 2, B.floorY + B.wall / 2, B.wid / 2, q);
+        put(m.parts.front, B.hingeX + B.len, B.floorY + B.wall / 2 + 0.3, 0, q);
+        put(m.parts.gate, B.hingeX, B.floorY + B.wall / 2 - m.gate * (B.wall + 0.3), 0, q);   // tailgate slides down once tilted
     }
     tailgateOpen() { return this.tilt > 0.2; }
     /** Bed local frame helpers: local point (lx forward, ly up, lz right) after tilt about the rear hinge -> world [x,y,z]. */
