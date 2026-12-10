@@ -33,7 +33,7 @@ export class World {
         this.obstacles = level.obstacles ?? [];
         this.machines = []; this.byId = new Map();
         for (const v of level.vehicles) this.addMachine(v.type, v);
-        this.activeId = level.vehicles[0].type;
+        this.activeId = this.machines[0].id;
         this.clumps = []; this.events = [];
         this.stats = { dug: 0, delivered: 0, spilledVolume: 0, spills: 0, collisions: 0, lost: 0 };
         this.cost = 0;
@@ -47,7 +47,7 @@ export class World {
         const make = FACTORY[type];
         if (!make) throw new Error(`vehicle type not implemented: ${type}`);
         const m = make({ x: pose.x, z: pose.z, yaw: pose.yaw ?? 0 });
-        m.id = pose.id ?? type; m.rented = pose.rented ?? false;
+        let id = pose.id ?? type; for (let n = 2; this.byId.has(id); n++) id = `${type}-${n}`; m.id = id; m.rented = pose.rented ?? false;
         this.machines.push(m); this.byId.set(m.id, m);
         return m;
     }

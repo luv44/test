@@ -27,7 +27,7 @@ export class Synth {
     }
     /** Per-frame engine update: load 0..1 drives pitch/brightness; active machine is louder. */
     engine(id, load, active) {
-        if (!this.ctx || !this.allowed) return; const e = this._engine(id), t = this.ctx.currentTime, base = id === 'dumptruck' ? 46 : 38;
+        if (!this.ctx || !this.allowed) return; const e = this._engine(id), t = this.ctx.currentTime, base = id.startsWith('dumptruck') ? 46 : 38;
         const rpm = base + load * 52;
         e.o1.frequency.setTargetAtTime(rpm, t, 0.08); e.o2.frequency.setTargetAtTime(rpm * 0.502, t, 0.08);
         e.f.frequency.setTargetAtTime(260 + load * 520, t, 0.1);

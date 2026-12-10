@@ -19,19 +19,20 @@ export function serve(dir) {
 
 /** Mock of the YouTube Playables SDK recording call order; installed before page scripts via route on the SDK URL. */
 export const SDK_MOCK = `(function(){
-  var calls = (window.__sdkCalls = []), store = {data:''}, audioCb=null, pauseCb=null, resumeCb=null, audio = true;
+  var calls = (window.__sdkCalls = []), store = {data: window.__preset || ''}, audioCb=null, pauseCb=null, resumeCb=null, audio = true;
   window.__sdk = { pause:function(){pauseCb&&pauseCb();}, resume:function(){resumeCb&&resumeCb();}, setAudio:function(v){audio=v;audioCb&&audioCb(v);}, store:store };
   window.ytgame = { IN_PLAYABLES_ENV:true, SDK_VERSION:'mock', engagement:{ sendScore:function(o){calls.push('sendScore:'+o.value);return Promise.resolve();} },
     game:{ firstFrameReady:function(){calls.push('firstFrameReady');}, gameReady:function(){calls.push('gameReady');},
-      saveData:function(d){calls.push('saveData');store.data=d;return Promise.resolve();}, loadData:function(){calls.push('loadData');return Promise.resolve(store.data);} },
+      saveData:function(d){calls.push('saveData');store.data=d;return Promise.resolve();}, loadData:function(){calls.push('loadData');var d=window.__loadDelay||0;return new Promise(function(r){setTimeout(function(){calls.push('loadData:resolved');r(store.data);},d);});} },
     system:{ isAudioEnabled:function(){return audio;}, onAudioEnabledChange:function(cb){audioCb=cb;return function(){};}, onPause:function(cb){pauseCb=cb;return function(){};}, onResume:function(cb){resumeCb=cb;return function(){};} } };
 })();`;
 
-export async function launch({ target = 'web', viewport = { width: 1280, height: 720 }, mobile = false, extra = {} } = {}) {
+export async function launch({ target = 'web', viewport = { width: 1280, height: 720 }, mobile = false, extra = {}, init = null } = {}) {
     const root = path.resolve(import.meta.dirname, '../../dist', target);
     const { srv, url } = await serve(root);
     const browser = await playwright.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
     const context = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, hasTouch: mobile, isMobile: mobile, ...extra });
+    if (init) await context.addInitScript(init);
     if (target === 'youtube') await context.route(/youtube\.com\/game_api\/v1/, (r) => r.fulfill({ contentType: 'text/javascript', body: SDK_MOCK }));
     const page = await context.newPage();
     const errors = [], requests = [];

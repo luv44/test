@@ -59,3 +59,13 @@ export function buy(save, vehicleId) {
     if (!v || save.owned.includes(vehicleId) || save.money < v.price) return null;
     const s = structuredClone(save); s.money -= v.price; s.owned.push(vehicleId); return s;
 }
+
+/** Merge progress made this session (`local`, started from defaults) into a cloud save that arrived late. Cloud settings win. */
+export function mergeSaves(cloud, local) {
+    const s = structuredClone(cloud);
+    s.money = Math.min(1e9, cloud.money + local.money);
+    s.owned = [...new Set([...cloud.owned, ...local.owned])];
+    for (const [id, p] of Object.entries(local.progress)) { const c = s.progress[id]; s.progress[id] = c ? { stars: Math.max(c.stars, p.stars), best: c.best && p.best ? Math.min(c.best, p.best) : c.best || p.best, done: c.done || p.done } : p; }
+    s.tutorialDone = cloud.tutorialDone || local.tutorialDone; s.bestScore = Math.max(cloud.bestScore, local.bestScore);
+    return s;
+}

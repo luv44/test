@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-10T17:15:00.821Z",
-  "passed": 1,
+  "date": "2026-12-10T17:18:25.664Z",
+  "passed": 2,
   "failed": 0,
   "results": [
     {
-      "name": "YouTube build static checks: no wasm/eval/workers, file names, sizes, no ads/payments",
+      "name": "YouTube build: SDK lifecycle order, cloud save, audio and pause hooks",
       "ok": true,
-      "seconds": 0,
+      "seconds": 1.5,
       "info": {
-        "files": 7,
-        "totalKiB": 5784,
-        "largestKiB": 5152,
-        "over512KiB": [
-          "assets/jolt-physics-BioGqMkW.js 5.0 MiB"
-        ]
+        "wasmApiPresentInBrowser": "present"
       }
+    },
+    {
+      "name": "YouTube build: slow cloud load never overwrites the cloud save (late merge)",
+      "ok": true,
+      "seconds": 5.5
     }
   ]
 }

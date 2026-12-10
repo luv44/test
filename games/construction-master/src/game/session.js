@@ -51,7 +51,8 @@ export class Session {
         if (this.tutIndex < 0) return this.ctx.ui.setTutorial(null);
         // Steps never block: if the player already did something later in the list, skip ahead to it.
         let far = this.tutIndex - 1; for (let j = this.tutIndex; j < TUT.length - 1; j++) if (TUT[j].done(this)) far = j;
-        if (far >= this.tutIndex) { this.tutIndex = far + 1; this.ctx.audio.objective(); force = true; }
+        if (far >= this.tutIndex) { this.tutIndex = far + 1; this.ctx.audio.objective(); force = true; if (this.tutIndex === TUT.length - 1) { this.ctx.tutorialDone(); this.tutEnd = this.world.time + 8; } }
+        if (this.tutEnd && this.world.time > this.tutEnd) { this.tutIndex = -1; this.tutEnd = 0; this.ctx.ui.setTutorial(null); return; }
         if (force) this.ctx.ui.setTutorial(TUT[this.tutIndex], this.tutIndex, TUT.length);
     }
     requestPause() { if (this.over) return; if (this.paused) { /* Esc closes the pause dialog */ this.ctx.resume(); this.ctx.ui.closeModal(); } else this.ctx.pause(); }

@@ -31,7 +31,9 @@ export class Bucket {
                 const v = Math.min(CLUMP_VOLUME, this.volume);
                 if (v < CLUMP_VOLUME && this.spillAcc < v) break;
                 this.volume -= v; this.spillAcc = Math.max(0, this.spillAcc - v);
-                emit(tip[0] + (Math.random() - 0.5) * 0.5, tip[1] + 0.25, tip[2] + (Math.random() - 0.5) * 0.5, v);
+                // deterministic low-discrepancy jitter (R2 sequence): same inputs always give the same simulation, so tests are reproducible
+                const n = (this._n = (this._n ?? 0) + 1);
+                emit(tip[0] + (((n * 0.7548776662466927) % 1) - 0.5) * 0.5, tip[1] + 0.25, tip[2] + (((n * 0.5698402909980532) % 1) - 0.5) * 0.5, v);
             }
             if (this.volume < 1e-4) { this.volume = 0; this.spillAcc = 0; }
         } else this.spillAcc = 0;

@@ -3,7 +3,7 @@
 import { platform } from './platform/platform.js';
 import { Synth } from './audio/synth.js';
 import { UI } from './ui/ui.js';
-import { sanitizeSave, applyResult, buy, defaultSave, isUnlocked } from './sim/economy.js';
+import { sanitizeSave, applyResult, buy, defaultSave, isUnlocked, mergeSaves } from './sim/economy.js';
 import { LEVELS, SANDBOX, levelById } from './sim/levels.js';
 import { h } from './ui/dom.js';
 
@@ -17,6 +17,7 @@ const persist = () => { const s = { ...save }; delete s.lastPayout; platform.sav
 const ctx = {
     root, audio, ui: null, manual: TEST && params.get('manual') === '1', timeScale: TEST ? Math.min(8, Math.max(1, Number(params.get('speed')) || 1)) : 1,
     getSave: () => save,
+    tutorialDone() { if (!save.tutorialDone) { save.tutorialDone = true; persist(); } },
     updateSettings(patch) {
         save.settings = { ...save.settings, ...patch };
         if ('sfx' in patch) audio.setVolume(save.settings.sfx);
@@ -75,6 +76,7 @@ async function main() {
         () => { if (session && !session.over && !userPaused) session.setPaused(false); }
     );
     platform.firstFrameReady();                       // splash is on screen
+    platform.onLateLoad = (raw) => { save = mergeSaves(sanitizeSave(raw), save); persist(); ui.showMenuIfIdle?.(); };
     save = sanitizeSave(await platform.load());
     audio.setVolume(save.settings.sfx);
     ui.showMenu();

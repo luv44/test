@@ -14,14 +14,21 @@ export const platform = {
 
     boot(cb) { YouTubePlayables.boot(cb); },
 
-    /** Resolves the saved object (or null). Must complete before any save in the YouTube build. */
+    /** Resolves the saved object (or null). Saving stays DISABLED until the real cloud save has arrived: if loadData is slow (>3 s)
+     *  we start the game from defaults but keep `loaded` false so defaults can never overwrite the player's cloud save.
+     *  When the late save arrives, onLateLoad(raw) lets the game merge it. */
     async load() {
         let data = null;
         try {
-            if (isYT()) data = (await YouTubePlayables.withTimeout(YouTubePlayables.loadData(), 3000)) ?? null;
-            else { const raw = localStorage.getItem(KEY); data = raw ? JSON.parse(raw) : null; }
-        } catch (e) { console.warn('load failed', e); }
-        this.loaded = true;
+            if (isYT()) {
+                const p = YouTubePlayables.loadData();
+                try { data = (await YouTubePlayables.withTimeout(p, 3000)) ?? null; this.loaded = true; }
+                catch (e) {
+                    console.warn('loadData slow; saves disabled until it arrives', e);
+                    p.then((late) => { this.loaded = true; this.onLateLoad?.(late ?? null); }, () => { /* load failed: keep saving disabled this session */ });
+                }
+            } else { const raw = localStorage.getItem(KEY); data = raw ? JSON.parse(raw) : null; this.loaded = true; }
+        } catch (e) { console.warn('load failed', e); this.loaded = !isYT(); }
         return data;
     },
 

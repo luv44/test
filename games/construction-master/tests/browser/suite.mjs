@@ -64,6 +64,22 @@ export const TESTS = {
             return { wasmApiPresentInBrowser: wasm };
         } finally { await t.close(); }
     },
+    async 'YouTube build: slow cloud load never overwrites the cloud save (late merge)'() {
+        const cloud = JSON.stringify({ v: 1, money: 5000, owned: ['excavator', 'dumptruck', 'loader'], progress: { 1: { stars: 3, best: 150, done: true } } });
+        const t = await launch({ target: 'youtube', init: `window.__loadDelay = 4500; window.__preset = ${JSON.stringify(cloud)};` });
+        try {
+            await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-settings');
+            ok((await t.page.evaluate(() => window.__cm.save.money)) === 0, 'should start from defaults while load is pending');
+            await t.page.click('#btn-settings'); await t.page.selectOption('select', 'low'); await sleep(900);   // triggers a save attempt
+            let calls = await t.page.evaluate(() => window.__sdkCalls.slice());
+            ok(!calls.includes('saveData'), 'saveData called before loadData resolved: ' + calls);
+            await t.page.waitForFunction(() => window.__sdkCalls.includes('loadData:resolved'), null, { timeout: 8000 }); await sleep(900);
+            const s = await t.page.evaluate(() => window.__cm.save);
+            ok(s.money === 5000 && s.progress[1]?.stars === 3 && s.owned.includes('loader'), 'late cloud save not merged: ' + JSON.stringify(s));
+            const stored = await t.page.evaluate(() => JSON.parse(window.__sdk.store.data)); ok(stored.money === 5000, 'merged save not written back: ' + JSON.stringify(stored));
+            ok(t.errors.length === 0, 'console errors: ' + t.errors.join('|'));
+        } finally { await t.close(); }
+    },
     async 'level starts; pause with Esc, resume, restart'() {
         const t = await launch({ target: 'web' });
         try {
@@ -161,6 +177,8 @@ export const TESTS = {
             await t.page.waitForSelector('#btn-retry'); await t.page.screenshot({ path: path.join(SHOTS, 'mission-complete.png') });
             const save = await t.page.evaluate(() => window.__cm.save);
             ok(save.progress[1]?.done && save.progress[1].stars >= 1 && save.money > 1800, 'progress/money not saved: ' + JSON.stringify(save.progress));
+            ok(save.tutorialDone === true, 'tutorial completion not saved');
+            const tut = (await state(t.page)).tutorial; ok(tut === -1 || tut === 6, 'tutorial did not reach its final step: ' + tut);
             ok(t.errors.length === 0, 'console errors: ' + t.errors.join('|'));
             return { simSeconds: +r.s.time.toFixed(1), delivered: +r.s.stats.delivered.toFixed(2), trips: r.trips, stars: save.progress[1].stars, money: save.money, spills: r.s.stats.spills, collisions: r.s.stats.collisions };
         } finally { await t.close(); }
