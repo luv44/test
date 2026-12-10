@@ -1,0 +1,23 @@
+{
+    "name": "demo-game",
+    "description": "Phaser game: browser + YouTube Playables builds",
+    "version": "1.0.0",
+    "type": "module",
+    "author": "Phaser Studio <support@phaser.io> (https://phaser.io/)",
+    "license": "MIT",
+    "licenseUrl": "http://www.opensource.org/licenses/mit-license.php",
+    "scripts": {
+        "dev:web": "vite --config vite/config.mjs --mode web",
+        "dev:youtube": "vite --config vite/config.mjs --mode youtube",
+        "build:web": "vite build --config vite/config.mjs --mode web",
+        "build:youtube": "vite build --config vite/config.mjs --mode youtube",
+        "build:all": "npm run build:web && npm run build:youtube",
+        "test": "npm run build:all && node tests/smoke.mjs",
+        "size": "du -sh dist/web dist/youtube"
+    },
+    "devDependencies": {
+        "phaser": "^3.86.0",
+        "terser": "^5.34.1",
+        "vite": "^5.4.8"
+    }
+}
