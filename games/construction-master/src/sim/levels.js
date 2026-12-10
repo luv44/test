@@ -46,15 +46,15 @@ export const LEVELS = [
     L(1, 'First Dig', R1, 'Dig soil with the excavator and haul it away in the dump truck.', excHaul({ volume: 10 }), { tutorial: 'basic' }),
     L(2, 'Trench Work', R2 && R1, 'Dig a straight utility trench to the marked depth. Heap the spoil beside it.', excPit({ zone: { x0: 2, z0: -1.4, x1: 9, z1: 1.4 }, depth: 0.8 }), { reward: 2200, budget: 2800, timeLimit: 720 }),
     L(3, 'Foundation Pit', R1, 'Excavate a deeper foundation pit. Creep the excavator forward as you go.', excPit({ zone: { x0: 2, z0: -1.7, x1: 9, z1: 1.7 }, depth: 1.0 }), { reward: 2800, budget: 3200, timeLimit: 900 }),
-    L(4, 'Pond Excavation', R1, 'More soil and a tighter deadline. Watch your spills.', excHaul({ volume: 14, h: 3.0, r: 5.6, obstacles: [container(-14, -9), container(13, -9, 0)] }), { reward: 3000, timeLimit: 600, budget: 2600 }),
+    L(4, 'Pond Excavation', R1, 'More soil and a tighter deadline. Watch your spills.', excHaul({ volume: 14, h: 3.0, r: 5.6, obstacles: [container(-14, -9), container(13, -9, 0)] }), { reward: 3000, timeLimit: 1020, budget: 2500 }),
     L(5, 'Training Graduation', R1, 'The final test: a big haul against the clock.', excHaul({ volume: 18, h: 3.4, r: 6.0, obstacles: [container(-14, -9), container(13, -9, 0)] }), { reward: 3600, timeLimit: 700, budget: 2800 }),
     L(6, 'Gravel Run', R2, 'Meet the wheel loader. Scoop the pile into the truck and haul it away.', loaderHaul({ volume: 9 }), { reward: 3000, timeLimit: 930, budget: 2400 }),
     L(7, 'Sand Shuttle', R2, 'A bigger pile and a longer day.', loaderHaul({ volume: 12 }), { reward: 3300, timeLimit: 930, budget: 2300 }),
-    L(8, 'Quarry Loop', R2, 'Keep the truck moving between loader and dump site.', loaderHaul({ volume: 15, h: 3.0, obstacles: [container(-14, -9), container(13, -9, 0)] }), { reward: 3700, timeLimit: 800, budget: 3000 }),
+    L(8, 'Quarry Loop', R2, 'Keep the truck moving between loader and dump site.', loaderHaul({ volume: 15, h: 3.0, obstacles: [container(-14, -9), container(13, -9, 0)] }), { reward: 3700, timeLimit: 990, budget: 2500 }),
     L(9, 'Two-Truck Convoy', R2, 'Large haul, tight budget. Plan every trip.', loaderHaul({ volume: 18, h: 3.2 }), { reward: 4200, timeLimit: 850, budget: 3000 }),
     L(10, 'Night Shift Haul', R2, 'The biggest haul yet.', loaderHaul({ volume: 22, h: 3.4 }), { reward: 4800, timeLimit: 950, budget: 3400 }),
     L(11, 'Access Road', R3, 'Level the road bed with the bulldozer. Set the blade height and drive across the strip.', strip({ level: true }), { reward: 4500, timeLimit: 300, budget: 1500 }),
-    L(12, 'Compacted Base', R3, 'The ground is level, now compact the surface with the road roller.', strip({ compact: true }), { reward: 4500, timeLimit: 600, budget: 2400 }),
+    L(12, 'Compacted Base', R3, 'The ground is level, now compact the surface with the road roller.', strip({ compact: true }), { reward: 4500, timeLimit: 1380, budget: 1500 }),
     L(13, 'Grading the Lane', R3, 'Level, then compact: a complete road base.', strip({ level: true, compact: true }), { reward: 5200, timeLimit: 1200, budget: 2400 }),
     L(14, 'Village Bypass', R3, 'Clear the boulders from the route, then level it.', strip({ rocks: rocks3, level: true }), { reward: 5600, timeLimit: 300, budget: 1500 }),
     L(15, 'Highway Section', R3, 'Clear, level and compact a long section.', strip({ rocks: rocks5, level: true, compact: true, zone: { x0: -10, z0: -3, x1: 10, z1: 3 } }), { reward: 7000, timeLimit: 1860, budget: 3800 }),
@@ -76,7 +76,7 @@ export const LEVELS = [
 ];
 
 /** Levels whose reference bot run is verified by tests/sim/levels.test.mjs. Only these are playable in the UI. */
-export const READY_IDS = [1, 2, 3, 6, 7, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30];
+export const READY_IDS = [1, 2, 3, 4, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30];
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
 
 /** All 30 planned contracts in order. `ready` is true only when the level exists in LEVELS (implemented AND covered by tests). */
@@ -96,6 +96,7 @@ export const SANDBOX = {
     id: 0, name: 'Free-Play Sandbox', region: 'Sandbox', sandbox: true, blurb: 'Dig, haul and dump with no time or budget.',
     terrain: { size: 48, n: 64, noise: 0.08, mounds: [{ x: 5, z: 0, r: 6, h: 2.8 }, { x: -8, z: -12, r: 4, h: 1.8 }] },
     zones: { dump: { x: 15, z: 14, r: 5.0 } },
-    vehicles: [{ type: 'excavator', x: -2, z: 0, yaw: 0 }, { type: 'dumptruck', x: -10, z: 7, yaw: 0 }],
+    vehicles: [{ type: 'excavator', x: -2, z: 0, yaw: 0 }, { type: 'dumptruck', x: -10, z: 7, yaw: 0 }, { type: 'loader', x: 4, z: 12, yaw: 0 }, { type: 'bulldozer', x: -14, z: -8, yaw: 0 }, { type: 'roller', x: -14, z: -14, yaw: 0 }, { type: 'crane', x: -16, z: 16, yaw: 0 }],
+    blocks: pallet(-16, 21, 6, 3), rocks: [{ x: 10, z: -10, s: 1.0 }, { x: 12, z: -8, s: 0.9 }],
     obstacles: [], objectives: [], timeLimit: 1e9, budget: 1e9, reward: 0, opCostPerSecond: 0, spillFee: 0, collisionFee: 0
 };

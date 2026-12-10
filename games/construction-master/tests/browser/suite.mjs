@@ -99,7 +99,8 @@ export const TESTS = {
             await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-levels');
             await t.page.click('#btn-levels'); await t.page.waitForSelector('#lvl-1');
             ok(await t.page.$eval('#lvl-1', (e) => !e.disabled), 'level 1 should be playable');
-            for (const id of [4, 9, 28]) ok(await t.page.$eval(`#lvl-${id}`, (e) => e.disabled && /development/i.test(e.textContent)), `level ${id} must be shown as in development`);
+            const { READY_IDS: RDY, LEVELS: ALL } = await import('../../src/sim/levels.js');
+            for (const id of ALL.map((l) => l.id).filter((i) => !RDY.includes(i))) ok(await t.page.$eval(`#lvl-${id}`, (e) => e.disabled && /development/i.test(e.textContent)), `level ${id} must be shown as in development`);
             await t.page.screenshot({ path: path.join(SHOTS, 'contracts.png') });
             await t.page.getByText('Menu', { exact: true }).click(); await t.page.click('#btn-garage'); await t.page.waitForSelector('#veh-excavator');
             ok(await t.page.$eval('#buy-crane', (e) => e.disabled), 'cannot afford crane at $0');
@@ -213,6 +214,7 @@ export const TESTS = {
                     if (target === 'web' && REGION_SHOT.has(id)) fs.writeFileSync(path.join(SHOTS, `region-level-${id}.png`), buf);
                     const st = await state(t.page); ok(Object.keys(st.machines).length >= 1, `level ${id}: no machines`);
                 }
+                if (target === 'web') { await t.page.evaluate(() => window.__cm.start(0)); await t.page.waitForFunction(() => window.__cm.state.screen === 'play', null, { timeout: 30000 }); await sleep(1500); const sb = await t.page.screenshot(); ok(sb.length > 12000, 'sandbox canvas looks blank'); fs.writeFileSync(path.join(SHOTS, 'sandbox.png'), sb); }
                 ok(t.errors.length === 0, `console errors on ${target}: ` + t.errors.slice(0, 3).join(' | '));
                 if (target === 'web') ok(hasLib(t.requests, /recast/i), 'web build should load the Recast navmesh library');
                 if (target === 'youtube') ok(!hasLib(t.requests, /recast|\.wasm/i), 'YouTube build must not load Recast/WASM');

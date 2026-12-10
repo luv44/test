@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10T18:05:28.956Z",
+  "date": "2026-12-10T18:20:47.024Z",
   "passed": 12,
   "failed": 0,
   "results": [
@@ -12,19 +12,19 @@
         "totalKiB": 5826,
         "largestKiB": 5152,
         "over512KiB": [
-          "assets/jolt-physics-Cwx3Y-rT.js 5.0 MiB"
+          "assets/jolt-physics-CuRLS6ef.js 5.0 MiB"
         ]
       }
     },
     {
       "name": "menu loads without 3D engine or Jolt (web)",
       "ok": true,
-      "seconds": 0.4
+      "seconds": 0.2
     },
     {
       "name": "YouTube build: SDK lifecycle order, cloud save, audio and pause hooks",
       "ok": true,
-      "seconds": 2.3,
+      "seconds": 1.6,
       "info": {
         "wasmApiPresentInBrowser": "present"
       }
@@ -37,7 +37,7 @@
     {
       "name": "level starts; pause with Esc, resume, restart",
       "ok": true,
-      "seconds": 6.1
+      "seconds": 5.9
     },
     {
       "name": "menu screens: contracts, garage, settings; unfinished levels are disabled",
@@ -52,19 +52,19 @@
     {
       "name": "responsive: no overflow and HUD visible across screen sizes",
       "ok": true,
-      "seconds": 26.5,
+      "seconds": 26.9,
       "info": {
         "phone-portrait": {
-          "fps": 26
+          "fps": 25
         },
         "phone-landscape": {
-          "fps": 26
+          "fps": 25
         },
         "tablet": {
           "fps": 11
         },
         "desktop": {
-          "fps": 12
+          "fps": 11
         },
         "ultrawide": {
           "fps": 11
@@ -74,12 +74,12 @@
     {
       "name": "resize keeps game state (rotate phone mid-mission)",
       "ok": true,
-      "seconds": 1.8
+      "seconds": 2
     },
     {
       "name": "GAMEPLAY GATE: Mission 1 completed with real keyboard input (excavator + dump truck)",
       "ok": true,
-      "seconds": 478.3,
+      "seconds": 453.7,
       "info": {
         "simSeconds": 221.4,
         "delivered": 10.05,
@@ -98,9 +98,9 @@
     {
       "name": "every ready level launches on both builds: no console errors, rendered canvas, region screenshots",
       "ok": true,
-      "seconds": 64.4,
+      "seconds": 71.7,
       "info": {
-        "web": 22,
+        "web": 25,
         "youtube": 5
       }
     }
