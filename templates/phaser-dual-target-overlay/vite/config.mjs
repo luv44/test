@@ -1,5 +1,9 @@
 // One config, two targets:  vite build --mode web  |  --mode youtube
 import { defineConfig } from 'vite';
+import fs from 'node:fs';
+
+// Optional demo pages (demo-*.html) are built too, only when a game has them.
+const pages = Object.fromEntries(['index.html', ...fs.readdirSync('.').filter((f) => /^demo-.*\.html$/.test(f))].map((f) => [f.replace('.html', ''), f]));
 
 const YT_SDK = /\s*<script[^>]*youtube\.com\/game_api\/v1[^>]*><\/script>/;
 
@@ -26,7 +30,7 @@ export default defineConfig(({ mode }) => {
         build: {
             outDir: `dist/${mode}`,
             emptyOutDir: true,
-            rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } },
+            rollupOptions: { input: pages, output: { manualChunks: { phaser: ['phaser'] } } },
             minify: 'terser',
             terserOptions: { compress: { passes: 2 }, mangle: true, format: { comments: false } }
         },

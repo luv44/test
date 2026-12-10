@@ -24,3 +24,7 @@ Testing and limits
 - `tests/smoke.mjs` uses Playwright with a **mock** `ytgame` (no network). It checks call order (firstFrameReady < gameReady), loadData, pause/resume registration and zero console errors. Set `NODE_PATH` to a global playwright install if needed; `REQUIRE_BROWSER_TEST=1` makes a missing browser a failure.
 - The mock proves the integration calls, not Google's rules. Before submitting, run the build in the official free SDK Test Suite
   (https://developers.google.com/youtube/gaming/playables/test_suite) and check Google's size/policy limits.
+
+Optional 3D libraries
+- `playables-workflow/add-lib.sh <game> physics|nav|all [--demo]` adds Jolt Physics / Recast Navigation to one game only.
+  See `templates/phaser-optional-libs/README.md`. A game without them is byte-for-byte as small as before (verified: no lib code in its dist).
