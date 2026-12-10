@@ -1,20 +1,16 @@
 {
-  "date": "2026-12-10T17:18:25.664Z",
-  "passed": 2,
+  "date": "2026-12-10T17:43:12.158Z",
+  "passed": 1,
   "failed": 0,
   "results": [
     {
-      "name": "YouTube build: SDK lifecycle order, cloud save, audio and pause hooks",
+      "name": "every ready level launches on both builds: no console errors, rendered canvas, region screenshots",
       "ok": true,
-      "seconds": 1.5,
+      "seconds": 65,
       "info": {
-        "wasmApiPresentInBrowser": "present"
+        "web": 22,
+        "youtube": 5
       }
-    },
-    {
-      "name": "YouTube build: slow cloud load never overwrites the cloud save (late merge)",
-      "ok": true,
-      "seconds": 5.5
     }
   ]
 }

@@ -194,5 +194,31 @@ export const TESTS = {
             await t.page.reload(); await t.page.waitForSelector('#btn-play'); ok((await t.page.evaluate(() => window.__cm.save.money)) === 0, 'corrupt save should fall back to defaults');
             ok(t.errors.every((e) => !/pageerror/.test(e)), 'page errors on corrupt save: ' + t.errors);
         } finally { await t.close(); }
+    },
+    async 'every ready level launches on both builds: no console errors, rendered canvas, region screenshots'() {
+        const { READY_IDS } = await import('../../src/sim/levels.js');
+        const REGION_SHOT = new Set([1, 6, 11, 16, 21, 26]);
+        const summary = {};
+        for (const target of ['web', 'youtube']) {
+            const t = await launch({ target, viewport: { width: 960, height: 540 }, extra: target === 'web' ? {} : {} });
+            try {
+                await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-play');
+                const ids = target === 'web' ? READY_IDS : [READY_IDS[0], 6, 16, 21, 26].filter((i) => READY_IDS.includes(i));
+                for (const id of ids) {
+                    await t.page.evaluate((i) => window.__cm.start(i), id);
+                    await t.page.waitForFunction((i) => window.__cm.state.screen === 'play' && window.__cm.state.level === i, id, { timeout: 30000 });
+                    await sleep(1500);
+                    const buf = await t.page.screenshot();
+                    ok(buf.length > 12000, `level ${id} (${target}): canvas looks blank (${buf.length} bytes)`);
+                    if (target === 'web' && REGION_SHOT.has(id)) fs.writeFileSync(path.join(SHOTS, `region-level-${id}.png`), buf);
+                    const st = await state(t.page); ok(Object.keys(st.machines).length >= 1, `level ${id}: no machines`);
+                }
+                ok(t.errors.length === 0, `console errors on ${target}: ` + t.errors.slice(0, 3).join(' | '));
+                if (target === 'web') ok(hasLib(t.requests, /recast/i), 'web build should load the Recast navmesh library');
+                if (target === 'youtube') ok(!hasLib(t.requests, /recast|\.wasm/i), 'YouTube build must not load Recast/WASM');
+                summary[target] = ids.length;
+            } finally { await t.close(); }
+        }
+        return summary;
     }
 };

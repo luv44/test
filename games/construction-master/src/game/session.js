@@ -28,7 +28,9 @@ export class Session {
     vibrate(ms) { if (this.settings().haptics && navigator.vibrate) navigator.vibrate(ms); }
     async init() {
         const physics = await PhysicsWorld.create();
-        this.world = await World.create(this.level, { physics });
+        const { createNav } = await import('../sim/nav.js');     // lazy: Recast (web build) is only fetched once a level starts
+        const nav = await createNav(this.level);
+        this.world = await World.create(this.level, { physics, nav });
         this.renderer = new Renderer(this.canvas, this.world, { quality: this.settings().quality });
         this.input = new Input(this); this.input.type = this.world.active.type ?? this.world.activeId;
         for (const m of this.world.machines) this.moveStart[m.id] = [m.x, m.z];

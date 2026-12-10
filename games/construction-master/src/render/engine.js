@@ -33,7 +33,7 @@ export class Renderer {
         this.camera = new THREE.PerspectiveCamera(48, 1, 0.5, 400);
         this.cam = { yaw: -0.7, pitch: 0.62, dist: 26, tx: 0, ty: 1, tz: 0, userUntil: 0, shake: 0 };
         this.models = new Map(); this.frameTimes = []; this.time = 0;
-        this._lights(); this._terrain(); this._environment(); this._zones(); this._machines(); this._props(); this._clumps(); this._particles();
+        this._lights(); this._terrain(); this._environment(); this._zones(); this._machines(); this._props(); this._workers(); this._clumps(); this._particles();
         this.applyQuality();
         this.resize();
     }
@@ -144,6 +144,11 @@ export class Renderer {
         const mdl = make(); this.scene.add(mdl.group); this.models.set(m.id, mdl);
     }
     /** Obstacles, water, rocks, concrete blocks and the outlined target slots for crane work. */
+    _workers() {
+        this.workerModels = []; const list = this.world.workers?.list ?? [];
+        const colors = [C.hivis, C.orange ?? C.hivis, C.hivis, C.yellow];
+        list.forEach((w, i) => { const m = buildWorker(colors[i % colors.length]); this.scene.add(m.group); this.workerModels.push(m); m.update(w); });
+    }
     _props() {
         const W = this.world, L = W.level; this.propMeshes = { rocks: [], blocks: [], ghosts: [] };
         for (const o of W.obstacles) {
@@ -309,7 +314,7 @@ export class Renderer {
         const t0 = performance.now(); this.time += dt;
         this._syncTerrain();
         for (const m of this.world.machines) { if (!this.models.has(m.id)) this._addModel(m); this.models.get(m.id)?.update(m, dt); }
-        this._syncClumps(); this._syncProps(dt); this._gameplayDust(dt); this._updateParticles(dt); this._updateCamera(dt);
+        this._syncClumps(); this._syncProps(dt); this.workerModels?.forEach((m, i) => m.update(this.world.workers.list[i])); this._gameplayDust(dt); this._updateParticles(dt); this._updateCamera(dt);
         const pulse = 0.6 + 0.4 * Math.sin(this.time * 3); for (const z of this.zoneMeshes) z.ring.material.opacity = pulse * 0.6 + 0.35;
         this.renderer.render(this.scene, this.camera);
         this.lastRenderMs = performance.now() - t0; this._adapt(dt * 1000);

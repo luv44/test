@@ -89,6 +89,8 @@ async function main() {
             get target() { return platform.target; },
             /** test-only deterministic clock: advance n fixed steps with the CURRENT real input state */
             step: (n = 1) => session?.stepManual(n),
+            /** test-only: jump straight into a level (bypasses unlock gating) */
+            start: async (id) => { await teardown(); await launch(levelById(id)); },
             heightAt: (x, z) => (session ? session.world.terrain.heightAt(x, z) : 0)
         }) });
     }
