@@ -35,7 +35,23 @@ export function verify(game, { smoke = false } = {}) {
         add('youtube.relative-paths', /(?:src|href)="\//.test(ytHtml) ? 'fail' : 'pass', 'root-absolute paths break when hosted in a sub-path');
         const files = listFiles(path.join(game, 'dist/youtube'));
         const bytes = files.reduce((n, f) => n + fs.statSync(f.abs).size, 0);
-        add('youtube.size', 'manual', `${files.length} files, ${(bytes / 1048576).toFixed(2)} MiB. Compare with Google's current size limits (not verifiable offline).`);
+        const MiB = 1048576;
+        add('youtube.total-size', bytes < 250 * MiB ? 'pass' : 'fail', `${files.length} files, ${(bytes / MiB).toFixed(2)} MiB (limit: total < 250 MiB)`);
+        add('youtube.file-count', files.length <= 8000 ? 'pass' : 'fail', `${files.length} files (limit 8000)`);
+        const badNames = files.filter((f) => !/^[A-Za-z0-9_.\-\/]+$/.test(f.name));
+        add('youtube.file-names', badNames.length ? 'fail' : 'pass', badNames.map((f) => f.name).slice(0, 3).join(', ') || 'only [A-Za-z0-9_.-] characters');
+        const big = files.filter((f) => fs.statSync(f.abs).size >= 512 * 1024);
+        add('youtube.large-files', big.length ? 'warn' : 'pass', big.length ? big.map((f) => `${f.name} ${(fs.statSync(f.abs).size / MiB).toFixed(1)} MiB`).join(', ') + ' (official guidance: individual files SHOULD stay under 512 KiB)' : 'every file under 512 KiB');
+        add('youtube.initial-size', 'manual', "Initial download must be < 30 MiB: sum of the files index.html loads before gameReady; confirm in the Test Suite");
+        // APIs the official requirements say a Playable must not rely on, or that YouTube may reject
+        const jsFiles = files.filter((f) => f.name.endsWith('.js')).map((f) => [f.name, fs.readFileSync(f.abs, 'utf8')]);
+        const scan = (re) => jsFiles.filter(([, t]) => re.test(t)).map(([n]) => n);
+        const vis = scan(/visibilitychange|document\.hidden|document\.visibilityState/);
+        add('youtube.no-page-visibility', vis.length ? 'warn' : 'pass', vis.join(', ') || 'no Page Visibility API (use SDK onPause/onResume)');
+        const lang = scan(/navigator\.languages?\b/);
+        add('youtube.no-navigator-language', lang.length ? 'warn' : 'pass', lang.join(', ') || 'no navigator.language');
+        const risky = scan(/WebAssembly\.|\beval\(|new Function\(|new Worker\(/);
+        add('youtube.no-wasm-eval-workers', risky.length ? 'warn' : 'pass', risky.join(', ') || 'no WebAssembly, eval, new Function or Worker in the shipped JS');
         add('youtube.no-wasm-files', files.some((f) => f.name.endsWith('.wasm')) ? 'warn' : 'pass', 'embedded WASM avoids separate .wasm requests');
     }
 
@@ -66,7 +82,7 @@ export function verify(game, { smoke = false } = {}) {
     } else add('runtime.smoke', 'manual', 'run with --smoke (or npm test) for the mock-SDK lifecycle test');
 
     add('cert.test-suite', 'manual', "Run dist/youtube in Google's YouTube Playables Test Suite and review every reported SDK call");
-    add('cert.policy', 'manual', 'Read the current YouTube Playables certification/policy requirements (content, audio, size, performance); this environment could not fetch them');
+    add('cert.policy', 'manual', 'Review the content/policy parts of the official certification requirements that cannot be checked automatically (no ads/payments, content rating, accessibility, real-device performance)');
     add('cert.metadata', 'manual', 'Prepare title, description, thumbnail and any rating/disclosure fields required at submission');
     return checks;
 }

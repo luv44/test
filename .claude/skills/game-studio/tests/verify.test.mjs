@@ -41,7 +41,7 @@ test('missing SDK lifecycle calls fail', () => {
 });
 test('manual certification items are never auto-passed', () => {
     const c = verify(makeGame());
-    for (const id of ['cert.test-suite', 'cert.policy', 'cert.metadata', 'youtube.size']) assert.equal(status(c, id), 'manual');
+    for (const id of ['cert.test-suite', 'cert.policy', 'cert.metadata', 'youtube.initial-size']) assert.equal(status(c, id), 'manual');
 });
 test('missing builds fail', () => {
     const g = fs.mkdtempSync(path.join(os.tmpdir(), 'vg-')); fs.mkdirSync(path.join(g, 'src'));
