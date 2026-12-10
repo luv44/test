@@ -99,7 +99,7 @@ export const TESTS = {
             await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-levels');
             await t.page.click('#btn-levels'); await t.page.waitForSelector('#lvl-1');
             ok(await t.page.$eval('#lvl-1', (e) => !e.disabled), 'level 1 should be playable');
-            for (const id of [2, 15, 30]) ok(await t.page.$eval(`#lvl-${id}`, (e) => e.disabled && /development/i.test(e.textContent)), `level ${id} must be shown as in development`);
+            for (const id of [4, 9, 28]) ok(await t.page.$eval(`#lvl-${id}`, (e) => e.disabled && /development/i.test(e.textContent)), `level ${id} must be shown as in development`);
             await t.page.screenshot({ path: path.join(SHOTS, 'contracts.png') });
             await t.page.getByText('Menu', { exact: true }).click(); await t.page.click('#btn-garage'); await t.page.waitForSelector('#veh-excavator');
             ok(await t.page.$eval('#buy-crane', (e) => e.disabled), 'cannot afford crane at $0');

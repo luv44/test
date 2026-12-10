@@ -1,12 +1,104 @@
 {
-  "date": "2026-12-10T17:43:12.158Z",
-  "passed": 1,
+  "date": "2026-12-10T18:05:28.956Z",
+  "passed": 12,
   "failed": 0,
   "results": [
     {
+      "name": "YouTube build static checks: no wasm/eval/workers, file names, sizes, no ads/payments",
+      "ok": true,
+      "seconds": 0,
+      "info": {
+        "files": 7,
+        "totalKiB": 5826,
+        "largestKiB": 5152,
+        "over512KiB": [
+          "assets/jolt-physics-Cwx3Y-rT.js 5.0 MiB"
+        ]
+      }
+    },
+    {
+      "name": "menu loads without 3D engine or Jolt (web)",
+      "ok": true,
+      "seconds": 0.4
+    },
+    {
+      "name": "YouTube build: SDK lifecycle order, cloud save, audio and pause hooks",
+      "ok": true,
+      "seconds": 2.3,
+      "info": {
+        "wasmApiPresentInBrowser": "present"
+      }
+    },
+    {
+      "name": "YouTube build: slow cloud load never overwrites the cloud save (late merge)",
+      "ok": true,
+      "seconds": 5.6
+    },
+    {
+      "name": "level starts; pause with Esc, resume, restart",
+      "ok": true,
+      "seconds": 6.1
+    },
+    {
+      "name": "menu screens: contracts, garage, settings; unfinished levels are disabled",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "name": "touch controls drive and operate the machines (phone)",
+      "ok": true,
+      "seconds": 4.9
+    },
+    {
+      "name": "responsive: no overflow and HUD visible across screen sizes",
+      "ok": true,
+      "seconds": 26.5,
+      "info": {
+        "phone-portrait": {
+          "fps": 26
+        },
+        "phone-landscape": {
+          "fps": 26
+        },
+        "tablet": {
+          "fps": 11
+        },
+        "desktop": {
+          "fps": 12
+        },
+        "ultrawide": {
+          "fps": 11
+        }
+      }
+    },
+    {
+      "name": "resize keeps game state (rotate phone mid-mission)",
+      "ok": true,
+      "seconds": 1.8
+    },
+    {
+      "name": "GAMEPLAY GATE: Mission 1 completed with real keyboard input (excavator + dump truck)",
+      "ok": true,
+      "seconds": 478.3,
+      "info": {
+        "simSeconds": 221.4,
+        "delivered": 10.05,
+        "trips": 3,
+        "stars": 3,
+        "money": 2459,
+        "spills": 12,
+        "collisions": 0
+      }
+    },
+    {
+      "name": "saved progress persists across reloads (web localStorage)",
+      "ok": true,
+      "seconds": 0.2
+    },
+    {
       "name": "every ready level launches on both builds: no console errors, rendered canvas, region screenshots",
       "ok": true,
-      "seconds": 65,
+      "seconds": 64.4,
       "info": {
         "web": 22,
         "youtube": 5
