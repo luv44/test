@@ -159,10 +159,10 @@ export class World {
 
     // ---- main step ----------------------------------------------------------------------------------------
     /** Advance by real time; runs as many fixed steps as needed. */
-    advance(realDt) {
-        this.acc += Math.min(realDt, 0.1);
-        let n = 0;
-        while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; }
+    advance(realDt, cap = 0.1) {
+        this.acc += Math.min(realDt, cap);
+        let n = 0; const max = Math.ceil(cap / STEP) + 1;
+        while (this.acc >= STEP && n < max) { this.step(STEP); this.acc -= STEP; n++; }
     }
 
     step(dt = STEP) {

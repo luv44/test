@@ -56,3 +56,5 @@ export class Mission {
             result: this.result };
     }
 }
+
+export const objectiveLabel = (o) => (OBJECTIVES[o.type] ? OBJECTIVES[o.type].label(o) : o.type);
