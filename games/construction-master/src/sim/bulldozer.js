@@ -25,7 +25,7 @@ export class Bulldozer {
         // blade works the terrain while moving forward (cut high spots, fill hollows) at three points across its width
         if (this.speed > 0.15 && world.terrain) for (const lz of [-1.2, 0, 1.2]) {
             const p = fromLocal(D.bladeX + 0.2, lz, this.x, this.z, this.yaw);
-            if (world.terrain.inside(p[0], p[1]) && this.bladeY < world.terrain.heightAt(p[0], p[1]) + 0.5) this.carry = world.terrain.cutAndFill(p[0], p[1], 0.85, this.bladeY, this.carry);
+            if (world.terrain.inside(p[0], p[1]) && this.bladeY < world.terrain.heightAt(p[0], p[1]) + 0.35) this.carry = world.terrain.cutAndFill(p[0], p[1], 0.85, this.bladeY, this.carry);
         }
     }
     buildBodies(p) { this.parts = { body: p.addKinematicBox([2.2, 0.75, 1.5], [this.x, 0.9, this.z]), blade: p.addKinematicBox([0.3, 0.6, DOZER.bladeHalf], [this.x, this.bladeY + 0.6, this.z]) }; }

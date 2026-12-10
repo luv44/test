@@ -5,13 +5,22 @@ import { h } from './dom.js';
 const clamp1 = (v) => Math.max(-1, Math.min(1, v));
 const KEYS = {
     excavator: { drive: ['w', 's'], turn: ['a', 'd'], boom: ['arrowup', 'arrowdown'], swing: ['arrowleft', 'arrowright'], arm: ['e', 'q'], bucket: ['x', 'z'] },
-    dumptruck: { throttle: ['w', 's'], steer: ['d', 'a'], tip: ['e', 'q'] }
+    dumptruck: { throttle: ['w', 's'], steer: ['d', 'a'], tip: ['e', 'q'] },
+    loader: { throttle: ['w', 's'], steer: ['d', 'a'], lift: ['arrowup', 'arrowdown'], tilt: ['x', 'z'] },
+    bulldozer: { drive: ['w', 's'], turn: ['a', 'd'], blade: ['arrowup', 'arrowdown'] },
+    roller: { throttle: ['w', 's'], steer: ['d', 'a'] },
+    crane: { slew: ['arrowleft', 'arrowright'], trolley: ['arrowup', 'arrowdown'], hoist: ['e', 'q'], grab: [' ', ''] }
 };
 // pair = [positive key, negative key]. NB excavator: turn>0 = left turn (A), swing>0 = left (arrow-left), truck steer>0 = right (D).
 const HELP = {
     excavator: '<b>W/S</b> drive · <b>A/D</b> turn · <b>←/→</b> swing · <b>↑/↓</b> boom · <b>Q/E</b> arm · <b>Z/X</b> bucket · <b>Tab</b> switch',
-    dumptruck: '<b>W/S</b> drive · <b>A/D</b> steer · <b>E/Q</b> bed up/down · <b>Tab</b> switch'
+    dumptruck: '<b>W/S</b> drive · <b>A/D</b> steer · <b>E/Q</b> bed up/down · <b>Tab</b> switch',
+    loader: '<b>W/S</b> drive · <b>A/D</b> steer · <b>↑/↓</b> lift arm · <b>Z/X</b> curl/dump bucket · <b>Tab</b> switch',
+    bulldozer: '<b>W/S</b> drive · <b>A/D</b> turn · <b>↑/↓</b> raise/lower blade · <b>Tab</b> switch',
+    roller: '<b>W/S</b> drive · <b>A/D</b> steer · <b>Tab</b> switch',
+    crane: '<b>←/→</b> swing jib · <b>↑/↓</b> trolley out/in · <b>E/Q</b> hook up/down · <b>Space</b> grab / release'
 };
+const RSTICK = { excavator: 'SWING / BOOM', loader: 'TILT / LIFT', bulldozer: 'BLADE', crane: 'HOOK' };
 
 export class Input {
     constructor(session) {
@@ -37,8 +46,8 @@ export class Input {
         if (k === 'p' && down) { this.s.requestPause(); return; }
         if (this.s.paused) return;
         if (down && k === 'tab') { e.preventDefault(); this.s.cycle(e.shiftKey ? -1 : 1); return; }
-        if (down && /^[1-9]$/.test(k)) { const m = this.s.world.machines[Number(k) - 1]; if (m) this.s.switchTo(m.id); return; }
-        const used = new Set(Object.values(KEYS.excavator).concat(Object.values(KEYS.dumptruck)).flat());
+        if (down && /^[1-9]$/.test(k)) { const m = this.s.world.playable[Number(k) - 1]; if (m) this.s.switchTo(m.id); return; }
+        const used = new Set(Object.values(KEYS).flatMap((t) => Object.values(t).flat()).filter(Boolean));
         if (used.has(k)) { e.preventDefault(); down ? this.keys.add(k) : this.keys.delete(k); }
     }
     _move(e) {
@@ -59,7 +68,7 @@ export class Input {
         if (this.touchWanted()) {
             const t = this.touchRoot = h('div', { id: 'touch' }); root.append(t); this.holdEls = {}; this.stickEls = {};
             this._stick(t, 'L', 'DRIVE', { left: 'calc(var(--sal) + 18px)', bottom: 'calc(var(--sab) + 18px)' });
-            this._stick(t, 'R', this.type === 'excavator' ? 'SWING / BOOM' : '', { right: 'calc(var(--sar) + 18px)', bottom: 'calc(var(--sab) + 18px)' });
+            this._stick(t, 'R', RSTICK[this.type] ?? '', { right: 'calc(var(--sar) + 18px)', bottom: 'calc(var(--sab) + 18px)' });
             const btn = (key, label, pos) => { const b = h('button', { class: 'hold', 'data-hold': key, 'aria-label': label, style: pos, text: label }); this._holdBtn(b, key); t.append(b); this.holdEls[key] = b; };
             this.rebuildButtons = () => {
                 for (const b of Object.values(this.holdEls)) b.remove(); this.holdEls = {};
@@ -67,6 +76,8 @@ export class Input {
                 if (this.type === 'excavator') {
                     btn('armIn', 'ARM IN', { right: `calc(${R} + 68px)`, bottom: BR }); btn('armOut', 'ARM OUT', { right: R, bottom: BR });
                     btn('curl', 'CURL', { right: `calc(${R} + 68px)`, bottom: BR2 }); btn('dump', 'DUMP', { right: R, bottom: BR2 });
+                } else if (this.type === 'crane') {
+                    btn('grab', 'GRAB / DROP', { right: R, bottom: BR });
                 } else if (this.type === 'dumptruck') {
                     btn('bedUp', 'BED UP', { right: R, bottom: 'calc(var(--sab) + 18px)' }); btn('bedDown', 'BED DOWN', { right: `calc(${R} + 68px)`, bottom: 'calc(var(--sab) + 18px)' });
                 }
@@ -79,7 +90,7 @@ export class Input {
     }
     refreshType(type) {
         this.type = type; this.hold = {}; this.stick.L.x = this.stick.L.y = this.stick.R.x = this.stick.R.y = 0;
-        if (this.touchRoot) { this.rebuildButtons?.(); const lab = this.touchRoot.querySelector('[data-stick="R"] .lab'); if (lab) lab.textContent = type === 'excavator' ? 'SWING / BOOM' : ''; const r = this.touchRoot.querySelector('[data-stick="R"]'); if (r) r.style.display = type === 'excavator' ? '' : 'none'; }
+        if (this.touchRoot) { this.rebuildButtons?.(); const lab = this.touchRoot.querySelector('[data-stick="R"] .lab'); if (lab) lab.textContent = RSTICK[type] ?? ''; const r = this.touchRoot.querySelector('[data-stick="R"]'); if (r) r.style.display = RSTICK[type] ? '' : 'none'; }
         if (this.help) this.help.innerHTML = HELP[type] ?? '';
     }
     _holdBtn(b, key) {
@@ -109,6 +120,10 @@ export class Input {
             const K = KEYS.excavator;
             return { drive: clamp1(k(K.drive) + L.y), turn: clamp1(k(K.turn) - L.x), swing: clamp1(k(K.swing) - R.x), boom: clamp1(k(K.boom) + R.y), arm: clamp1(k(K.arm) + hb('armOut', 'armIn')), bucket: clamp1(k(K.bucket) + hb('dump', 'curl')) };
         }
+        if (type === 'loader') { const K = KEYS.loader; return { throttle: clamp1(k(K.throttle) + L.y), steer: clamp1(k(K.steer) + L.x), lift: clamp1(k(K.lift) + R.y), tilt: clamp1(k(K.tilt) + R.x) }; }
+        if (type === 'bulldozer') { const K = KEYS.bulldozer; return { drive: clamp1(k(K.drive) + L.y), turn: clamp1(k(K.turn) - L.x), blade: clamp1(k(K.blade) + R.y) }; }
+        if (type === 'roller') { const K = KEYS.roller; return { throttle: clamp1(k(K.throttle) + L.y), steer: clamp1(k(K.steer) + L.x) }; }
+        if (type === 'crane') { const K = KEYS.crane; return { slew: clamp1(k(K.slew) - L.x), trolley: clamp1(k(K.trolley) + L.y), hoist: clamp1(k(K.hoist) + R.y), grab: this.keys.has(' ') || h2.grab ? 1 : 0 }; }
         const K = KEYS.dumptruck;
         return { throttle: clamp1(k(K.throttle) + L.y), steer: clamp1(k(K.steer) + L.x), tip: clamp1(k(K.tip) + hb('bedUp', 'bedDown')) };
     }

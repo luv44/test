@@ -3,7 +3,7 @@ import { World } from '../sim/world.js';
 import { PhysicsWorld } from '../sim/physics.js';
 import { Renderer } from '../render/engine.js';
 import { Input } from '../ui/input.js';
-import { inZone } from '../sim/geometry.js';
+import { Blocks } from '../sim/mission.js';
 import { h } from '../ui/dom.js';
 
 const TUT = [
@@ -36,8 +36,8 @@ export class Session {
         window.addEventListener('resize', this.onResize);
         this.input.buildTouch(this.ctx.root);
         const t = this.level.tutorial && !this.ctx.getSave().tutorialDone && this.settings().tutorialHints; this.tutIndex = t ? 0 : -1;
-        this.ctx.ui.showHUD(this.level, this.world.machines.map((m) => ({ id: m.id, type: m.type ?? m.id })));
-        this.ctx.ui.setVehicles(this.world.machines.map((m) => ({ id: m.id, type: m.type ?? m.id })), this.world.activeId);
+        this.ctx.ui.showHUD(this.level, this.world.playable.map((m) => ({ id: m.id, type: m.type ?? m.id })));
+        this.ctx.ui.setVehicles(this.world.playable.map((m) => ({ id: m.id, type: m.type ?? m.id })), this.world.activeId);
         this.arrow = h('div', { class: 'arrow', id: 'objective-arrow', text: '▼' }); this.ctx.root.append(this.arrow);
         this.touchModeFn = () => this.input.touchWanted(); this.ctx.touchMode = this.touchModeFn;
         this.refreshTutorial(true);
@@ -61,7 +61,7 @@ export class Session {
     cycle(d) { this.world.cycleVehicle(d); this.afterSwitch(); }
     afterSwitch() {
         this.world.clearControls(); this.input.refreshType(this.type); this.ctx.audio.switchVehicle();
-        this.ctx.ui.setVehicles(this.world.machines.map((m) => ({ id: m.id, type: m.type ?? m.id })), this.world.activeId);
+        this.ctx.ui.setVehicles(this.world.playable.map((m) => ({ id: m.id, type: m.type ?? m.id })), this.world.activeId);
     }
 
     loop(now) {
@@ -82,18 +82,32 @@ export class Session {
         for (let i = 0; i < n && !this.paused; i++) { w.clearControls(); w.setControls(this.input.controls(this.type)); w.step(); this.handleEvents(); }
         return w.time;
     }
+    /** World point the objective arrow should point at (zone centre, next empty block slot, or the haul sites). */
+    targetPoint() {
+        const w = this.world, L = this.level.zones ?? {};
+        for (const o of w.mission.objectives) {
+            if (o.done) continue;
+            if (o.type === 'haul') {
+                const loaded = this.truckLoad() > 0.8 || (w.activeId.startsWith('dumptruck') && w.stats.delivered > 0), z = (loaded && L.dump) ? L.dump : (L.dig ?? L.dump);
+                return z ? { x: z.x ?? (z.x0 + z.x1) / 2, z: z.z ?? (z.z0 + z.z1) / 2, dump: z === L.dump } : null;
+            }
+            if (o.zone) return { x: o.zone.x ?? (o.zone.x0 + o.zone.x1) / 2, z: o.zone.z ?? (o.zone.z0 + o.zone.z1) / 2 };
+            if (o.type === 'placeBlocks') { const f = new Set(Blocks.slotsFilled(o, w)), s = o.slots.find((_, i) => !f.has(i)); if (s) return { x: s.x, z: s.z, dump: true }; }
+        }
+        return null;
+    }
     updateArrow() {
-        const w = this.world, a = this.arrow; if (!a) return; const L = this.level.zones;
-        const loaded = this.truckLoad() > 0.8, z = (loaded || (w.activeId === 'dumptruck' && w.stats.delivered > 0)) && L.dump ? L.dump : (L.dig ?? L.dump); if (!z) { a.style.display = 'none'; return; }
-        const p = this.renderer.project(z.x, 5, z.z), W = this.canvas.clientWidth, H = this.canvas.clientHeight, m = 38;
+        const a = this.arrow; if (!a) return; const t = this.targetPoint(); if (!t) { a.style.display = 'none'; return; }
+        const p = this.renderer.project(t.x, 5, t.z), W = this.canvas.clientWidth, H = this.canvas.clientHeight, m = 38;
         a.style.display = ''; a.style.left = Math.max(m, Math.min(W - m, p.x)) + 'px'; a.style.top = Math.max(m + 60, Math.min(H - 120, p.y)) + 'px';
-        a.style.color = z === L.dump ? 'var(--blue)' : 'var(--yellow)';
+        a.style.color = t.dump ? 'var(--blue)' : 'var(--yellow)';
     }
     handleEvents() {
         const w = this.world, A = this.ctx.audio;
         for (const e of w.events.splice(0)) {
             if (e.type === 'bump') { A.thud(1); this.renderer.cam.shake = 0.5; this.vibrate(30); }
             else if (e.type === 'pour') A.pour();
+            else if (e.type === 'grab' || e.type === 'release') A.thud(0.6);
             else if (e.type === 'deliver') A.deliver();
             else if (e.type === 'spill') A.thud(0.4);
             else if (e.type === 'objective') A.objective();
@@ -103,9 +117,14 @@ export class Session {
     updateAudio(dt) {
         const A = this.ctx.audio, w = this.world;
         for (const m of w.machines) A.engine(m.id, Math.min(1, (m.moving ?? Math.abs(m.speed ?? 0) / 8)), m.id === w.activeId);
-        const ex = w.byId.get('excavator'), c = ex?.controls;
-        if (ex && c) { A.hydraulics('boom', Math.abs(c.boom)); A.hydraulics('arm', Math.abs(c.arm)); A.hydraulics('bucket', Math.abs(c.bucket)); A.hydraulics('swing', Math.abs(c.swing) * 0.6); }
-        const t = w.byId.get('dumptruck'); if (t) { A.hydraulics('bed', Math.abs(t.controls.tip) * (Math.abs(t.speed) < 1.2 ? 1 : 0)); A.reverseBeep(t.speed < -0.2, dt); }
+        for (const m of w.machines) {
+            const c = m.controls, id = m.id;
+            if (m.type === 'excavator') { A.hydraulics(id + 'boom', Math.abs(c.boom)); A.hydraulics(id + 'arm', Math.abs(c.arm)); A.hydraulics(id + 'bucket', Math.abs(c.bucket)); A.hydraulics(id + 'swing', Math.abs(c.swing) * 0.6); }
+            else if (m.type === 'loader') { A.hydraulics(id + 'lift', Math.abs(c.lift)); A.hydraulics(id + 'tilt', Math.abs(c.tilt)); }
+            else if (m.type === 'bulldozer') A.hydraulics(id + 'blade', Math.abs(c.blade));
+            else if (m.type === 'crane') { A.hydraulics(id + 'slew', Math.abs(c.slew) * 0.6); A.hydraulics(id + 'trolley', Math.abs(c.trolley) * 0.5); A.hydraulics(id + 'hoist', Math.abs(c.hoist) * 0.7); }
+        }
+        const trucks = w.machines.filter((m) => m.type === 'dumptruck'); for (const t of trucks) A.hydraulics(t.id + 'bed', Math.abs(t.controls.tip) * (Math.abs(t.speed) < 1.2 ? 1 : 0)); A.reverseBeep(w.machines.some((m) => m.speed < -0.2 && (m.type === 'dumptruck' || m.type === 'loader')), dt);
     }
     finish(result) {
         if (this.over) return; this.over = true; this.world.clearControls();

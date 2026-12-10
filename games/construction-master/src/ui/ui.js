@@ -142,11 +142,11 @@ export class UI {
     }
     updateHUD(snap) {
         if (!this.hudEl) return; const q = (id) => this.hudEl.querySelector(id), ms = snap.mission;
-        const clockEl = q('#hud-clock'); clockEl.textContent = `⏱ ${clock(ms.timeLeft)}`; clockEl.classList.toggle('low', ms.timeLeft < 30);
+        const clockEl = q('#hud-clock'); clockEl.textContent = this.level?.sandbox ? '⏱ ∞' : `⏱ ${clock(ms.timeLeft)}`; clockEl.classList.toggle('low', ms.timeLeft < 30);
         const rows = ms.objectives.map((o) => `<div class="o${o.done ? ' done' : ''}">${o.done ? '✔ ' : ''}${o.label}<div class="meter"><i style="width:${Math.round(o.progress * 100)}%"></i></div><small>${o.detail}</small></div>`).join('');
         const obj = q('#hud-obj'); const html = `<div class="name">Contract ${this.level?.id ?? ''} · ${this.level?.name ?? ''}</div>${rows}`; if (obj.dataset.h !== html) { obj.innerHTML = html; obj.dataset.h = html; }
         q('#hud-money').textContent = money(this.save().money);
-        const frac = ms.budgetLeft / (this.level?.budget ?? 1); q('#hud-budget').innerHTML = `<div class="name">Budget</div>${money(ms.budgetLeft)}<div class="meter"><i style="width:${Math.round(frac * 100)}%;background:${frac < 0.25 ? 'var(--red)' : ''}"></i></div>`;
+        const frac = ms.budgetLeft / (this.level?.budget ?? 1); q('#hud-budget').innerHTML = this.level?.sandbox ? '<div class="name">Sandbox</div>No limits' : `<div class="name">Budget</div>${money(ms.budgetLeft)}<div class="meter"><i style="width:${Math.round(frac * 100)}%;background:${frac < 0.25 ? 'var(--red)' : ''}"></i></div>`;
         if (this._lastTut !== undefined) this.renderTutorial();
     }
     activeVehicleChanged(machines, id) { this.setVehicles(machines, id); }

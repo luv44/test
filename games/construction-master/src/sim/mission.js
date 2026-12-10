@@ -62,7 +62,7 @@ export class Mission {
         this.level = level; this.world = world;
         this.objectives = level.objectives.map((o, i) => ({ ...o, index: i, done: false, progress: 0 }));
         // levelGround target 'auto' = just under the zone's mean height, so the job is feasible with the soil already on site (excess stays in the blade)
-        for (const o of this.objectives) if (o.type === 'levelGround' && o.target === 'auto') o.target = Math.round((world.terrain.zoneStats(o.zone, 0, 1).mean - 0.06) * 20) / 20;
+        for (const o of this.objectives) if (o.type === 'levelGround' && o.target === 'auto') o.target = Math.round((world.terrain.zoneStats(o.zone, 0, 1).mean - 0.09) * 20) / 20;
         this.state = 'running';                 // running | won | failed
         this.failReason = null; this.result = null;
         this.timeLimit = level.timeLimit ?? 600; this.budget = level.budget ?? 3000;
@@ -70,7 +70,7 @@ export class Mission {
     }
     get elapsed() { return this.world.time; }
     get cost() { return this.world.cost + this.rentalCost + this.operatingCost; }
-    get operatingCost() { return (this.level.opCostPerSecond ?? 1.0) * this.world.machines.length * this.world.time; }
+    get operatingCost() { return (this.level.opCostPerSecond ?? 1.0) * this.world.playable.length * this.world.time; }
     get rentalCost() { return 0; }
 
     update(dt = 1 / 60) {

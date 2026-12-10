@@ -18,7 +18,7 @@ export class Roller {
         this.speed = approach(this.speed, want, (c.throttle === 0 ? 3.5 : R.accel) * dt);
         this.steer = approach(this.steer, clamp(c.steer, -1, 1) * R.maxSteer, 1.8 * dt);
         this.yaw -= (this.speed / R.wheelbase) * Math.tan(this.steer) * dt;
-        if (Math.abs(this.speed) < 0.5) this.yaw -= clamp(c.steer, -1, 1) * 0.5 * dt;
+        if (Math.abs(this.speed) < 0.5) this.yaw -= clamp(c.steer, -1, 1) * 1.1 * dt;     // pivot assist (arcade)
         const f = fwd(this.yaw); this.x += f[0] * this.speed * dt; this.z += f[1] * this.speed * dt;
         this.drumRot += (this.speed / 0.8) * dt; this.moving = Math.min(1, Math.abs(this.speed) / R.maxFwd);
         this.vibrating = Math.abs(this.speed) > 0.3;

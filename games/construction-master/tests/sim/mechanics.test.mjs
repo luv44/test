@@ -6,7 +6,7 @@ import { PhysicsWorld } from '../../src/sim/physics.js';
 import { run } from './bots.mjs';
 import { levelZone, compactZone, pushRocksOut, placeBlocks, over, craneMoveTo } from './bots2.mjs';
 
-let physics; const phys = async () => (physics ??= await PhysicsWorld.create());
+let physics; const phys = async () => { physics ??= await PhysicsWorld.create(); physics.clearAll(); return physics; };
 const base = { terrain: { size: 48, n: 64 }, zones: {}, obstacles: [], timeLimit: 900, budget: 99999, reward: 1000, opCostPerSecond: 0, spillFee: 0, collisionFee: 0 };
 const mk = async (extra) => World.create({ id: 99, name: 't', ...base, ...extra }, { physics: await phys() });
 
@@ -55,4 +55,14 @@ test('wheel loader digs a pile, dumps into the truck bed; truck hauls it to the 
     loaderHaulMission(w, { route: [[6, 19], [-14, 19], [-15, 6]] });
     assert.equal(w.mission.state, 'won', `delivered ${w.stats.delivered.toFixed(2)} in ${w.time.toFixed(0)}s, spills ${w.stats.spills}, glitches ${w.stats.glitches ?? 0}`);
     assert.ok(w.stats.spilledVolume < 3, 'little soil spilled');
+});
+
+test('excavator digs a trench to depth and heaps the spoil beside it', async () => {
+    const { digPit } = await import('./bots2.mjs');
+    const zone = { x0: 2, z0: -1.4, x1: 9, z1: 1.4 };
+    const w = await mk({ terrain: { size: 48, n: 64, noise: 0.03 }, zones: { dump: { x0: -2, z0: 4, x1: 12, z1: 10 } }, vehicles: [{ type: 'excavator', x: -3.5, z: 0, yaw: 0 }], objectives: [{ type: 'digTo', zone, depth: 0.8, share: 0.85 }] });
+    const v0 = w.terrain.totalVolume();
+    digPit(w, w.byId.get('excavator'), zone, 0.8);
+    assert.equal(w.mission.state, 'won', `pit ${w.terrain.shareBelow(zone, -0.68).toFixed(2)} in ${w.time.toFixed(0)}s`);
+    const ex = w.byId.get('excavator'); assert.ok(Math.abs(w.terrain.totalVolume() + ex.bucket.volume + w.clumps.reduce((a, c) => a + c.volume, 0) - v0) < 1e-5, 'soil conserved');
 });

@@ -65,16 +65,17 @@ export function pushRocksOut(w, dz, zone) {
         const left = w.rocks.map((r) => w.physics.position(r.h)).filter((p) => p[0] >= zone.x0 && p[0] <= zone.x1 && p[2] >= zone.z0 && p[2] <= zone.z1);
         if (!left.length) return;
         const r = left[0];
-        setBlade(w, dz, 0.9); driveGen(w, dz, r[0], zone.z0 - 4.5, { radius: 0.7 }); faceYaw(w, dz, -Math.PI / 2 * -1);   // face +z (yaw = -90deg)
-        faceYaw(w, dz, -Math.PI / 2); setBlade(w, dz, 0.0);
+        setBlade(w, dz, 0.9); driveGen(w, dz, r[0], zone.z0 - 4.5, { radius: 0.7 });
+        faceYaw(w, dz, -Math.PI / 2); setBlade(w, dz, 0.6);          // face +z; blade high enough not to graze the terrain
         straight(w, dz, zone.z1 - dz.z + 4.5, { speed: 0.7 }); setBlade(w, dz, 0.9); straight(w, dz, -(dz.z - (zone.z0 - 4.5)), { speed: 1 });
     }
 }
 
 // ------------------------------------------------------------------ roller
-export function compactZone(w, ro, zone, { passes = 4 } = {}) {
+export function compactZone(w, ro, zone, { passes = 8 } = {}) {
     const lane = 2.0, x0 = zone.x0 - 2.5, x1 = zone.x1 + 2.5; let dir = 1;
-    for (let pass = 0; pass < passes && !over(w); pass++) for (let z = zone.z0 + 0.6 + (pass % 2) * 0.9; z <= zone.z1 + 0.4 && !over(w); z += lane) {
+    const done = () => w.mission.objectives.every((o) => o.type !== 'compact' || o.done);
+    for (let pass = 0; pass < passes && !over(w) && !done(); pass++) for (let z = zone.z0 + 0.6 + (pass % 2) * 0.9; z <= zone.z1 + 1.1 && !over(w) && !done(); z += lane) {
         const xs = dir > 0 ? x0 : x1, xe = dir > 0 ? x1 : x0;
         driveGen(w, ro, xs, z, { radius: 0.6 }); faceYaw(w, ro, dir > 0 ? 0 : Math.PI);
         straight(w, ro, Math.abs(xe - ro.x), { speed: 1 }); dir = -dir;
@@ -122,7 +123,7 @@ export function loaderScoop(w, l, base, maxDrive = 8) {
 export function loaderDump(w, l, base, bedCentre) {
     faceYaw(w, l, -Math.PI / 2);                              // face +z (towards the truck)
     setLoader(w, l, 0.55, -0.75);
-    runUntil(w, () => l.z >= bedCentre[1] - 3.75 || over(w), 15, () => { l.controls.throttle = 0.45; });
+    runUntil(w, () => l.z >= bedCentre[1] - 4.1 || over(w), 15, () => { l.controls.throttle = 0.45; });
     stop(l); brakeGen(w, l, 0.8);
     setLoader(w, l, 1.0, -0.2); setLoader(w, l, 1.0, 1.1, 6); run(w, 1.5); setLoader(w, l, 1.0, -0.6, 6);
     setLoader(w, l, 0.3, -0.6);
@@ -135,7 +136,7 @@ export function truckCycle(w, tr, { dump, route, loadAt }) {
     driveGen(w, tr, dump.x + (ux / ul) * 3.0, dump.z + (uz / ul) * 3.0, { radius: 1.0 }); brakeGen(w, tr, 2);
     runUntil(w, () => tr.tilt >= 0.99 * 58 * D || over(w), 16, () => { tr.controls.tip = 1; }); tr.controls.tip = 0; run(w, 5);
     runUntil(w, () => tr.tilt <= 0.001 || over(w), 16, () => { tr.controls.tip = -1; }); tr.controls.tip = 0;
-    for (const wp of route) driveGen(w, tr, wp[0], wp[1], { radius: 2.0 });
+    for (const wp of route) driveGen(w, tr, wp[0], wp[1], { radius: wp[2] ?? 2.0 });
     driveGen(w, tr, loadAt[0], loadAt[1], { radius: 0.5 }); brakeGen(w, tr, 1.5); faceYaw(w, tr, 0);
 }
 export function loaderHaulMission(w, { base = [0, 0], loadAt = [0.5, 6], route, want = 4.6 } = {}) {
@@ -147,4 +148,28 @@ export function loaderHaulMission(w, { base = [0, 0], loadAt = [0.5, 6], route, 
         if (over(w)) break;
         truckCycle(w, tr, { dump, route, loadAt });
     }
+}
+
+// ------------------------------------------------------------------ excavator: dig a pit/trench and heap the spoil
+import { digCycle, goPose, poseAt, stopExcavator } from './bots.mjs';
+export function digPit(w, ex, zone, depth, { dumpSwing = -Math.PI / 2, maxCycles = 40 } = {}) {
+    ex.x0 = ex.x;
+    const goal = -depth + 0.15;
+    const pick = () => {
+        let best = null;
+        for (const r of [4.4, 4.8, 5.2, 5.6, 6.0, 6.4]) for (const sw of [-0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4]) {
+            const a = ex.yaw + sw, px = ex.x + Math.cos(a) * (r + 0.05), pz = ex.z - Math.sin(a) * (r + 0.05);
+            if (px < zone.x0 || px > zone.x1 || pz < zone.z0 || pz > zone.z1) continue;
+            const surf = w.terrain.heightAt(px, pz), excess = surf - goal;
+            if (excess > 0.05 && (!best || excess > best.excess)) best = { r, sw, surf, excess, y2: surf - 0.45, y3: surf - 0.6 };
+        }
+        return best;
+    };
+    for (let c = 0; c < maxCycles && !over(w); c++) {
+        if (!pick()) {                                     // nothing left within reach: creep forward along the trench
+            runUntil(w, () => over(w) || ex.x > ex.x0 + 1.2, 6, () => { ex.controls.drive = 0.6; }); ex.x0 = ex.x; stopExcavator(ex); if (ex.x > zone.x1 + 4) return false; continue;
+        }
+        digCycle(w, ex, dumpSwing, pick);
+    }
+    return w.mission.state === 'won';
 }

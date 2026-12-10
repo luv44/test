@@ -55,7 +55,7 @@ export function tipBed(w, truck, up, seconds = 14) {
 // ---- Level-1 style haul bot: excavator loads truck, truck drives to the dump zone, tips, returns. ----
 let digCount = 0;
 /** One dig-swing-dump cycle. The dig point is chosen from the terrain height the bot can see, like a player would. */
-export function digCycle(w, ex, swingToTruck = -Math.PI / 2) {
+export function digCycle(w, ex, swingToTruck = -Math.PI / 2, pickFn = null) {
     const reaches = [6.4, 5.6, 4.8, 6.0, 5.2, 4.4], lateral = [0, 0.18, -0.18, 0.3, -0.3, 0];
     let pick = null;
     for (let tries = 0; tries < 12 && !pick; tries++) {
@@ -64,17 +64,19 @@ export function digCycle(w, ex, swingToTruck = -Math.PI / 2) {
         const surf = w.terrain.heightAt(ex.x + f[0] * (r + 0.9), ex.z + f[1] * (r + 0.9));
         if (surf > 0.9) pick = { r, sw, surf };
     }
-    if (!pick) pick = { r: 5.6, sw: 0, surf: 1 };
+    if (pickFn) pick = pickFn(); else if (!pick) pick = { r: 5.6, sw: 0, surf: 1 };
+    if (!pick) return false;
     const { r, sw, surf } = pick;
     goPose(w, ex, { ...poseNear(r + 0.5, surf + 1.4, -100), swing: sw });
-    goPose(w, ex, poseNear(r, Math.max(0.2, surf - 0.5), -100));
-    goPose(w, ex, poseNear(Math.max(3.6, r - 2.2), Math.max(0.0, surf - 1.1), -150));
+    goPose(w, ex, poseNear(r, pick.y2 ?? Math.max(0.2, surf - 0.5), -100));
+    goPose(w, ex, poseNear(Math.max(3.6, r - 2.2), pick.y3 ?? Math.max(0.0, surf - 1.1), -150));
     goPose(w, ex, poseAt(4.2, 3.6, -150));
     goPose(w, ex, { ...poseAt(6.0, 3.8, -150), swing: swingToTruck });
     goPose(w, ex, { ...poseAt(7.0, 4.0, -45), swing: swingToTruck });
     runUntil(w, () => ex.bucket.volume < 1e-3, 4);
     run(w, 0.6);
     goPose(w, ex, { ...poseAt(6.0, 3.8, -150), swing: swingToTruck });
+    return true;
 }
 export function haulMission(w, { maxSeconds = 590, loadAt = [-2.0, 7.0] } = {}) {
     const ex = w.byId.get('excavator'), tr = w.byId.get('dumptruck'), dump = w.zones.dump;

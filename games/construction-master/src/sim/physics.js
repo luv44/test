@@ -114,6 +114,12 @@ export class PhysicsWorld {
     speed(h) { const v = h.body.GetLinearVelocity(); return Math.hypot(v.GetX(), v.GetY(), v.GetZ()); }
     isActive(h) { return h.body.IsActive(); }
 
+    /** Remove every body (used between sequential test worlds that share one Jolt instance). */
+    clearAll() {
+        for (const h of [...this.handles]) { if (h.added) this.bodies.RemoveBody(h.id); this.bodies.DestroyBody(h.id); h.added = false; }
+        this.handles.clear(); this.pool.length = 0;
+    }
+
     step(dt) { this.jolt.Step(dt, dt > 1 / 45 ? 2 : 1); }
 
     destroy() { this.Jolt.destroy(this._listener); this.Jolt.destroy(this.jolt); }

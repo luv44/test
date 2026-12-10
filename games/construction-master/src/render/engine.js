@@ -2,10 +2,12 @@
 import * as THREE from 'three';
 import { mat, box, cyl, C, skyTexture, windowsTexture, softCircleTexture } from './materials.js';
 import { buildExcavator, buildDumpTruck } from './models.js';
+import { buildLoader, buildBulldozer, buildRoller, buildCrane, buildWorker } from './models2.js';
+import { Blocks } from '../sim/mission.js';
 import { clumpRadius } from '../sim/bucket.js';
 import { fwd } from '../sim/geometry.js';
 
-const MODELS = { excavator: buildExcavator, dumptruck: buildDumpTruck };
+const MODELS = { excavator: buildExcavator, dumptruck: buildDumpTruck, loader: buildLoader, bulldozer: buildBulldozer, roller: buildRoller, crane: buildCrane };
 export const registerModel = (type, fn) => { MODELS[type] = fn; };
 
 const QUALITY = [
@@ -31,7 +33,7 @@ export class Renderer {
         this.camera = new THREE.PerspectiveCamera(48, 1, 0.5, 400);
         this.cam = { yaw: -0.7, pitch: 0.62, dist: 26, tx: 0, ty: 1, tz: 0, userUntil: 0, shake: 0 };
         this.models = new Map(); this.frameTimes = []; this.time = 0;
-        this._lights(); this._terrain(); this._environment(); this._zones(); this._machines(); this._clumps(); this._particles();
+        this._lights(); this._terrain(); this._environment(); this._zones(); this._machines(); this._props(); this._clumps(); this._particles();
         this.applyQuality();
         this.resize();
     }
@@ -117,23 +119,61 @@ export class Renderer {
     _zones() {
         this.zoneMeshes = [];
         const ring = (z, color) => {
-            const r = z.r ?? Math.hypot(z.x1 - z.x0, z.z1 - z.z0) / 2;
-            const cx = z.r !== undefined ? z.x : (z.x0 + z.x1) / 2, cz = z.r !== undefined ? z.z : (z.z0 + z.z1) / 2;
-            const grp = new THREE.Group(); grp.position.set(cx, 0, cz);
-            const mesh = new THREE.Mesh(new THREE.RingGeometry(r - 0.25, r, 64).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthWrite: false }));
-            mesh.position.y = 0.08; grp.add(mesh);
-            for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const pole = cyl(0.08, 1.8, color, 'y', 6); pole.position.set(Math.cos(a) * r, 0.9, Math.sin(a) * r); grp.add(pole); const flag = box(0.7, 0.4, 0.04, color); flag.position.set(Math.cos(a) * r + 0.35, 1.5, Math.sin(a) * r); grp.add(flag); }
+            const grp = new THREE.Group(); const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthWrite: false }); let mesh;
+            if (z.r !== undefined) {
+                grp.position.set(z.x, 0, z.z); mesh = new THREE.Mesh(new THREE.RingGeometry(z.r - 0.25, z.r, 64).rotateX(-Math.PI / 2), m); mesh.position.y = 0.08; grp.add(mesh);
+                for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const pole = cyl(0.08, 1.8, color, 'y', 6); pole.position.set(Math.cos(a) * z.r, 0.9, Math.sin(a) * z.r); grp.add(pole); const flag = box(0.7, 0.4, 0.05, color); flag.position.set(Math.cos(a) * z.r + 0.35, 1.6, Math.sin(a) * z.r); grp.add(flag); }
+            } else {
+                const w = z.x1 - z.x0, d = z.z1 - z.z0, t = 0.22; grp.position.set((z.x0 + z.x1) / 2, 0, (z.z0 + z.z1) / 2);
+                mesh = new THREE.Group(); for (const [sx, sz, ex, ez] of [[0, -d / 2, w, t], [0, d / 2, w, t], [-w / 2, 0, t, d], [w / 2, 0, t, d]]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(ex, ez).rotateX(-Math.PI / 2), m); e.position.set(sx, 0.09, sz); mesh.add(e); }
+                mesh.material = m; grp.add(mesh);
+                for (const [x, zz] of [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]]) { const pole = cyl(0.08, 1.8, color, 'y', 6); pole.position.set(x, 0.9, zz); grp.add(pole); const flag = box(0.7, 0.4, 0.05, color); flag.position.set(x + 0.35, 1.6, zz); grp.add(flag); }
+            }
             this.scene.add(grp); this.zoneMeshes.push({ grp, ring: mesh, z });
         };
         const Z = this.world.zones;
         if (Z.dig) ring(Z.dig, 0xffc629);
         if (Z.dump) ring(Z.dump, 0x55d6ff);
         for (const e of Z.extra ?? []) ring(e.zone, e.color ?? 0xff8844);
+        const OC = { digTo: 0xffc629, levelGround: 0x7bd88f, compact: 0xff8a4c, clearRocks: 0xff5d5d };
+        for (const o of this.world.mission.objectives) if (o.zone && OC[o.type]) ring(o.zone, OC[o.type]);
     }
     _machines() { for (const m of this.world.machines) this._addModel(m); }
     _addModel(m) {
         const make = MODELS[m.type]; if (!make) return;
         const mdl = make(); this.scene.add(mdl.group); this.models.set(m.id, mdl);
+    }
+    /** Obstacles, water, rocks, concrete blocks and the outlined target slots for crane work. */
+    _props() {
+        const W = this.world, L = W.level; this.propMeshes = { rocks: [], blocks: [], ghosts: [] };
+        for (const o of W.obstacles) {
+            const g = new THREE.Group(); const body = box(o.hx * 2, o.h ?? 2.6, o.hz * 2, o.kind === 'container' ? 0x2f6fa8 : C.concrete); body.position.y = (o.h ?? 2.6) / 2; g.add(body);
+            if (o.kind === 'container') for (let i = -2; i <= 2; i++) { const rib = box(0.1, (o.h ?? 2.6) - 0.3, o.hz * 2 + 0.06, 0x24557f); rib.position.set(i * (o.hx * 0.4), (o.h ?? 2.6) / 2, 0); g.add(rib); }
+            g.position.set(o.x, 0, o.z); g.rotation.y = o.yaw ?? 0; this.scene.add(g);
+        }
+        if (L.water) { const w = L.water, m = new THREE.Mesh(new THREE.PlaneGeometry(w.x1 - w.x0, w.z1 - w.z0).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x3b9fd6, transparent: true, opacity: 0.78, roughness: 0.15, metalness: 0.2 })); m.position.set((w.x0 + w.x1) / 2, 0.04, (w.z0 + w.z1) / 2); this.scene.add(m); this.water = m; }
+        if (L.road && L.roadZone) { const z = L.roadZone, m = new THREE.Mesh(new THREE.PlaneGeometry(z.x1 - z.x0 + 24, 5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x20242b, transparent: true, opacity: 0.0 })); this.roadPlane = m; }
+        for (const r of W.rocks) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r.half[0] * 1.08, 0), mat(0x7b7f85, { flatShading: true, roughness: 0.95 })); m.scale.y = 0.8; m.castShadow = m.receiveShadow = true; this.scene.add(m); this.propMeshes.rocks.push(m); }
+        for (const b of W.blocks) {
+            const m = box(2, 1, 1, C.concrete, { roughness: 0.9 }); const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x8a8f96 })); m.add(edges);
+            const stripe = box(2.02, 0.18, 1.02, 0xf2b705); stripe.position.y = 0.3; m.add(stripe); this.scene.add(m); this.propMeshes.blocks.push(m);
+        }
+        for (const o of W.mission.objectives) if (o.type === 'placeBlocks') for (const sl of o.slots) {
+            const g = new THREE.Mesh(new THREE.BoxGeometry(2.02, 1.02, 1.02), new THREE.MeshBasicMaterial({ color: 0x55d6ff, transparent: true, opacity: 0.22, depthWrite: false }));
+            g.add(new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry), new THREE.LineBasicMaterial({ color: 0x55d6ff }))); g.position.set(sl.x, sl.y, sl.z); g.userData = { obj: o, slot: o.slots.indexOf(sl) }; this.scene.add(g); this.propMeshes.ghosts.push(g);
+        }
+        this._ghostT = 0;
+    }
+    _syncProps(dt) {
+        const W = this.world, P = W.physics;
+        W.rocks.forEach((r, i) => { const p = P.position(r.h), q = P.quat(r.h), m = this.propMeshes.rocks[i]; m.position.set(p[0], p[1], p[2]); m.quaternion.set(q[0], q[1], q[2], q[3]); });
+        W.blocks.forEach((b, i) => { const p = P.position(b.h), q = P.quat(b.h), m = this.propMeshes.blocks[i]; m.position.set(p[0], p[1], p[2]); m.quaternion.set(q[0], q[1], q[2], q[3]); });
+        this._ghostT -= dt;
+        if (this._ghostT <= 0 && this.propMeshes.ghosts.length) {
+            this._ghostT = 0.25; const filled = new Map(); for (const g of this.propMeshes.ghosts) if (!filled.has(g.userData.obj)) filled.set(g.userData.obj, new Set(Blocks.slotsFilled(g.userData.obj, W)));
+            for (const g of this.propMeshes.ghosts) g.visible = !filled.get(g.userData.obj).has(g.userData.slot);
+        }
+        if (this.water) this.water.material.opacity = 0.72 + Math.sin(this.time * 1.5) * 0.05;
     }
     _clumps() {
         const g = new THREE.IcosahedronGeometry(1, 1);
@@ -192,6 +232,9 @@ export class Renderer {
         const w = this.world;
         for (const m of w.machines) {
             if (m.type === 'excavator' && m.bucket.digging) { const t = m.tipWorld(); this.emitDust(t[0], Math.max(0.1, t[1]), t[2], 2, 0.8, 1.6, 1.3); }
+            if (m.type === 'loader' && m.bucket.digging) { const t = m.tipWorld(); this.emitDust(t[0], Math.max(0.1, t[1]), t[2], 2, 0.8, 1.4, 1.3); }
+            if (m.type === 'bulldozer' && m.speed > 0.3 && m.carry > 0.05) { const f = fwd(m.yaw); this.emitDust(m.x + f[0] * 3.3, 0.2, m.z + f[1] * 3.3, 2, 1.4, 0.8, 1.4); }
+            if (m.type === 'roller' && m.vibrating) this.emitDust(m.x, 0.15, m.z, 1, 1.6, 0.4, 1.1);
             if (m.type === 'dumptruck' && Math.abs(m.speed) > 3) { const f = fwd(m.yaw); this.emitDust(m.x - f[0] * 3.2, 0.2, m.z - f[1] * 3.2, 1, 1.2, 0.8, 1.6); }
             if (m.speed && m.type !== 'dumptruck' && Math.abs(m.speed) > 1.2) this.emitDust(m.x, 0.15, m.z, 1, 2.2, 0.5, 1.2);
         }
@@ -209,7 +252,8 @@ export class Renderer {
     _updateCamera(dt) {
         const m = this.world.active, c = this.cam;
         let tx = m.x, tz = m.z, ty = 1.4;
-        if (m.type === 'excavator') { const t = m.tipWorld(); tx = m.x * 0.65 + t[0] * 0.35; tz = m.z * 0.65 + t[2] * 0.35; }
+        if (m.type === 'excavator' || m.type === 'loader') { const t = m.tipWorld(); tx = m.x * 0.65 + t[0] * 0.35; tz = m.z * 0.65 + t[2] * 0.35; }
+        else if (m.type === 'crane') { const hk = m.hookPos(); tx = m.x * 0.4 + hk[0] * 0.6; tz = m.z * 0.4 + hk[2] * 0.6; ty = 3; }
         const k = 1 - Math.exp(-dt * 4);
         c.tx += (tx - c.tx) * k; c.ty += (ty - c.ty) * k; c.tz += (tz - c.tz) * k;
         const speedPull = Math.abs(m.speed ?? 0) * 0.5;
@@ -265,7 +309,7 @@ export class Renderer {
         const t0 = performance.now(); this.time += dt;
         this._syncTerrain();
         for (const m of this.world.machines) { if (!this.models.has(m.id)) this._addModel(m); this.models.get(m.id)?.update(m, dt); }
-        this._syncClumps(); this._gameplayDust(dt); this._updateParticles(dt); this._updateCamera(dt);
+        this._syncClumps(); this._syncProps(dt); this._gameplayDust(dt); this._updateParticles(dt); this._updateCamera(dt);
         const pulse = 0.6 + 0.4 * Math.sin(this.time * 3); for (const z of this.zoneMeshes) z.ring.material.opacity = pulse * 0.6 + 0.35;
         this.renderer.render(this.scene, this.camera);
         this.lastRenderMs = performance.now() - t0; this._adapt(dt * 1000);

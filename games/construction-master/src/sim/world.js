@@ -3,6 +3,7 @@
 import { Terrain } from './terrain.js';
 import { PhysicsWorld } from './physics.js';
 import { MACHINES } from './machines.js';
+import { Workers, PathDriver } from './nav.js';
 import { CLUMP_VOLUME, clumpRadius } from './bucket.js';
 import { obbPush, fwd, inZone, clamp } from './geometry.js';
 import { Mission } from './mission.js';
@@ -12,11 +13,15 @@ const FACTORY = MACHINES;
 
 export class World {
     /** level: definition from levels.js. extraFactories lets later vehicle modules register themselves. */
-    static async create(level, { physics } = {}) {
-        const w = new World(level);
+    static async create(level, { physics, nav } = {}) {
+        const w = new World(level); w.nav = nav ?? null;
         w.physics = physics ?? await PhysicsWorld.create();
         w._buildStatics();
         w._buildMachineBodies(); w._buildProps();
+        if (nav) {                                                   // ambient life: walking site workers and AI-driven trucks on navigation paths
+            if (level.workers !== 0) w.workers = new Workers(w, nav, { count: level.workers ?? 4 });
+            for (const a of level.ai ?? []) { const m = w.addMachine(a.type, { ...a, id: `ai-${a.type}-${w.ai.length}` }); m.ai = true; m.buildBodies?.(w.physics); w.ai.push(new PathDriver(w, m, nav, a.loop)); }
+        }
         return w;
     }
 
@@ -32,12 +37,12 @@ export class World {
         this.obstacles = level.obstacles ?? [];
         this.machines = []; this.byId = new Map();
         for (const v of level.vehicles) this.addMachine(v.type, v);
-        this.activeId = this.machines[0].id;
+        this.activeId = this.playable[0].id;
         this.clumps = []; this.events = [];
         this.stats = { dug: 0, delivered: 0, spilledVolume: 0, spills: 0, collisions: 0, lost: 0 };
         this.cost = 0;
         this.mission = new Mission(level, this);
-        this.bodies = {}; this.rocks = []; this.blocks = [];
+        this.bodies = {}; this.rocks = []; this.blocks = []; this.workers = null; this.ai = [];
         this.paused = false;
         this._collisionCooldown = 0;
     }
@@ -50,11 +55,13 @@ export class World {
         this.machines.push(m); this.byId.set(m.id, m);
         return m;
     }
+    /** Machines the player can operate (AI-driven ambient traffic is excluded). */
+    get playable() { return this.machines.filter((m) => !m.ai); }
     get active() { return this.byId.get(this.activeId); }
     switchTo(id) { if (this.byId.has(id)) { this.activeId = id; this.events.push({ type: 'switch', id }); return true; } return false; }
     cycleVehicle(dir = 1) {
-        const i = this.machines.findIndex((m) => m.id === this.activeId);
-        this.switchTo(this.machines[(i + dir + this.machines.length) % this.machines.length].id);
+        const list = this.playable, i = list.findIndex((m) => m.id === this.activeId);
+        this.switchTo(list[(i + dir + list.length) % list.length].id);
     }
     /** Merge control values into the active machine (UI/keyboard/bots all use this single path). */
     setControls(c) { Object.assign(this.active.controls, c); }
@@ -140,6 +147,8 @@ export class World {
     step(dt = STEP) {
         if (this.paused) return;
         this.time += dt;
+        for (const a of this.ai) a.update(dt);
+        this.workers?.update(dt);
         for (const m of this.machines) { m.update(dt, this); }
         this._resolveCollisions();
         this._syncBodies(dt);
@@ -157,7 +166,7 @@ export class World {
             if (push) {
                 const fa = a.fixed ? 0 : b.fixed ? 1 : 0.5, fb = b.fixed ? 0 : a.fixed ? 1 : 0.5; a.x += push[0] * fa; a.z += push[1] * fa; b.x -= push[0] * fb; b.z -= push[1] * fb;
                 if (a.speed) a.speed *= 0.2; if (b.speed) b.speed *= 0.2;
-                if (this._collisionCooldown <= 0) { this.stats.collisions++; this.cost += this.level.collisionFee ?? 25; this._collisionCooldown = 1.2; this.events.push({ type: 'bump', x: a.x, z: a.z, speed: 1 }); }
+                if (this._collisionCooldown <= 0 && !a.ai && !b.ai) { this.stats.collisions++; this.cost += this.level.collisionFee ?? 25; this._collisionCooldown = 1.2; this.events.push({ type: 'bump', x: a.x, z: a.z, speed: 1 }); }
             }
         }
         for (const o of this.obstacles) for (const m of this.machines) {
