@@ -1,0 +1,8 @@
+
+# OpenGame checkout (reinstall with opengame-setup/setup.sh)
+/opengame/
+games/*/node_modules/
+games/*/dist/
+templates/*/node_modules/
+templates/*/dist/
+games/*/release/
