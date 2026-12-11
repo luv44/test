@@ -1,0 +1,5 @@
+score,name,website,phone,email,address,reasons,contacted
+77,Old Diner,http://127.0.0.1:8766/old.html,+351 1,,,+20 not mobile-optimised (no viewport meta); +8 no HTTPS; +20 no video on site (video-ad opportunity); +12 stale site (last (c) 2012); +8 no booking/order call-to-action found; +4 no structured data (weak local SEO); +5 public business contact available,NO - needs approval
+60,Casa Sem Site,,+351 2,,,+45 no website listed (needs website); +10 active on social (video ads have a channel); +5 public business contact available,NO - needs approval
+55,Trattoria Verde,http://127.0.0.1:8766/index.html,,hello@verde.example,Lisbon,+8 no HTTPS; +20 no video on site (video-ad opportunity); +12 stale site (last (c) 2019); +10 active on social (video ads have a channel); +5 public business contact available,NO - needs approval
+0,Hidden Bistro,http://127.0.0.1:8766/private/x.html,,,,website not audited (robots.txt disallows automated fetch; respected),NO - needs approval

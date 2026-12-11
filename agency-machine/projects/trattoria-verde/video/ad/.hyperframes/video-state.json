@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "historyId": "8224de1f-7902-4f77-961a-fc327a73edd6",
+  "currentRevision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/41/41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/a5/a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2c/2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6"
+    },
+    "meta.json": {
+      "hash": "def8c3303ba68a8eb72e4b8138e4f5d81fde53c4877c858bd3a99f4f3d58c863",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/de/def8c3303ba68a8eb72e4b8138e4f5d81fde53c4877c858bd3a99f4f3d58c863"
+    },
+    "package.json": {
+      "hash": "140233ac807cca6716ea26919468583cedf2501e309aeda056285371507da0d1",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/14/140233ac807cca6716ea26919468583cedf2501e309aeda056285371507da0d1"
+    }
+  },
+  "revisions": {
+    "6a43064e-29d2-442c-91bf-f0f221158ec0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796994729729,
+      "endedAt": 1796994729730,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/b0/b0f631c735cbf8be89f76a6fb67d12f506e66de0b8b89d51d776321a217ef449",
+          "after": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/11/11715c5787cc33d2cf0599401b645a65300e7290201d9fff0f164617acba6ddd"
+        }
+      }
+    },
+    "168e72d8-1ed1-497c-8b50-5823d1a29bc4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796994738127,
+      "endedAt": 1796994738128,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/11/11715c5787cc33d2cf0599401b645a65300e7290201d9fff0f164617acba6ddd",
+          "after": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2c/2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4",
+      "id": "fff0f23b-1e1f-4ceb-a282-e59a8afe08ea"
+    },
+    "revisions": {
+      "6a43064e-29d2-442c-91bf-f0f221158ec0": [
+        {
+          "id": "b443914f-2338-4482-b52a-ff23b3d712b9",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796994731561,
+          "contentHash": "4a1a5f7363c6c8668a5fe24348e94d978b9c298fdf166ecd12a2732e2017e212",
+          "revision": "6a43064e-29d2-442c-91bf-f0f221158ec0",
+          "inputFingerprint": "ad8b17a4b7c2a5061c242c29022ab381d83496399d415e76b71bf467032b5d28",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "11c693ee-794e-488e-9f96-d198d14d3896"
+        }
+      ],
+      "168e72d8-1ed1-497c-8b50-5823d1a29bc4": [
+        {
+          "id": "fff0f23b-1e1f-4ceb-a282-e59a8afe08ea",
+          "scope": "project",
+          "report": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/.hyperframes/artifacts/checks/fff0f23b-1e1f-4ceb-a282-e59a8afe08ea.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796994739719,
+          "contentHash": "873038589818ead9f43604e74f7ad8fd7ea5c6d8a9f9823284f0d1c0efa5a520",
+          "revision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4",
+          "inputFingerprint": "01271cb3e7a33e27f067789e7b966e022190311479ddadb8ab6677a935e9e315",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "af03343b-eb46-449a-8017-67d535a3a1b7",
+        "scope": "project",
+        "report": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/.hyperframes/artifacts/checks/af03343b-eb46-449a-8017-67d535a3a1b7.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796994722647,
+        "contentHash": "bb32baae43b52cda7fd2bde6cb5ee4ecf61f14b995bd10fddea9eca7b6595d4f",
+        "revision": null,
+        "inputFingerprint": "93e5ee698ba6fc97f45d9c14b06513de6309be0af2d5860a63452af496931859",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "11c693ee-794e-488e-9f96-d198d14d3896",
+      "completedAt": 1796994760089,
+      "output": "/home/user/test/agency-machine/projects/trattoria-verde/video/trattoria-verde-ad-9x16.mp4",
+      "status": "completed",
+      "revision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4"
+    },
+    "retainedRevisions": [
+      "168e72d8-1ed1-497c-8b50-5823d1a29bc4"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

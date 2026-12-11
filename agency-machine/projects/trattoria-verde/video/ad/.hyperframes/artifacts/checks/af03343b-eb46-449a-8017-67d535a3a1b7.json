@@ -1,0 +1,869 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s2\"> is a timeline element that contains nested <div id=\"p2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s3\"> is a timeline element that contains nested <div id=\"p3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s4\"> is a timeline element that contains nested <div id=\"h4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s5\"> is a timeline element that contains nested <h2 id=\"t5\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 2.125,
+        "selector": "#t1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 184.48,
+          "top": 938,
+          "right": 895.5,
+          "bottom": 1291.5,
+          "width": 711.02,
+          "height": 353.5
+        },
+        "containerSelector": "#s2 > h2:nth-of-type(1)",
+        "text": "Wood-fired pizza.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 184.48,
+          "y": 938,
+          "width": 711.02,
+          "height": 353.5
+        },
+        "firstSeen": 2.125,
+        "lastSeen": 2.25,
+        "occurrences": 2,
+        "heldMs": 125,
+        "times": [
+          2.125,
+          2.25
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 4.625,
+        "selector": "#s2 > h2:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 231.44,
+          "top": 1081.25,
+          "right": 848.56,
+          "bottom": 1251.25,
+          "width": 617.12,
+          "height": 170
+        },
+        "containerSelector": "#s3 > h2:nth-of-type(1)",
+        "text": "Margherita",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.44,
+          "y": 1081.25,
+          "width": 617.12,
+          "height": 170
+        },
+        "firstSeen": 4.625,
+        "lastSeen": 4.75,
+        "occurrences": 2,
+        "heldMs": 125,
+        "times": [
+          4.625,
+          4.75
+        ]
+      },
+      {
+        "selector": "#t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 184.48,
+          "y": 944.47,
+          "width": 711.02,
+          "height": 353.5
+        },
+        "time": 0.556,
+        "rect": {
+          "left": 184.48,
+          "top": 944.47,
+          "right": 895.5,
+          "bottom": 1297.97,
+          "width": 711.02,
+          "height": 353.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Wood-firedpizza.",
+        "message": "<h1> \"Wood-firedpizza.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.556,
+        "lastSeen": 1.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.556,
+          1.667
+        ]
+      },
+      {
+        "selector": "#u1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 106.58,
+          "y": 1313,
+          "width": 866.84,
+          "height": 68
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 106.58,
+          "top": 1313,
+          "right": 973.42,
+          "bottom": 1381,
+          "width": 866.84,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Trattoria Verde · Lisbon",
+        "message": "<div> \"Trattoria Verde · Lisbon\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "selector": "#s2 > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.44,
+          "y": 1081.25,
+          "width": 617.12,
+          "height": 170
+        },
+        "time": 2.778,
+        "rect": {
+          "left": 231.44,
+          "top": 1081.25,
+          "right": 848.56,
+          "bottom": 1251.25,
+          "width": 617.12,
+          "height": 170
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Margherita",
+        "message": "<h2> \"Margherita\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.778,
+        "lastSeen": 3.889,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.778,
+          3.889
+        ]
+      },
+      {
+        "selector": "#pr2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 408.96,
+          "y": 1309.22,
+          "width": 262.08,
+          "height": 133.06
+        },
+        "time": 2.778,
+        "rect": {
+          "left": 408.96,
+          "top": 1309.22,
+          "right": 671.04,
+          "bottom": 1442.28,
+          "width": 262.08,
+          "height": 133.06
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "€9.50",
+        "message": "<div> \"€9.50\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.778,
+        "lastSeen": 3.889,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.778,
+          3.889
+        ]
+      },
+      {
+        "selector": "#s3 > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 335.11,
+          "y": 1081.25,
+          "width": 409.77,
+          "height": 170
+        },
+        "time": 5,
+        "rect": {
+          "left": 335.11,
+          "top": 1081.25,
+          "right": 744.88,
+          "bottom": 1251.25,
+          "width": 409.77,
+          "height": 170
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Diavola",
+        "message": "<h2> \"Diavola\" is outside the safe area: Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5,
+        "lastSeen": 7.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          5,
+          6.111,
+          7.222
+        ]
+      },
+      {
+        "selector": "#pr3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 387.33,
+          "y": 1264.75,
+          "width": 305.33,
+          "height": 222
+        },
+        "time": 6.111,
+        "rect": {
+          "left": 387.33,
+          "top": 1264.75,
+          "right": 692.66,
+          "bottom": 1486.75,
+          "width": 305.33,
+          "height": 222
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "€11",
+        "message": "<div> \"€11\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.111,
+        "lastSeen": 7.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.111,
+          7.222
+        ]
+      },
+      {
+        "selector": "#t4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 171.59,
+          "y": 933.75,
+          "width": 736.82,
+          "height": 196
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 171.59,
+          "top": 933.75,
+          "right": 908.41,
+          "bottom": 1129.75,
+          "width": 736.82,
+          "height": 196
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Family-run.",
+        "message": "<h1> \"Family-run.\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 8.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.333
+        ]
+      },
+      {
+        "selector": "#t5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.27,
+          "y": 689,
+          "width": 505.45,
+          "height": 306.5
+        },
+        "time": 9.444,
+        "rect": {
+          "left": 287.27,
+          "top": 689,
+          "right": 792.72,
+          "bottom": 995.5,
+          "width": 505.45,
+          "height": 306.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TrattoriaVerde",
+        "message": "<h2> \"TrattoriaVerde\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.444,
+        "lastSeen": 9.967,
+        "occurrences": 2,
+        "heldMs": 522.9999999999997,
+        "times": [
+          9.444,
+          9.967
+        ]
+      },
+      {
+        "selector": "#b5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.76,
+          "y": 1092.51,
+          "width": 596.48,
+          "height": 77.98
+        },
+        "time": 9.444,
+        "rect": {
+          "left": 241.76,
+          "top": 1092.51,
+          "right": 838.24,
+          "bottom": 1170.49,
+          "width": 596.48,
+          "height": 77.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Book a table online",
+        "message": "<div> \"Book a table online\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.444,
+        "lastSeen": 9.967,
+        "occurrences": 2,
+        "heldMs": 522.9999999999997,
+        "times": [
+          9.444,
+          9.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.222,
+        "selector": "#s3 > h2:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 335.11,
+          "top": 1081.25,
+          "right": 744.88,
+          "bottom": 1251.25,
+          "width": 409.77,
+          "height": 170
+        },
+        "containerSelector": "#s4",
+        "text": "Diavola",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 4.5,
+          "end": 7.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 335.11,
+          "y": 1081.25,
+          "width": 409.77,
+          "height": 170
+        },
+        "firstSeen": 7.222,
+        "lastSeen": 7.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.222
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.222,
+        "selector": "#pr3",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 387.33,
+          "top": 1264.75,
+          "right": 692.66,
+          "bottom": 1486.75,
+          "width": 305.33,
+          "height": 222
+        },
+        "containerSelector": "#s4",
+        "text": "€11",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 4.5,
+          "end": 7.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 387.33,
+          "y": 1264.75,
+          "width": 305.33,
+          "height": 222
+        },
+        "firstSeen": 7.222,
+        "lastSeen": 7.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.222
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7.222,
+        "selector": "#h4 > svg:nth-of-type(1) > path:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 422.92,
+          "top": 677.88,
+          "right": 657.08,
+          "bottom": 892.67,
+          "width": 234.15,
+          "height": 214.8
+        },
+        "containerSelector": "#h4 > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 423.66,
+          "top": 694.9,
+          "right": 656.34,
+          "bottom": 904.31,
+          "width": 232.67,
+          "height": 209.4
+        },
+        "overflow": {
+          "top": 17.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 422.92,
+          "y": 677.88,
+          "width": 234.15,
+          "height": 214.8
+        },
+        "firstSeen": 7.222,
+        "lastSeen": 8.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.222,
+          8.333
+        ]
+      }
+    ],
+    "duration": 10,
+    "samples": [
+      0.556,
+      1.667,
+      2.778,
+      3.889,
+      5,
+      6.111,
+      7.222,
+      8.333,
+      9.444,
+      9.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 14,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.556,
+      2.778,
+      5,
+      7.222,
+      9.444
+    ],
+    "checked": 8,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Trattoria Verde\" (2 words) is on screen 1.27 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Trattoria Verde",
+        "selector": "#t5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.27,
+          "y": 715.67,
+          "width": 505.45000000000005,
+          "height": 306.5
+        },
+        "time": 8.734,
+        "words": 2,
+        "seconds": 1.27,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 8.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.75,
+            "opacity": 0.53,
+            "heightPx": 307
+          },
+          {
+            "time": 8.875,
+            "opacity": 0.89,
+            "heightPx": 307
+          },
+          {
+            "time": 9,
+            "opacity": 1,
+            "heightPx": 307
+          },
+          {
+            "time": 9.125,
+            "opacity": 1,
+            "heightPx": 307
+          },
+          {
+            "time": 9.5,
+            "opacity": 1,
+            "heightPx": 307
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 307
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 307
+          },
+          {
+            "time": 9.875,
+            "opacity": 1,
+            "heightPx": 307
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Book a table online\" (4 words) is on screen 1.04 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Book a table online",
+        "selector": "#b5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 266.17,
+          "y": 1095.71,
+          "width": 547.6599999999999,
+          "height": 71.57999999999993
+        },
+        "time": 8.969,
+        "words": 4,
+        "seconds": 1.035,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 8.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9,
+            "opacity": 0.86,
+            "heightPx": 72
+          },
+          {
+            "time": 9.125,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 9.25,
+            "opacity": 1,
+            "heightPx": 79
+          },
+          {
+            "time": 9.375,
+            "opacity": 1,
+            "heightPx": 77
+          },
+          {
+            "time": 9.5,
+            "opacity": 1,
+            "heightPx": 80
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 9.875,
+            "opacity": 1,
+            "heightPx": 80
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 80
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

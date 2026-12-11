@@ -1,0 +1,148 @@
+[
+ {
+  "name": "Old Diner",
+  "osm": "node/2",
+  "cuisine": "",
+  "address": "",
+  "website": "http://127.0.0.1:8766/old.html",
+  "phone": "+351 1",
+  "email": "",
+  "social": {},
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false,
+  "score": 77,
+  "reasons": [
+   "+20 not mobile-optimised (no viewport meta)",
+   "+8 no HTTPS",
+   "+20 no video on site (video-ad opportunity)",
+   "+12 stale site (last (c) 2012)",
+   "+8 no booking/order call-to-action found",
+   "+4 no structured data (weak local SEO)",
+   "+5 public business contact available"
+  ],
+  "site_facts": {
+   "url": "http://127.0.0.1:8766/old.html",
+   "fetched": "2026-12-11",
+   "title": "Old Diner",
+   "meta_description": "",
+   "h1": [
+    "Welcome"
+   ],
+   "h2": [],
+   "ctas": [],
+   "prices_seen": [],
+   "social_links": [],
+   "emails_public": [],
+   "phones_public": [],
+   "has_video": false,
+   "has_viewport_meta": false,
+   "https": false,
+   "copyright_years": [
+    2012
+   ],
+   "structured_data_types": [],
+   "word_count": 7
+  }
+ },
+ {
+  "name": "Casa Sem Site",
+  "osm": "node/3",
+  "cuisine": "portuguese",
+  "address": "",
+  "website": "",
+  "phone": "+351 2",
+  "email": "",
+  "social": {
+   "contact:facebook": "casa"
+  },
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false,
+  "score": 60,
+  "reasons": [
+   "+45 no website listed (needs website)",
+   "+10 active on social (video ads have a channel)",
+   "+5 public business contact available"
+  ],
+  "site_facts": null
+ },
+ {
+  "name": "Trattoria Verde",
+  "osm": "node/1",
+  "cuisine": "pizza",
+  "address": "Lisbon",
+  "website": "http://127.0.0.1:8766/index.html",
+  "phone": "",
+  "email": "hello@verde.example",
+  "social": {
+   "contact:instagram": "verde"
+  },
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false,
+  "score": 55,
+  "reasons": [
+   "+8 no HTTPS",
+   "+20 no video on site (video-ad opportunity)",
+   "+12 stale site (last (c) 2019)",
+   "+10 active on social (video ads have a channel)",
+   "+5 public business contact available"
+  ],
+  "site_facts": {
+   "url": "http://127.0.0.1:8766/index.html",
+   "fetched": "2026-12-11",
+   "title": "Trattoria Verde - Wood-fired pizza",
+   "meta_description": "Family pizza in Lisbon",
+   "h1": [
+    "Wood-fired pizza"
+   ],
+   "h2": [
+    "Menu"
+   ],
+   "ctas": [
+    "Reserve a table"
+   ],
+   "prices_seen": [
+    "€11",
+    "€9.50"
+   ],
+   "social_links": [
+    "https://instagram.com/verde"
+   ],
+   "emails_public": [
+    "hello@verde.example"
+   ],
+   "phones_public": [
+    "+351 21 123 4567"
+   ],
+   "has_video": false,
+   "has_viewport_meta": true,
+   "https": false,
+   "copyright_years": [
+    2019
+   ],
+   "structured_data_types": [
+    "Restaurant"
+   ],
+   "word_count": 26
+  }
+ },
+ {
+  "name": "Hidden Bistro",
+  "osm": "node/4",
+  "cuisine": "",
+  "address": "",
+  "website": "http://127.0.0.1:8766/private/x.html",
+  "phone": "",
+  "email": "",
+  "social": {},
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false,
+  "score": 0,
+  "reasons": [
+   "website not audited (robots.txt disallows automated fetch; respected)"
+  ],
+  "site_facts": {
+   "url": "http://127.0.0.1:8766/private/x.html",
+   "skipped": "disallowed or unreadable robots.txt; not fetched"
+  }
+ }
+]
