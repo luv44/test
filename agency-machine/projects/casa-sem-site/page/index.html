@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[To be confirmed: nome] | Cozinha portuguesa em Lisboa</title>
+<meta name="description" content="Cozinha portuguesa em Lisboa. Menu, horário, morada e reservas num só sítio.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#FAF6EF;--surface:#EFE6D6;--text:#2B2420;--muted:#5C524B;--primary:#7A2E1F;--primary-dk:#5E2217;--secondary:#1F4E5F;--accent:#E3A93B;
+--font-head:Georgia,"Times New Roman",serif;--font-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 var(--font-body);padding-bottom:72px}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;color:var(--primary);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.25rem,9vw,3.5rem);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 16px}
+h3{font-size:1.375rem;line-height:1.25}
+p{margin:0 0 16px;max-width:36rem}
+a{color:var(--secondary);text-underline-offset:4px}
+::selection{background:var(--accent);color:var(--text)}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--bg);color:var(--text);padding:12px 16px;z-index:50;border:2px solid var(--text)}
+.skip:focus{left:8px}
+.banner{background:var(--text);color:var(--bg);font-size:15px;padding:8px 0;text-align:center}
+.banner .wrap{padding:0 20px}
+header.top{background:var(--bg);border-bottom:2px solid var(--surface)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:8px;padding-bottom:8px;justify-content:space-between}
+.brand{font:700 1.25rem/1.2 var(--font-head);color:var(--primary);margin:0}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:0 4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;font:600 18px/1.2 var(--font-body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+.btn-p:hover{background:var(--primary-dk);border-color:var(--primary-dk)}
+.btn-s{background:transparent;color:var(--secondary);border-color:var(--secondary)}
+.btn-s:hover{background:var(--secondary);color:var(--bg)}
+.top .btn{min-height:44px;padding:8px 16px;font-size:16px}
+.slot{border:2px dashed var(--muted);border-radius:4px;padding:12px 16px;color:var(--muted);font-size:16px;margin:0 0 16px;max-width:36rem}
+.slot.big{padding:32px 16px;text-align:center}
+.slot.photo{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;max-width:none}
+section{padding:56px 0 48px}
+.band{background:var(--surface)}
+.hero{padding:40px 0 56px}
+.hero .grid{display:grid;gap:32px}
+.hero-copy>*{animation:rise .6s var(--ease) both}
+.hero-copy p.sub{font-size:1.25rem;margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.en{color:var(--muted);font-size:16px;margin:0 0 16px}
+.motif{background:var(--surface);border-radius:4px;border:2px solid var(--secondary);aspect-ratio:1/1;max-width:360px;width:100%;justify-self:center}
+.motif svg{display:block;width:100%;height:100%}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.menu-list{margin:24px 0 0;padding:0;list-style:none;max-width:52rem}
+.menu-list li{display:grid;gap:8px;padding:16px 0;border-top:2px solid var(--surface)}
+.menu-list li:last-child{border-bottom:2px solid var(--surface)}
+.menu-list .slot{margin:0;max-width:none}
+dl.visit{margin:24px 0 0;display:grid;gap:8px 24px;max-width:44rem}
+dl.visit dt{font-weight:700;margin-top:12px}
+dl.visit dd{margin:0 0 8px}
+dl.visit .slot{margin:0}
+#book{background:var(--text);color:var(--bg)}
+#book h2{color:var(--bg)}
+#book .slot{border-color:var(--accent);color:var(--bg)}
+#book a{color:var(--accent)}
+#book :focus-visible{outline-color:var(--accent)}
+#book .en{color:var(--bg)}
+.photos{display:grid;gap:16px;margin-top:24px}
+.fb-slot{display:inline-block}
+footer{background:var(--surface);padding:0 0 32px}
+.strip{height:24px;background:var(--secondary);margin-bottom:32px;-webkit-mask:none}
+.strip svg{display:block;width:100%;height:100%}
+footer p{font-size:15px;max-width:none;margin-bottom:12px}
+footer .slot{font-size:15px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--surface);padding:8px 20px}
+.sticky .btn{width:100%;min-height:52px}
+@media (min-width:768px){
+ .wrap{padding:0 32px}.banner .wrap{padding:0 32px}
+ h2{font-size:2rem}
+ section{padding:96px 0 80px}
+ .hero{padding:72px 0 96px}
+ .hero .grid{grid-template-columns:1.3fr 1fr;align-items:center;gap:56px}
+ .photos{grid-template-columns:repeat(3,1fr)}
+ .menu-list li{grid-template-columns:1fr 1.6fr 13rem;gap:16px;align-items:start}
+ dl.visit{grid-template-columns:12rem 1fr}
+ dl.visit dt{margin-top:0;padding-top:12px}
+}
+.top .btn{display:none}
+@media (min-width:900px){.sticky{display:none}.top .btn{display:inline-flex}body{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){.hero-copy>*{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="banner"><div class="wrap">Rascunho para revisão. Conteúdo por confirmar. (EN hero/CTA: native review needed.)</div></div>
+<header class="top">
+ <div class="wrap">
+  <p class="brand">[To be confirmed: nome]</p>
+  <nav aria-label="Principal"><ul>
+   <li><a href="#menu">Menu</a></li>
+   <li><a href="#visit">Horário</a></li>
+   <li><a href="#photos">Fotografias</a></li>
+  </ul></nav>
+  <a class="btn btn-p" href="#book">Reservar mesa</a>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="h-hero">
+  <div class="wrap grid">
+   <div class="hero-copy">
+    <h1 id="h-hero">Cozinha portuguesa em Lisboa.</h1>
+    <p class="sub">Agora, com uma casa na internet. Encontre aqui o essencial para escolher e reservar a sua mesa.</p>
+    <div class="btns">
+     <a class="btn btn-p" href="#book">Reservar mesa</a>
+     <a class="btn btn-s" href="#menu">Ver o menu</a>
+    </div>
+    <p class="en" lang="en">Portuguese cooking in Lisbon. Now with a home online. <strong>Book a table.</strong></p>
+    <div class="slot">[To be confirmed: bairro / morada]</div>
+   </div>
+   <div class="motif" aria-hidden="true">
+    <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <defs>
+      <pattern id="t" width="40" height="40" patternUnits="userSpaceOnUse">
+       <rect width="40" height="40" fill="#EFE6D6"/>
+       <path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16 Z" fill="none" stroke="#1F4E5F" stroke-width="1.5"/>
+       <circle cx="20" cy="20" r="3" fill="#E3A93B"/>
+       <path d="M0 0 H40 V40 H0 Z" fill="none" stroke="#1F4E5F" stroke-width="1" opacity=".6"/>
+      </pattern>
+     </defs>
+     <rect width="120" height="120" fill="url(#t)"/>
+    </svg>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" aria-labelledby="h-about">
+  <div class="wrap">
+   <h2 id="h-about">A mesa que finalmente se encontra</h2>
+   <p>Até agora, a forma de nos encontrar era o Facebook. Esta página junta num só sítio o que quem procura onde comer em Lisboa precisa de saber: o que se serve, quando está aberto, onde fica e como reservar.</p>
+   <div class="slot">[To be confirmed: história do restaurante, quem cozinha, há quantos anos]</div>
+  </div>
+ </section>
+
+ <section id="menu" aria-labelledby="h-menu">
+  <div class="wrap">
+   <h2 id="h-menu">O menu</h2>
+   <p>Cozinha portuguesa. Os pratos e preços aparecem aqui assim que forem confirmados.</p>
+   <ul class="menu-list">
+    <li><h3>[To be confirmed: prato]</h3><div class="slot">[To be confirmed: descrição]</div><div class="slot">[To be confirmed: preço]</div></li>
+    <li><h3>[To be confirmed: prato]</h3><div class="slot">[To be confirmed: descrição]</div><div class="slot">[To be confirmed: preço]</div></li>
+    <li><h3>[To be confirmed: prato]</h3><div class="slot">[To be confirmed: descrição]</div><div class="slot">[To be confirmed: preço]</div></li>
+   </ul>
+   <div class="slot" style="margin-top:24px">[To be confirmed: menu completo, ementa do dia, opções vegetarianas e alergénios]</div>
+  </div>
+ </section>
+
+ <section id="visit" class="band" aria-labelledby="h-visit">
+  <div class="wrap">
+   <h2 id="h-visit">Horário e como chegar</h2>
+   <dl class="visit">
+    <dt>Morada</dt><dd><div class="slot">[To be confirmed: morada]</div></dd>
+    <dt>Horário</dt><dd><div class="slot">[To be confirmed: horário]</div></dd>
+    <dt>Dia de descanso</dt><dd><div class="slot">[To be confirmed: dia de descanso]</div></dd>
+    <dt>Transportes e estacionamento</dt><dd><div class="slot">[To be confirmed: transportes / estacionamento]</div></dd>
+    <dt>Mapa</dt><dd><div class="slot">[To be confirmed: mapa]</div></dd>
+   </dl>
+  </div>
+ </section>
+
+ <section id="book" aria-labelledby="h-book">
+  <div class="wrap">
+   <h2 id="h-book">Reservar mesa</h2>
+   <p>Diga-nos quando quer vir. A forma de reservar será indicada aqui.</p>
+   <div class="slot big">[To be confirmed: telefone / email / método de reserva]</div>
+   <p class="en" lang="en">Book a table. Tell us when you would like to come. The booking method will be shown here.</p>
+   <p>Sem formulário nesta versão de rascunho.</p>
+  </div>
+ </section>
+
+ <section id="photos" aria-labelledby="h-photos">
+  <div class="wrap">
+   <h2 id="h-photos">Fotografias</h2>
+   <div class="photos">
+    <div class="slot photo">[To be confirmed: fotografia fornecida pelo cliente]</div>
+    <div class="slot photo">[To be confirmed: fotografia fornecida pelo cliente]</div>
+    <div class="slot photo">[To be confirmed: fotografia fornecida pelo cliente]</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" aria-labelledby="h-fb">
+  <div class="wrap">
+   <h2 id="h-fb">Também no Facebook</h2>
+   <p>Continue a acompanhar as novidades na nossa página.</p>
+   <div class="slot fb-slot">Seguir no Facebook: [To be confirmed: URL da página]</div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="strip" aria-hidden="true">
+  <svg viewBox="0 0 240 24" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="240" height="24" fill="#1F4E5F"/><g fill="none" stroke="#EFE6D6" stroke-width="1.5"><path id="s" d="M12 3 L14.5 9.5 L21 12 L14.5 14.5 L12 21 L9.5 14.5 L3 12 L9.5 9.5 Z"/></g><g fill="none" stroke="#EFE6D6" stroke-width="1.5"><use href="#s" x="24"/><use href="#s" x="48"/><use href="#s" x="72"/><use href="#s" x="96"/><use href="#s" x="120"/><use href="#s" x="144"/><use href="#s" x="168"/><use href="#s" x="192"/><use href="#s" x="216"/></g></svg>
+ </div>
+ <div class="wrap">
+  <p><strong>[To be confirmed: nome]</strong> · Lisboa, Portugal</p>
+  <div class="slot">[To be confirmed: contactos]</div>
+  <div class="slot">[To be confirmed: NIF / livro de reclamações, se aplicável]</div>
+ </div>
+</footer>
+<div class="sticky"><a class="btn btn-p" href="#book">Reservar mesa</a></div>
+</body>
+</html>
