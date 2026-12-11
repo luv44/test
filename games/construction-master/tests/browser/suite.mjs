@@ -93,14 +93,17 @@ export const TESTS = {
             ok(t.errors.length === 0, 'console errors: ' + t.errors.join('|'));
         } finally { await t.close(); }
     },
-    async 'menu screens: contracts, garage, settings; unfinished levels are disabled'() {
+    async 'menu screens: contracts (25, numbered 1-25), garage, settings'() {
         const t = await launch({ target: 'web' });
         try {
             await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-levels');
             await t.page.click('#btn-levels'); await t.page.waitForSelector('#lvl-1');
             ok(await t.page.$eval('#lvl-1', (e) => !e.disabled), 'level 1 should be playable');
-            const { READY_IDS: RDY, LEVELS: ALL } = await import('../../src/sim/levels.js');
-            for (const id of ALL.map((l) => l.id).filter((i) => !RDY.includes(i))) ok(await t.page.$eval(`#lvl-${id}`, (e) => e.disabled && /development/i.test(e.textContent)), `level ${id} must be shown as in development`);
+            const { LEVELS: ALL } = await import('../../src/sim/levels.js');
+            ok(ALL.length === 25 && ALL.every((l, i) => l.id === i + 1), 'levels must be numbered 1..25 in order');
+            for (const l of ALL) ok(await t.page.$eval(`#lvl-${l.id}`, (e, first) => (first ? !e.disabled : true) && !/development/i.test(e.textContent), l.id === 1), `level ${l.id} card wrong`);
+            ok((await t.page.$$('.lvl')).length === 25, 'level select must list exactly 25 contracts');
+            ok(!(await t.page.content()).includes('In development'), 'no "In development" label anywhere');
             await t.page.screenshot({ path: path.join(SHOTS, 'contracts.png') });
             await t.page.getByText('Menu', { exact: true }).click(); await t.page.click('#btn-garage'); await t.page.waitForSelector('#veh-excavator');
             ok(await t.page.$eval('#buy-crane', (e) => e.disabled), 'cannot afford crane at $0');
@@ -197,14 +200,14 @@ export const TESTS = {
         } finally { await t.close(); }
     },
     async 'every ready level launches on both builds: no console errors, rendered canvas, region screenshots'() {
-        const { READY_IDS } = await import('../../src/sim/levels.js');
-        const REGION_SHOT = new Set([1, 6, 11, 16, 21, 26]);
+        const { LEVELS } = await import('../../src/sim/levels.js'), READY_IDS = LEVELS.map((l) => l.id);
+        const REGION_SHOT = new Set([1, 5, 8, 13, 17, 22]);
         const summary = {};
         for (const target of ['web', 'youtube']) {
             const t = await launch({ target, viewport: { width: 960, height: 540 }, extra: target === 'web' ? {} : {} });
             try {
                 await t.page.goto(t.url + '?test=1'); await t.page.waitForSelector('#btn-play');
-                const ids = target === 'web' ? READY_IDS : [READY_IDS[0], 6, 16, 21, 26].filter((i) => READY_IDS.includes(i));
+                const ids = target === 'web' ? READY_IDS : [1, 5, 13, 17, 22].filter((i) => READY_IDS.includes(i));
                 for (const id of ids) {
                     await t.page.evaluate((i) => window.__cm.start(i), id);
                     await t.page.waitForFunction((i) => window.__cm.state.screen === 'play' && window.__cm.state.level === i, id, { timeout: 30000 });

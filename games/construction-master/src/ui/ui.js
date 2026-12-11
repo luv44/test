@@ -34,7 +34,7 @@ export class UI {
         const done = Object.values(s.progress).filter((p) => p.done).length;
         const el = h('div', { class: 'screen menu' }, h('div', { class: 'bg-art' }),
             h('h1', { class: 'logo' }, 'CONSTRUCTION', h('span', { text: 'MASTER' })),
-            h('p', { class: 'tag', text: `${done} of ${LEVELS.length} available contracts complete · ${money(s.money)}` }),
+            h('p', { class: 'tag', text: `${done} of ${LEVELS.length} contracts complete · ${money(s.money)}` }),
             h('div', { class: 'col' },
                 h('button', { class: 'btn primary', id: 'btn-play', onClick: () => { this.ctx.audio.click(); this.showBriefing(next); }, text: done ? `Continue · Contract ${next}` : 'Start Career' }),
                 h('button', { class: 'btn', id: 'btn-levels', onClick: () => { this.ctx.audio.click(); this.showLevels(); }, text: 'Contracts' }),
@@ -52,15 +52,16 @@ export class UI {
     // ---------- level select ----------
     showLevels() {
         const s = this.save(), wrap = h('div', { class: 'screen solid' }, this.topBar('Contracts', () => this.showMenu(), 'Menu'));
-        REGIONS.forEach((region, r) => {
-            wrap.append(h('div', { class: 'region', text: `${r * 5 + 1}–${r * 5 + 5} · ${region}` }));
+        REGIONS.forEach((region) => {
+            const inRegion = CATALOG.filter((c) => c.region === region), range = inRegion.length > 1 ? `${inRegion[0].id}–${inRegion[inRegion.length - 1].id}` : `${inRegion[0].id}`;
+            wrap.append(h('div', { class: 'region', text: `${range} · ${region}` }));
             const g = h('div', { class: 'grid' });
-            for (const c of CATALOG.filter((c) => c.region === region)) {
-                const p = s.progress[c.id], open = c.ready && isUnlocked(s, c.id);
+            for (const c of inRegion) {
+                const p = s.progress[c.id], open = isUnlocked(s, c.id);
                 g.append(h('button', { class: 'lvl', id: `lvl-${c.id}`, disabled: !open, onClick: () => { this.ctx.audio.click(); this.showBriefing(c.id); } },
                     h('span', { class: 'n', text: c.id }), h('span', { class: 't', text: c.name }),
                     h('span', {}, starRow(p?.stars ?? 0)),
-                    !c.ready ? h('span', { class: 'badge', text: 'In development' }) : !isUnlocked(s, c.id) ? h('span', { class: 'badge', text: 'Locked' }) : p?.done ? h('span', { class: 'badge', text: 'Done' }) : null));
+                    !isUnlocked(s, c.id) ? h('span', { class: 'badge', text: 'Locked' }) : p?.done ? h('span', { class: 'badge', text: 'Done' }) : null));
             }
             wrap.append(g);
         });
@@ -70,7 +71,7 @@ export class UI {
     // ---------- mission briefing ----------
     showBriefing(id) {
         const level = LEVELS.find((l) => l.id === id), s = this.save();
-        if (!level) { this.toast('This contract is still in development.'); return; }
+        if (!level) return;
         const fee = rentalFee(s, level), types = [...new Set(level.vehicles.map((v) => v.type))];
         const card = h('div', {}, h('div', { class: 'region', text: level.region }), h('h2', { text: `Contract ${level.id}: ${level.name}` }), h('p', { text: level.blurb, style: { color: 'var(--dim)', marginTop: 0 } }),
             h('h3', { text: 'Objectives' }), ...level.objectives.map((o) => h('div', { class: 'kv' }, h('span', { text: objectiveLabel(o) }))),

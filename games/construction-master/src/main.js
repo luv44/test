@@ -49,7 +49,7 @@ const ctx = {
 async function teardown() { if (session) { session.dispose(); session = null; } document.getElementById('hud')?.remove(); }
 
 async function launch(level) {
-    if (!level) { ui.toast('That contract is still in development.'); return; }
+    if (!level) return;
     await teardown(); ui.clear(); ui.hideHUD(); ui.closeModal(); current = level; userPaused = false;
     const splash = h('div', { class: 'screen solid', id: 'level-loading', style: { alignItems: 'center', justifyContent: 'center' } }, h('h2', { text: `Contract ${level.id || ''} ${level.name}` }), h('p', { text: 'Preparing the site…' }));
     root.append(splash);

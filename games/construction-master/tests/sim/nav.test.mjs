@@ -6,7 +6,7 @@ import { PhysicsWorld } from '../../src/sim/physics.js';
 import { levelById } from '../../src/sim/levels.js';
 import { createGridNav, createRecastNav, siteBlockers } from '../../src/sim/nav.js';
 
-const level = { ...levelById(16), ai: [{ type: 'dumptruck', x: -18, z: -20, yaw: 0, loop: [[18, -20], [-18, -20]] }] };
+const level = { ...levelById(13), ai: [{ type: 'dumptruck', x: -18, z: -20, yaw: 0, loop: [[18, -20], [-18, -20]] }] };
 
 for (const [name, make] of [['grid A*', async (l) => createGridNav(l)], ['Recast navmesh', createRecastNav]]) {
     test(`${name}: paths avoid blockers and reach the target`, async () => {
