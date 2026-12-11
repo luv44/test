@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "historyId": "f80208fe-ff3c-45d0-bb6d-44b08fc8217f",
+  "currentRevision": "5f964f4e-ab0a-4610-9785-9b41e2b64322",
+  "pendingChanges": false,
+  "files": {
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ad/adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f"
+    },
+    "meta.json": {
+      "hash": "2eedeab83eb26640f1485f7598b7cd62eca67faa814ee083ef20771281800784",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/2e/2eedeab83eb26640f1485f7598b7cd62eca67faa814ee083ef20771281800784"
+    },
+    "package.json": {
+      "hash": "140233ac807cca6716ea26919468583cedf2501e309aeda056285371507da0d1",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/14/140233ac807cca6716ea26919468583cedf2501e309aeda056285371507da0d1"
+    }
+  },
+  "revisions": {
+    "5f964f4e-ab0a-4610-9785-9b41e2b64322": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796995047807,
+      "endedAt": 1796995047808,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ee/eec101e067febaadd6628ca5d44c79ec528af934637e54619d622ffb54eee297",
+          "after": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ad/adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "2946ba63-b038-4e11-a77d-5727ec9ff64e"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "2946ba63-b038-4e11-a77d-5727ec9ff64e",
+        "scope": "project",
+        "report": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/.hyperframes/artifacts/checks/2946ba63-b038-4e11-a77d-5727ec9ff64e.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796995040651,
+        "contentHash": "83632458a1618a9d86d3bf1f71fcb8e63182e666b9f4268884136dc2bdd52449",
+        "revision": null,
+        "inputFingerprint": "1b667ebad7ef840e1dfc51901cccccfc3840be8e4a3da8ac494c4dcf4ec78212",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "082a1aea-ba85-420b-a7d0-719c799fbdba",
+      "completedAt": 1796995062071,
+      "output": "/home/user/test/agency-machine/projects/casa-sem-site/video/casa-sem-site-ad-9x16.mp4",
+      "status": "completed",
+      "revision": "5f964f4e-ab0a-4610-9785-9b41e2b64322"
+    },
+    "retainedRevisions": [
+      "5f964f4e-ab0a-4610-9785-9b41e2b64322"
+    ]
+  }
+}
