@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Trattoria Verde",
+  "osm": "node/1",
+  "cuisine": "pizza",
+  "address": "Lisbon",
+  "website": "http://127.0.0.1:8765/index.html",
+  "phone": "",
+  "email": "hello@verde.example",
+  "social": {
+   "contact:instagram": "verde"
+  },
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false
+ },
+ {
+  "name": "Old Diner",
+  "osm": "node/2",
+  "cuisine": "",
+  "address": "",
+  "website": "http://127.0.0.1:8765/old.html",
+  "phone": "+351 1",
+  "email": "",
+  "social": {},
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false
+ },
+ {
+  "name": "Casa Sem Site",
+  "osm": "node/3",
+  "cuisine": "portuguese",
+  "address": "",
+  "website": "",
+  "phone": "+351 2",
+  "email": "",
+  "social": {
+   "contact:facebook": "casa"
+  },
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false
+ },
+ {
+  "name": "Hidden Bistro",
+  "osm": "node/4",
+  "cuisine": "",
+  "address": "",
+  "website": "http://127.0.0.1:8765/private/x.html",
+  "phone": "",
+  "email": "",
+  "social": {},
+  "source": "OpenStreetMap contributors (ODbL)",
+  "contacted": false
+ }
+]

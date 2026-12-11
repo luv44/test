@@ -1,0 +1,658 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s1\"> is a timeline element that contains nested <div id=\"r1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/test/agency-machine/projects/casa-sem-site/video/ad/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 768.31,
+          "width": 783.5,
+          "height": 453.72
+        },
+        "time": 0.556,
+        "rect": {
+          "left": 90,
+          "top": 768.31,
+          "right": 873.5,
+          "bottom": 1222.03,
+          "width": 783.5,
+          "height": 453.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Cozinha portuguesa em Lisboa.",
+        "message": "<h1> \"Cozinha portuguesa em Lisboa.\" is outside the safe area: TikTok (left and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.556,
+        "lastSeen": 1.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.556,
+          1.667
+        ]
+      },
+      {
+        "selector": "#t2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 896.02,
+          "width": 886.05,
+          "height": 271.44
+        },
+        "time": 2.778,
+        "rect": {
+          "left": 90,
+          "top": 896.02,
+          "right": 976.05,
+          "bottom": 1167.46,
+          "width": 886.05,
+          "height": 271.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hoje, a casa está no Facebook.",
+        "message": "<h2> \"Hoje, a casa está no Facebook.\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.778,
+        "lastSeen": 3.889,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.778,
+          3.889
+        ]
+      },
+      {
+        "selector": "#t3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 867.58,
+          "width": 528.09,
+          "height": 146
+        },
+        "time": 6.111,
+        "rect": {
+          "left": 90,
+          "top": 867.58,
+          "right": 618.09,
+          "bottom": 1013.58,
+          "width": 528.09,
+          "height": 146
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Falta o site.",
+        "message": "<h2> \"Falta o site.\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.111,
+        "lastSeen": 7.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.111,
+          7.222
+        ]
+      },
+      {
+        "selector": "#t3b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 1054.02,
+          "width": 863.59,
+          "height": 54
+        },
+        "time": 6.111,
+        "rect": {
+          "left": 90,
+          "top": 1054.02,
+          "right": 953.59,
+          "bottom": 1108.02,
+          "width": 863.59,
+          "height": 54
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Uma casa na web para encontrar a mesa.",
+        "message": "<p> \"Uma casa na web para encontrar a mesa.\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.111,
+        "lastSeen": 7.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.111,
+          7.222
+        ]
+      },
+      {
+        "selector": "#t4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 776.28,
+          "width": 898.03,
+          "height": 146
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 90,
+          "top": 776.28,
+          "right": 988.03,
+          "bottom": 922.28,
+          "width": 898.03,
+          "height": 146
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Reserve a sua mesa.",
+        "message": "<h2> \"Reserve a sua mesa.\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 9.967,
+        "occurrences": 3,
+        "heldMs": 522.9999999999997,
+        "times": [
+          8.333,
+          9.444,
+          9.967
+        ]
+      },
+      {
+        "selector": "#s4 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 119.42,
+          "y": 982.72,
+          "width": 523.16,
+          "height": 59
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 119.42,
+          "top": 982.72,
+          "right": 642.58,
+          "bottom": 1041.72,
+          "width": 523.16,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "[Nome do restaurante]",
+        "message": "<div> \"[Nome do restaurante]\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 8.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.333
+        ]
+      }
+    ],
+    "duration": 10,
+    "samples": [
+      0.556,
+      1.667,
+      2.778,
+      3.889,
+      5,
+      6.111,
+      7.222,
+      8.333,
+      9.444,
+      9.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.556,
+      2.778,
+      5,
+      7.222,
+      9.444
+    ],
+    "checked": 7,
+    "passed": 7
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Uma casa na web para encontrar a mesa.\" (8 words) is on screen 1.77 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Uma casa na web para encontrar a mesa.",
+        "selector": "#t3b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 1065.85,
+          "width": 863.59,
+          "height": 54
+        },
+        "time": 5.734,
+        "words": 8,
+        "seconds": 1.766,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 5.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.61,
+            "heightPx": 54
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.9,
+            "heightPx": 54
+          },
+          {
+            "time": 6,
+            "opacity": 0.99,
+            "heightPx": 54
+          },
+          {
+            "time": 6.125,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 7,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 7.125,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 7.25,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 7.375,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 7.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"[Nome do restaurante]\" (3 words) is on screen 1.70 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "[Nome do restaurante]",
+        "selector": "#s4 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 132.15,
+          "y": 982.72,
+          "width": 523.15,
+          "height": 59
+        },
+        "time": 8.305,
+        "words": 3,
+        "seconds": 1.699,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 8,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.25,
+            "opacity": 0.24,
+            "heightPx": 59
+          },
+          {
+            "time": 8.375,
+            "opacity": 0.8,
+            "heightPx": 59
+          },
+          {
+            "time": 8.5,
+            "opacity": 0.97,
+            "heightPx": 59
+          },
+          {
+            "time": 8.625,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 8.75,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.5,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.875,
+            "opacity": 1,
+            "heightPx": 59
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"[Contacto]\" (1 word) is on screen 1.40 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "[Contacto]",
+        "selector": "#s4 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 119.42,
+          "y": 1117.72,
+          "width": 247.59999999999997,
+          "height": 59
+        },
+        "time": 8.602,
+        "words": 1,
+        "seconds": 1.402,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 8.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.625,
+            "opacity": 0.59,
+            "heightPx": 59
+          },
+          {
+            "time": 8.75,
+            "opacity": 0.92,
+            "heightPx": 59
+          },
+          {
+            "time": 8.875,
+            "opacity": 0.99,
+            "heightPx": 59
+          },
+          {
+            "time": 9,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.5,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 9.875,
+            "opacity": 1,
+            "heightPx": 59
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 80
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

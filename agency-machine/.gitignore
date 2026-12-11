@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+brain/data/
+__pycache__/
+.pytest_cache/
+projects/*/video/_tmp/

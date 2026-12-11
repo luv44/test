@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="t d">
+<title id="t">Cozinha portuguesa em Lisboa</title><desc id="d">Gráfico de rascunho: cozinha portuguesa em Lisboa, nome do restaurante por confirmar.</desc>
+<defs><pattern id="az" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#FAF6EF"/><path d="M45 8 L82 45 L45 82 L8 45 Z" fill="none" stroke="#1F4E5F" stroke-width="3"/><circle cx="45" cy="45" r="9" fill="#1F4E5F"/><circle cx="0" cy="0" r="6" fill="#1F4E5F"/><circle cx="90" cy="0" r="6" fill="#1F4E5F"/><circle cx="0" cy="90" r="6" fill="#1F4E5F"/><circle cx="90" cy="90" r="6" fill="#1F4E5F"/></pattern></defs>
+<rect width="1080" height="1080" fill="#FAF6EF"/>
+<rect x="0" y="0" width="1080" height="270" fill="url(#az)"/>
+<rect x="0" y="270" width="1080" height="14" fill="#E3A93B"/>
+<text x="90" y="470" font-family='Georgia, "Times New Roman", serif' font-size="96" font-weight="700" fill="#7A2E1F">Cozinha</text>
+<text x="90" y="580" font-family='Georgia, "Times New Roman", serif' font-size="96" font-weight="700" fill="#7A2E1F">portuguesa</text>
+<text x="90" y="690" font-family='Georgia, "Times New Roman", serif' font-size="96" font-weight="700" fill="#7A2E1F">em Lisboa.</text>
+<rect x="90" y="740" width="140" height="10" fill="#E3A93B"/>
+<text x="90" y="820" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="38" fill="#2B2420">[CLIENT TO CONFIRM: nome do restaurante]</text>
+<text x="90" y="875" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="32" fill="#5C524B">[CLIENT TO CONFIRM: morada · horário]</text>
+<rect x="0" y="940" width="1080" height="140" fill="#2B2420"/>
+<text x="90" y="1005" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="34" fill="#FAF6EF">Siga-nos no Facebook</text>
+<text x="90" y="1050" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="30" fill="#FAF6EF">[CLIENT TO CONFIRM: URL da página]</text>
+</svg>

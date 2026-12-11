@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "deny": ["Bash(sendmail:*)", "Bash(mail:*)", "Bash(mutt:*)", "Bash(git push:*)", "Read(./brain/data/**/*.key)"]
+  }
+}

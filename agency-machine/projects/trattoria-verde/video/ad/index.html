@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#12301d}
+#root{position:relative;width:1080px;height:1920px;font-family:"Liberation Serif","DejaVu Serif",serif;overflow:hidden}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 140px 160px 140px;opacity:0}
+.green{background:#12301d;color:#f6ecd2} .cream{background:#f6ecd2;color:#12301d} .red{background:#a31616;color:#f6ecd2}
+h1{font-size:140px;line-height:1.05;font-weight:700} h2{font-size:130px;line-height:1.05;font-weight:700}
+.price{font-size:170px;font-weight:700;margin-top:30px;color:#c8321f} .red .price{color:#ffd36b}
+.sub{font-family:"Liberation Sans","DejaVu Sans",sans-serif;font-size:56px;letter-spacing:.08em;margin-top:40px;text-transform:uppercase}
+.btn{margin-top:70px;background:#c8321f;color:#f6ecd2;font-family:"Liberation Sans",sans-serif;font-size:58px;font-weight:700;padding:40px 56px;border-radius:120px}
+.pz{margin-bottom:40px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+<div id="s1" class="scene green clip" data-start="0" data-duration="2.3" data-track-index="0"><div class="ic"><svg viewBox="0 0 100 140" width="260" height="364"><path d="M50 5C60 40 90 55 90 92a40 40 0 0 1-80 0C10 70 28 62 34 40 40 52 46 40 50 5Z" fill="#f08a24"/><path d="M50 60C56 78 72 84 72 104a22 22 0 0 1-44 0C28 90 42 84 50 60Z" fill="#ffd36b"/></svg></div><h1 id="t1" style="margin-top:50px">Wood-fired<br>pizza.</h1><div class="sub" id="u1">Trattoria Verde &middot; Lisbon</div></div>
+<div id="s2" class="scene cream clip" data-start="2" data-duration="2.5" data-track-index="1"><div class="pz" id="p2"><svg viewBox="0 0 400 400" width="560" height="560"><circle cx="200" cy="200" r="190" fill="#d9a05b"/><circle cx="200" cy="200" r="160" fill="#c8321f"/><circle cx="200" cy="200" r="150" fill="#f4e7c5" opacity=".9"/><g fill="#2f7a3a"><ellipse cx="140" cy="150" rx="28" ry="16" transform="rotate(-30 140 150)"/><ellipse cx="250" cy="130" rx="28" ry="16" transform="rotate(25 250 130)"/><ellipse cx="200" cy="250" rx="28" ry="16" transform="rotate(80 200 250)"/><ellipse cx="270" cy="240" rx="28" ry="16" transform="rotate(-10 270 240)"/><ellipse cx="130" cy="260" rx="28" ry="16" transform="rotate(40 130 260)"/></g></svg></div><h2>Margherita</h2><div class="price" id="pr2">&euro;9.50</div></div>
+<div id="s3" class="scene red clip" data-start="4.2" data-duration="2.5" data-track-index="2"><div class="pz" id="p3"><svg viewBox="0 0 400 400" width="560" height="560"><circle cx="200" cy="200" r="190" fill="#d9a05b"/><circle cx="200" cy="200" r="160" fill="#c8321f"/><circle cx="200" cy="200" r="150" fill="#f4e7c5" opacity=".9"/><g fill="#a31616" stroke="#6e0c0c" stroke-width="4"><circle cx="150" cy="150" r="30"/><circle cx="255" cy="140" r="30"/><circle cx="200" cy="215" r="30"/><circle cx="130" cy="255" r="30"/><circle cx="270" cy="260" r="30"/></g></svg></div><h2>Diavola</h2><div class="price" id="pr3">&euro;11</div></div>
+<div id="s4" class="scene green clip" data-start="6.4" data-duration="1.8" data-track-index="3"><div id="h4"><svg viewBox="0 0 100 90" width="220" height="198"><path d="M50 85C10 55 0 35 0 22A24 24 0 0 1 50 14 24 24 0 0 1 100 22C100 35 90 55 50 85Z" fill="#c8321f"/></svg></div><h1 id="t4" style="margin-top:50px">Family-run.</h1><div class="sub" id="u4">Lisbon</div></div>
+<div id="s5" class="scene cream clip" data-start="7.9" data-duration="2.1" data-track-index="4"><h2 id="t5">Trattoria<br>Verde</h2><div class="btn" id="b5">Book a table online</div></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const fi=(id,t)=>tl.fromTo(id,{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},t);
+const fo=(id,t)=>tl.to(id,{opacity:0,duration:.3,ease:"power1.in"},t);
+tl.set("#s1",{opacity:1},0);tl.from("#s1 .ic",{scale:.3,duration:.6,ease:"back.out(2)"},0).from("#t1",{y:80,opacity:0,duration:.5,ease:"power3.out"},.3).from("#u1",{opacity:0,duration:.4},.8);fo("#s1",2.1);
+fi("#s2",2.0);tl.from("#p2",{rotation:-90,scale:.4,duration:.8,ease:"power3.out"},2.0).from("#pr2",{scale:0,duration:.5,ease:"back.out(2.5)"},2.7);fo("#s2",4.5);
+fi("#s3",4.2);tl.from("#p3",{rotation:90,scale:.4,duration:.8,ease:"power3.out"},4.2).from("#pr3",{scale:0,duration:.5,ease:"back.out(2.5)"},4.9);fo("#s3",6.7);
+fi("#s4",6.4);tl.from("#h4",{scale:.2,duration:.5,ease:"back.out(2)"},6.4).from("#t4",{y:60,opacity:0,duration:.4},6.65).from("#u4",{opacity:0,duration:.3},7.0);fo("#s4",8.2);
+fi("#s5",7.9);tl.from("#t5",{y:60,opacity:0,duration:.4},8.0).from("#b5",{scale:.5,opacity:0,duration:.4,ease:"back.out(2)"},8.3).to("#b5",{scale:1.06,duration:.3,yoyo:true,repeat:1},9.0);
+tl.set({},{},10);
+window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
