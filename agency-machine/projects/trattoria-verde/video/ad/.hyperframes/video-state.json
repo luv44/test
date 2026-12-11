@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "8224de1f-7902-4f77-961a-fc327a73edd6",
-  "currentRevision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4",
+  "currentRevision": "c352817c-2f6d-471d-abfb-d121f64a1064",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -21,8 +21,8 @@
       "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6",
-      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2c/2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6"
+      "hash": "2eb6f75c03237ec36fdf9fab7f7f19ca87e541b1e4ad969a34423e49b28254b2",
+      "content": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2e/2eb6f75c03237ec36fdf9fab7f7f19ca87e541b1e4ad969a34423e49b28254b2"
     },
     "meta.json": {
       "hash": "def8c3303ba68a8eb72e4b8138e4f5d81fde53c4877c858bd3a99f4f3d58c863",
@@ -63,12 +63,27 @@
           "after": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2c/2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6"
         }
       }
+    },
+    "c352817c-2f6d-471d-abfb-d121f64a1064": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796994769760,
+      "endedAt": 1796994769761,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2c/2cbe815248857a4b52ada8b96edf7e2f65d9663a47dda462a633a5d3aa09cff6",
+          "after": "/root/.cache/hyperframes/history/8224de1f-7902-4f77-961a-fc327a73edd6/blobs/2e/2eb6f75c03237ec36fdf9fab7f7f19ca87e541b1e4ad969a34423e49b28254b2"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4",
-      "id": "fff0f23b-1e1f-4ceb-a282-e59a8afe08ea"
+      "revision": "c352817c-2f6d-471d-abfb-d121f64a1064",
+      "id": "b07e6a61-5dde-45a1-b7cd-5574d253e114"
     },
     "revisions": {
       "6a43064e-29d2-442c-91bf-f0f221158ec0": [
@@ -145,6 +160,43 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "c352817c-2f6d-471d-abfb-d121f64a1064": [
+        {
+          "id": "b07e6a61-5dde-45a1-b7cd-5574d253e114",
+          "scope": "project",
+          "report": "/home/user/test/agency-machine/projects/trattoria-verde/video/ad/.hyperframes/artifacts/checks/b07e6a61-5dde-45a1-b7cd-5574d253e114.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796994771689,
+          "contentHash": "84ff4b93cccb470599206053c08dfa3b301c6c1efaea82b66269cb56d0767a97",
+          "revision": "c352817c-2f6d-471d-abfb-d121f64a1064",
+          "inputFingerprint": "505505bda732f55533c090a54ed439609733c8b238ea1352e6a5d7723f1e45e8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -192,13 +244,14 @@
   },
   "renders": {
     "latest": {
-      "id": "11c693ee-794e-488e-9f96-d198d14d3896",
-      "completedAt": 1796994760089,
+      "id": "ccfda545-a147-4203-a826-3fb3bed151cd",
+      "completedAt": 1796994787285,
       "output": "/home/user/test/agency-machine/projects/trattoria-verde/video/trattoria-verde-ad-9x16.mp4",
       "status": "completed",
-      "revision": "168e72d8-1ed1-497c-8b50-5823d1a29bc4"
+      "revision": "c352817c-2f6d-471d-abfb-d121f64a1064"
     },
     "retainedRevisions": [
+      "c352817c-2f6d-471d-abfb-d121f64a1064",
       "168e72d8-1ed1-497c-8b50-5823d1a29bc4"
     ]
   },
