@@ -81,7 +81,7 @@ Spacing (8px base): 4, 8, 12, 16, 24, 32, 48, 64, 96. Section padding: 64px mobi
 - FAQ: four Q&As from landing-copy.md; every [CLIENT TO CONFIRM] part rendered as a visible "[To be confirmed]" chip, never as invented text.
 - Final: "Ready for wood-fired pizza in Lisbon?" | Book a table | "Or follow @verde on Instagram."
 - PT-PT copy exists but is flagged for native review: NOT rendered in v1 (add a PT page after the client confirms the wording).
-- Instagram URL is not given: link to https://www.instagram.com/verde/ is inferred from the handle [UNVERIFIED]; developer uses href="#instagram-placeholder"? Decision: use the inferred URL but list it as UNVERIFIED in the handoff.
+- Instagram URL is not given in the copy. Decision: link to https://www.instagram.com/verde/ built from the handle, flagged [UNVERIFIED] in the handoff and in an HTML comment; client must confirm.
 - Visible placeholders: photos, address, hours, booking URL, full menu, allergens, phone/email.
 - No reviews, awards, stats, guarantees, "best/authentic/fresh daily".
 
