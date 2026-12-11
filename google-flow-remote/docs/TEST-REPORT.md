@@ -1,0 +1,20 @@
+# Test report (run on Linux, Node 22.23, mock upstream + real upstream; no Google login)
+
+`npm test` → **31 tests, 31 pass, 0 fail**; clean-room reproduction (`npm ci --omit=dev` in an empty folder, then `npm test`) also 31/31. `npm audit --omit=dev` → 0 vulnerabilities.
+
+## PASS (actually executed)
+* Streamable HTTP (stateless, JSON responses, no SSE) driven by the official MCP SDK client: initialize, tools/list, tools/call.
+* Auth: 401 + `resource_metadata`; protected-resource + authorization-server metadata; DCR with redirect allow-list; consent page + CSRF; PKCE S256 (wrong verifier burns the code); code reuse refused; refresh rotation (replay refused); access-token expiry; passcode lock-out; static bearer key; bad Host (421), bad Origin (403), GET/DELETE (405), oversize body (413), bad JSON (400), failure rate-limit (429).
+* Credit gate (mock): submit not executed without laptop approval even with `userApprovedCreditSpend:true`; approval single-use, argument-bound, expires, deny and no-TTY/timeouts fail closed; risky click gated, harmless click not; login attestation gated; console prompt requires the exact word `YES`.
+* Downloads (mock, real PNG and real MP4 made with ffmpeg): size + SHA-256 + magic-byte type verified; HTTPS link serves byte-identical file without credentials; HEAD and Range (206); links expire, tamper-proof; traversal, symlink escape, write-anywhere, upload-from-anywhere, backup-path all refused and never reach the upstream.
+* Wait calls clamped to 90 s; browser calls serialised; child crash → automatic reconnect; GFR_* secrets absent from child environment.
+* **Real upstream** `google-flow-browser-mcp@1.0.0` behind the wrapper: 22 upstream + 4 wrapper tools listed; `mcp_health_check` = healthy (Chrome + ffprobe found); gate holds against its real schema.
+* Real `cli.mjs` process: refuses to start without an https public URL; serves `/healthz`; 401 on `/mcp`.
+* PowerShell scripts parse with zero errors (PowerShell 7.4 on Linux); `start.ps1` tunnel-URL regex tested against a log containing `api.trycloudflare.com`.
+* Windows `cloudflared-windows-amd64.exe` downloads from GitHub releases (55 MB PE32+ executable).
+
+## NOT TESTED / BLOCKED
+* Running the `.cmd`/`.ps1` scripts on Windows (and Windows PowerShell 5.1): no Windows here.
+* Cloudflare tunnel (quick or named): Cloudflare hosts are blocked in this sandbox; Cloudflare's own docs could not be read (limits above come from search excerpts: quick tunnels = 200 in-flight requests, no SSE, testing only, new hostname each run). Whether quick tunnels now add a "protection" layer that would block Claude's server-to-server calls is **unverified**.
+* Claude custom connector end-to-end (claude.ai → your URL) and the phone app: requires your tunnel. Per Anthropic's docs the same OAuth infrastructure serves mobile and the callback is `https://claude.ai/api/mcp/auth_callback`, but the docs do not describe adding connectors from the phone app; add it on claude.ai.
+* Google sign-in, Flow image, Veo video, real download: intentionally not attempted. Flow's page layout may break the upstream selectors.
