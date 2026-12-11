@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f80208fe-ff3c-45d0-bb6d-44b08fc8217f",
-  "currentRevision": "5f964f4e-ab0a-4610-9785-9b41e2b64322",
+  "currentRevision": "b17c8ad2-a86b-4277-8402-8cf5ede3e5db",
   "pendingChanges": false,
   "files": {
     "gsap.min.js": {
@@ -13,8 +13,8 @@
       "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f",
-      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ad/adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f"
+      "hash": "da4751d47d2930bd4b2d266bc00c886c1eff234cd9517c1e78711e854d85a392",
+      "content": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/da/da4751d47d2930bd4b2d266bc00c886c1eff234cd9517c1e78711e854d85a392"
     },
     "meta.json": {
       "hash": "2eedeab83eb26640f1485f7598b7cd62eca67faa814ee083ef20771281800784",
@@ -38,6 +38,21 @@
         "index.html": {
           "before": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ee/eec101e067febaadd6628ca5d44c79ec528af934637e54619d622ffb54eee297",
           "after": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ad/adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f"
+        }
+      }
+    },
+    "b17c8ad2-a86b-4277-8402-8cf5ede3e5db": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796995070717,
+      "endedAt": 1796995070717,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/ad/adc4e8511c42764123cde53bb993be409a471854642e677d566d4e531084e31f",
+          "after": "/root/.cache/hyperframes/history/f80208fe-ff3c-45d0-bb6d-44b08fc8217f/blobs/da/da4751d47d2930bd4b2d266bc00c886c1eff234cd9517c1e78711e854d85a392"
         }
       }
     }
@@ -93,14 +108,16 @@
   },
   "renders": {
     "latest": {
-      "id": "082a1aea-ba85-420b-a7d0-719c799fbdba",
-      "completedAt": 1796995062071,
+      "id": "0cf7a8b6-ab0c-4693-8909-0365735da453",
+      "completedAt": 1796995084905,
       "output": "/home/user/test/agency-machine/projects/casa-sem-site/video/casa-sem-site-ad-9x16.mp4",
       "status": "completed",
-      "revision": "5f964f4e-ab0a-4610-9785-9b41e2b64322"
+      "revision": "b17c8ad2-a86b-4277-8402-8cf5ede3e5db"
     },
     "retainedRevisions": [
+      "b17c8ad2-a86b-4277-8402-8cf5ede3e5db",
       "5f964f4e-ab0a-4610-9785-9b41e2b64322"
     ]
-  }
+  },
+  "pendingArtifactCleanup": []
 }
