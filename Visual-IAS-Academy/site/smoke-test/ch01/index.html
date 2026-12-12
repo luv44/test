@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papermorph test</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<!-- <script src="../lib/math.js"></script>  a chapter that uses the maths helpers (number lines, tiles, planes, sorter, ...) -->
+<!-- <script src="../refs.js"></script>  a book that cites works: the sources for cite(); built by scripts/refs.py -->
+<!-- <script src="items.js"></script>  choice questions for mcq(id); built by scripts/items.py from books/<book>/items/chNN.items.json -->
+<script>
+'use strict';
+// A starting skeleton, not a design. Replace every beat; keep the shape: intro, lesson beats with
+// quick checks between them, a summary, full-screen practice, finish. Beat ids match narration.en.json.
+// <html lang> sets the interface text, language the audio folder: keep both, and the timings path above, in the book's language.
+const CHAPTER = { number: 1, title: 'Papermorph test', minutes: 8, language: 'en' };   // match the audio folder; set next once the next chapter exists
+
+/* ---------- chapter drawing helpers ---------- */
+const mline = (p, parts, x, y, t0, fill = COL.chalk, size = 48, anchor = 'middle') => { const e = M(p, [].concat(parts), { x, y, size, fill, anchor, o: 0 }); show(e, t0); return e; };
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+
+/* ---------- beats: [id, title, run(m, D), { ask }?] ---------- */
+const BEATS = [
+  ['intro', 'Papermorph works', () => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, 'Visual IAS Academy', { x: 800, y: 380, size: 80, weight: 600, anchor: 'middle' });
+    T(g, 'Papermorph installation test', { x: 800, y: 470, size: 34, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1, out);
+    tw(g, { o: 0, y: -24 }, 2.4, .6);
+  }, { dur: 3.2 }],
+  ['move', 'Shapes move', () => {
+    const p = panel(0);
+    const c = mk('circle', { cx: 300, cy: 450, r: 50, fill: COL.task, o: 0 }, p);
+    const r = mk('rect', { x: 1150, y: 400, width: 100, height: 100, fill: COL.chalk, o: 0 }, p);
+    show(c, .2); show(r, .6);
+    tw(c, { x: 900 }, .6, 1.6, io);
+    tw(r, { x: -900 }, .6, 1.6, io);
+    text(p, '3 + 4 = 7', 800, 700, 2.4, { size: 64, anchor: 'middle', weight: 600 });
+  }, { dur: 4.5 }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+/* ---------- practice data (constants used inside BEATS must be defined above it) ---------- */
+boot();
+</script>
+</body>
+</html>
