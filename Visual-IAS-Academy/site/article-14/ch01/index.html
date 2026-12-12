@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article 14 — Right to Equality</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/en/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: 'Article 14 — Right to Equality', minutes: 1, language: 'en' };
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const BEATS = [
+  ['intro', 'Article 14', () => {
+    const p = panel(0);
+    text(p, 'अनुच्छेद 14', 800, 380, .2, { size: 110, fill: COL.task, anchor: 'middle', weight: 700 });
+    text(p, 'Article 14 · Right to Equality', 800, 500, 1.2, { size: 44, anchor: 'middle' });
+  }],
+  ['text', 'The words of the Article', () => {
+    const p = panel(0);
+    text(p, 'The State shall not deny to any person', 800, 330, .3, { size: 44, anchor: 'middle' });
+    text(p, 'equality before the law', 800, 440, 1.6, { size: 58, fill: COL.task, anchor: 'middle', weight: 700 });
+    text(p, 'or', 800, 515, 3, { size: 34, fill: COL.dim, anchor: 'middle' });
+    text(p, 'the equal protection of the laws', 800, 600, 3.4, { size: 58, fill: '#3FD0C9', anchor: 'middle', weight: 700 });
+  }],
+  ['law', 'Equality before Law', () => {
+    const p = panel(0);
+    const beam = mk('rect', { x: 400, y: 330, width: 800, height: 10, fill: COL.task, o: 0 }, p);
+    const pil = mk('rect', { x: 795, y: 330, width: 10, height: 330, fill: COL.task, o: 0 }, p);
+    show(pil, .2); show(beam, .5);
+    text(p, 'Prime Minister', 400, 460, 1.2, { size: 36, fill: '#FF9933', anchor: 'middle', weight: 700 });
+    text(p, 'Citizen', 1200, 460, 1.8, { size: 36, fill: '#3FD0C9', anchor: 'middle', weight: 700 });
+    text(p, 'same law = same rules', 800, 740, 3, { size: 46, anchor: 'middle', weight: 700 });
+  }],
+  ['protect', 'Equal Protection', () => {
+    const p = panel(0);
+    text(p, 'like circumstances', 440, 400, .3, { size: 40, fill: '#FF9933', anchor: 'middle', weight: 700 });
+    text(p, '→', 800, 400, 1.2, { size: 70, anchor: 'middle' });
+    text(p, 'like treatment', 1160, 400, 1.6, { size: 40, fill: '#7BD77B', anchor: 'middle', weight: 700 });
+    text(p, '✓ Reasonable Classification allowed', 800, 620, 3, { size: 44, fill: COL.task, anchor: 'middle', weight: 700 });
+  }],
+  ['outro', 'Every person', () => {
+    const p = panel(0);
+    const c = mk('circle', { cx: 800, cy: 420, r: 200, fill: 'none', stroke: '#3FD0C9', 'stroke-width': 6, o: 0 }, p);
+    const d = mk('circle', { cx: 800, cy: 420, r: 100, fill: 'none', stroke: COL.task, 'stroke-width': 6, o: 0 }, p);
+    show(c, .3); show(d, 1);
+    text(p, 'Every Person', 800, 700, 1.4, { size: 52, fill: '#3FD0C9', anchor: 'middle', weight: 700 });
+    text(p, 'Citizens', 800, 430, 2, { size: 30, fill: COL.task, anchor: 'middle', weight: 700 });
+  }],
+  ['q1', 'Quick check', () => { panel(0); }, { dur: 1, ask: done => quiz(SCREEN, [{
+    id: 'a14-who', prompt: ['Who can claim the right in Article 14?'],
+    build: choice([['Every person within India'], ['Only citizens']], 0, 'Article 14 says "any person", so it covers non-citizens too.', [null, 'The Article says "person", not "citizen".']),
+  }], done, 'Quick check') }],
+  ['finish', 'Finished', () => { panel(0); }, { dur: 1, ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+</body>
+</html>

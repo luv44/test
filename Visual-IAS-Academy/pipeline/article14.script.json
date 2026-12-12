@@ -1,0 +1,34 @@
+{
+ "title": "Article 14 — Right to Equality",
+ "must_quote": [
+  "equality before the law",
+  "equal protection of the laws"
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "hi": "नमस्ते! यह है Article 14, यानी Right to Equality।",
+   "en": "Hello! This is Article 14, the Right to Equality."
+  },
+  {
+   "id": "text",
+   "hi": "State किसी व्यक्ति को Equality before Law या Equal Protection of the Laws से वंचित नहीं करेगा।",
+   "en": "The State shall not deny any person equality before the law or equal protection of the laws."
+  },
+  {
+   "id": "law",
+   "hi": "यानी कानून के सामने सब बराबर हैं, चाहे Prime Minister हों या आम नागरिक।",
+   "en": "Everyone is equal before the law, whether Prime Minister or ordinary citizen."
+  },
+  {
+   "id": "protect",
+   "hi": "समान परिस्थितियों में समान व्यवहार, और Reasonable Classification की अनुमति।",
+   "en": "Like treatment in like circumstances, with Reasonable Classification allowed."
+  },
+  {
+   "id": "outro",
+   "hi": "यह अधिकार हर Person को मिलता है, सिर्फ़ Citizen को नहीं।",
+   "en": "This right belongs to every person, not only citizens."
+  }
+ ]
+}

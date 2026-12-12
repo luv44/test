@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "tier": 2,
-  "book": { "title": "Book title", "slug": "smoke-test", "language": "en", "readers": "middle school, first physics course", "pilot": "ch10" },
+  "book": { "title": "Book title", "slug": "article-14", "language": "en", "readers": "middle school, first physics course", "pilot": "ch10" },
   "words": [
     "The user's own words about the look, verbatim.",
     "ch10 feedback: later words that changed the bar, with the chapter they came from."
