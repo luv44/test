@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to voices/reference.json and fill in. ALL fields are required; make_voice.py refuses to run otherwise.",
+  "audio": "voices/indian_male_ref.wav",
+  "transcript": "EXACT words spoken in the clip (Devanagari, English words in Latin script)",
+  "speaker_gender": "male",
+  "language": "Hindi/Hinglish",
+  "license": "e.g. CC0-1.0 | CC-BY-4.0 | own consented recording",
+  "license_url": "URL proving the licence",
+  "source_url": "URL of the original clip/dataset",
+  "commercial_synthesis_allowed": true,
+  "attribution": "text to credit, if the licence needs it"
+}

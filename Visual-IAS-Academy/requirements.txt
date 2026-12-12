@@ -1,0 +1,17 @@
+# Visual IAS Academy video stack (pip into .venv via setup_env.sh). Papermorph is a skill (no pip); FFmpeg/Cairo/Pango are system packages.
+manim>=0.22
+pydub
+soundfile
+numpy
+pypdf
+pdfplumber
+pymupdf
+# IndicF5-Hinglish offline TTS runtime (weights are NOT pip-installable: see docs/VOICE_SETUP.md)
+torch
+torchaudio
+torchdiffeq
+x-transformers
+vocos
+librosa
+safetensors
+transformers
