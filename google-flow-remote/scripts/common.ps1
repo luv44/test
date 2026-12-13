@@ -1,5 +1,6 @@
 # Shared helpers (dot-sourced). Compatible with Windows PowerShell 5.1 and PowerShell 7.
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'   # the PS 5.1 progress bar makes downloads 10-50x slower
 $script:Root = Split-Path -Parent $PSScriptRoot
 $script:Home_ = Join-Path $env:LOCALAPPDATA 'GoogleFlowRemote'
 $script:LogDir = Join-Path $script:Home_ 'logs'

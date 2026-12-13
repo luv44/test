@@ -33,10 +33,20 @@ if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
   }
 } else { Say 'ffprobe OK' Green }
 
-# 4. npm packages (pinned in package-lock.json)
-Say "`nInstalling packages (about 1 minute)..." Cyan
-& npm ci --omit=dev --no-audit --no-fund
-if ($LASTEXITCODE -ne 0) { Fail 'npm install failed. Check your internet connection and try again.' }
+# 4. packages. The zip already contains them (plain JavaScript, nothing to compile), so this is normally instant.
+$sdk = Join-Path $script:Root 'node_modules\@modelcontextprotocol\sdk\package.json'
+$flow = Join-Path $script:Root 'node_modules\google-flow-browser-mcp\package.json'
+$haveAll = (Test-Path $sdk) -and (Test-Path $flow)
+if ($haveAll) {
+  & node -e "import('./src/app.mjs').then(()=>process.exit(0),e=>{console.error(e.message);process.exit(1)})"
+  $haveAll = ($LASTEXITCODE -eq 0)
+}
+if ($haveAll) { Say "`nPackages are already included and load correctly - no download needed." Green } else {
+  Say "`nDownloading packages from npmjs.org. This can take 2-5 minutes on a slow connection or while antivirus scans the files." Cyan
+  Say 'You will see lines scrolling - that means it is working. Do not close this window.' DarkGray
+  & npm ci --omit=dev --no-audit --no-fund --loglevel=http --fetch-retries=3 --fetch-timeout=60000
+  if ($LASTEXITCODE -ne 0) { Fail 'npm install failed. Check your internet connection and try again.' }
+}
 
 # 5. config with random passcode + API key
 & node src\cli.mjs init
@@ -45,7 +55,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Could not create the config file.' }
 # 6. cloudflared
 $cf = Find-Cloudflared
 if ($cf) { Say "cloudflared found: $cf" Green } else {
-  Say "`nDownloading cloudflared (Cloudflare's tunnel program) from GitHub..." Cyan
+  Say "`nDownloading cloudflared (Cloudflare's tunnel program, about 55 MB) from GitHub - usually under a minute..." Cyan
   New-Item -ItemType Directory -Force -Path (Join-Path $script:Root 'bin') | Out-Null
   $dest = Join-Path $script:Root 'bin\cloudflared.exe'
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
