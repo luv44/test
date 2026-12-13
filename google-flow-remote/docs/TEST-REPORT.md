@@ -25,3 +25,9 @@
 * Every start: off-system-drive environment overrides are ignored; config paths on another drive are moved to C: (existing C: paths, and therefore the Google login profile, are left untouched; a profile on another drive is copied with robocopy if reachable); 7 folders are created and write-tested; startup stops with a clear [FAIL] list otherwise.
 * PASS: `test/storage.test.ps1` (PowerShell 7, 29 checks, one skipped because the sandbox runs as root); Node suite 32/32; all scripts parse; no `D:` path anywhere in shipped scripts/config.
 * NOT TESTED: execution on Windows / Windows PowerShell 5.1 (including robocopy profile copy and real `D:` drive behaviour).
+
+## Update 2: flow.google.com compatibility
+* Real-world finding (first live run): after sign-in, Flow's home page is `https://flow.google.com/`; upstream `detectAuthentication()` treated any host other than `labs.google` as "login_required", so `flow_confirm_login` failed for a signed-in user, and `flow_open_project` would refuse project URLs on the new host.
+* `src/patch-upstream.mjs` applies five exact-match edits to the installed upstream `flow-adapter.js` at every start (idempotent, backup `.orig`, refuses unknown versions). 
+* PASS (Linux): patch tests against the real upstream code (signed-in flow.google.com → signed_in; accounts.google.com, look-alike hosts, a visible "Sign in" link → still login_required; URL allow-list accepts Flow hosts only); real CLI start reports `patched` then `already-patched`; full suite 36/36.
+* NOT VERIFIED: Flow's new project URL shape and page markup. Upstream's media detection still looks for links containing `/fx/tools/flow/project/.../edit/`, which may not match flow.google.com; image/video detection and download may need further adapter work once real pages are inspected.

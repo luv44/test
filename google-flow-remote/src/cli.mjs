@@ -2,6 +2,7 @@
 import { loadConfig, initConfig, homeDir } from "./config.mjs";
 import { createApp } from "./app.mjs";
 import { ConsoleApprovalProvider } from "./gate.mjs";
+import { patchFile } from "./patch-upstream.mjs";
 
 const cmd = process.argv[2] ?? "start";
 
@@ -21,6 +22,10 @@ if (cmd === "init") {
   const cfg = loadConfig();
   if (!cfg.publicUrl) { console.error("GFR_PUBLIC_URL is not set. Use Start-GoogleFlowRemote.cmd, which starts the tunnel first."); process.exit(2); }
   if (!/^https:\/\//.test(cfg.publicUrl) && !/^http:\/\/(127\.0\.0\.1|localhost)/.test(cfg.publicUrl)) { console.error("publicUrl must be https."); process.exit(2); }
+  if (!cfg.childCommand) {
+    try { const p = patchFile(); console.error(`Flow compatibility patch: ${p.status}${p.missing ? " (" + p.missing + ")" : ""}`); if (p.status === "unrecognised-upstream") console.error("WARNING: the Google Flow server files are a different version than expected; login detection may fail on flow.google.com."); }
+    catch (e) { console.error(`WARNING: could not apply the Flow compatibility patch: ${e.message}`); }
+  }
   const app = await createApp({ cfg, approvalProvider: new ConsoleApprovalProvider({ timeoutMs: cfg.approvalPromptTimeoutSeconds * 1000 }) });
   const port = await app.listen();
   console.error(`\nGoogle Flow Remote listening on 127.0.0.1:${port}\nConnector URL : ${cfg.publicUrl}/mcp\nPasscode      : ${cfg.passcode}\nKeep this window open. Approvals for credit-spending actions appear here.\n`);

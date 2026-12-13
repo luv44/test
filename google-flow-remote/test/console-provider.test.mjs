@@ -42,7 +42,7 @@ test("real CLI process: refuses to start without https URL, starts with it, serv
   assert.equal((await run(["start"], {})).code, 2);                                         // no public URL
   assert.equal((await run(["start"], { GFR_PUBLIC_URL: "http://example.com" })).code, 2);   // plain http refused
   const port = 18000 + Math.floor(Math.random() * 1000);
-  const child = spawn(process.execPath, [path.join(root, "src/cli.mjs"), "start"], { env: { ...process.env, GFR_HOME: home, GFR_PUBLIC_URL: "https://x.trycloudflare.com", GFR_PORT: String(port), GFR_DOWNLOAD_DIR: path.join(home, "dl"), GFR_UPLOAD_DIR: path.join(home, "up") }, cwd: root });
+  const child = spawn(process.execPath, [path.join(root, "src/cli.mjs"), "start"], { env: { ...process.env, GFR_HOME: home, GFR_PUBLIC_URL: "https://x.trycloudflare.com", GFR_PORT: String(port), GFR_DOWNLOAD_DIR: path.join(home, "dl"), GFR_UPLOAD_DIR: path.join(home, "up"), GFR_CHILD_COMMAND: JSON.stringify([process.execPath, path.join(root, "test", "mock-flow-server.mjs")]) }, cwd: root });
   let err = ""; child.stderr.on("data", (d) => (err += d));
   try {
     for (let i = 0; i < 50 && !/listening/.test(err); i++) await new Promise((r) => setTimeout(r, 100));
