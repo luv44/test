@@ -1,0 +1,27 @@
+{
+  "name": "google-flow-remote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authenticated Streamable HTTP wrapper for the local Google Flow Browser MCP. Credentials and browser sessions never leave your laptop.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "init": "node src/cli.mjs init",
+    "info": "node src/cli.mjs info",
+    "start": "node src/cli.mjs start",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "google-flow-browser-mcp": "1.0.0"
+  },
+  "overrides": {
+    "google-flow-browser-mcp": {
+      "@modelcontextprotocol/server": "2.5.0",
+      "zod": "4.6.6"
+    }
+  }
+}
