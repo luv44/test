@@ -1,0 +1,779 @@
+{
+ "stage": {
+  "id": "calculus-hindi-001",
+  "name": "कैलकुलस: डिफरेंशिएशन और इंटीग्रेशन (शुरुआती)",
+  "description": "Claude-authored lesson; no external AI API.",
+  "createdAt": 1797145927082,
+  "updatedAt": 1797145927082,
+  "languageDirective": "Very easy Hindi (Devanagari) with familiar English maths terms"
+ },
+ "scenes": [
+  {
+   "id": "scene-intro",
+   "stageId": "calculus-hindi-001",
+   "title": "गाड़ी की स्पीड",
+   "order": 0,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-intro",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "intro-0",
+     "type": "speech",
+     "text": "नमस्ते दोस्तों! आज हम कैलकुलस सीखेंगे — बिल्कुल शुरू से, आसान हिंदी में।",
+     "title": "t=0.9s"
+    },
+    {
+     "id": "intro-1",
+     "type": "speech",
+     "text": "देखिए, यह गाड़ी धीरे-धीरे अपनी स्पीड बढ़ा रही है। साथ में टाइम और डिस्टेंस के काउंटर भी चल रहे हैं।",
+     "title": "t=6.2s"
+    },
+    {
+     "id": "intro-2",
+     "type": "speech",
+     "text": "गाड़ी की स्पीड हर पल बदल रही है। लेकिन किसी एक पल की सही स्पीड कैसे निकालें?",
+     "title": "t=15.0s"
+    }
+   ]
+  },
+  {
+   "id": "scene-dist",
+   "stageId": "calculus-hindi-001",
+   "title": "डिस्टेंस और टाइम",
+   "order": 1,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-dist",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "dist-wb",
+     "type": "wb_open"
+    },
+    {
+     "id": "dist-f",
+     "type": "wb_draw_latex",
+     "latex": "s(t)=t^2",
+     "x": 100,
+     "y": 100,
+     "width": 300
+    },
+    {
+     "id": "dist-0",
+     "type": "speech",
+     "text": "अब गाड़ी को हर सेकंड पर देखते हैं। 1 सेकंड में गाड़ी 1 मीटर चली।",
+     "title": "t=23.8s"
+    },
+    {
+     "id": "dist-1",
+     "type": "speech",
+     "text": "2 सेकंड में गाड़ी 4 मीटर चली।",
+     "title": "t=29.9s"
+    },
+    {
+     "id": "dist-2",
+     "type": "speech",
+     "text": "3 सेकंड में गाड़ी 9 मीटर चली।",
+     "title": "t=34.3s"
+    },
+    {
+     "id": "dist-3",
+     "type": "speech",
+     "text": "4 सेकंड में गाड़ी 16 मीटर चली।",
+     "title": "t=38.7s"
+    },
+    {
+     "id": "dist-4",
+     "type": "speech",
+     "text": "हर बिंदु ग्राफ़ पर टाइम और डिस्टेंस का जोड़ा है। बिंदुओं को जोड़ने पर एक मुड़ी हुई रेखा बनती है।",
+     "title": "t=43.2s"
+    },
+    {
+     "id": "dist-5",
+     "type": "speech",
+     "text": "इस पैटर्न का फ़ॉर्मूला है: s(t) = t²",
+     "title": "t=50.1s"
+    },
+    {
+     "id": "dist-6",
+     "type": "speech",
+     "text": "s = डिस्टेंस (दूरी), t = टाइम (समय), और t² का मतलब t × t। जैसे 3² = 3 × 3 = 9।",
+     "title": "t=54.6s"
+    }
+   ]
+  },
+  {
+   "id": "scene-question",
+   "stageId": "calculus-hindi-001",
+   "title": "असली सवाल",
+   "order": 2,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-question",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "question-0",
+     "type": "speech",
+     "text": "ठीक तीन सेकंड पर गाड़ी की स्पीड कितनी होगी?",
+     "title": "t=62.4s"
+    },
+    {
+     "id": "question-1",
+     "type": "speech",
+     "text": "एवरेज स्पीड = कुल डिस्टेंस ÷ कुल टाइम। 0 से 3 सेकंड में गाड़ी 9 मीटर चली, तो एवरेज स्पीड = 9 ÷ 3 = 3 m/s।",
+     "title": "t=67.8s"
+    },
+    {
+     "id": "question-2",
+     "type": "speech",
+     "text": "पर 3 से 4 सेकंड में गाड़ी 7 मीटर चली — यानी एवरेज स्पीड 7 m/s। स्पीड तो लगातार बढ़ रही है!",
+     "title": "t=75.4s"
+    },
+    {
+     "id": "question-3",
+     "type": "speech",
+     "text": "हमें चाहिए ठीक उसी पल की स्पीड — जो स्पीडोमीटर पर दिखती है। एवरेज स्पीड और उस पल की स्पीड अलग चीज़ें हैं।",
+     "title": "t=82.4s"
+    }
+   ]
+  },
+  {
+   "id": "scene-diff",
+   "stageId": "calculus-hindi-001",
+   "title": "डिफरेंशिएशन क्यों काम करता है",
+   "order": 3,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-diff",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "diff-0",
+     "type": "speech",
+     "text": "एक पल में गाड़ी चलती ही नहीं, इसलिए सीधे भाग नहीं दे सकते। चालाकी: 3 सेकंड से थोड़ा आगे, 3.1 सेकंड तक देखते हैं।",
+     "title": "t=92.1s"
+    },
+    {
+     "id": "diff-1",
+     "type": "speech",
+     "text": "3 सेकंड पर डिस्टेंस = 3² = 9 मीटर। 3.1 सेकंड पर डिस्टेंस = 3.1 × 3.1 = 9.61 मीटर।",
+     "title": "t=100.8s"
+    },
+    {
+     "id": "diff-2",
+     "type": "speech",
+     "text": "चली हुई दूरी = 9.61 − 9 = 0.61 मीटर। टाइम का अंतर = 0.1 सेकंड।",
+     "title": "t=107.4s"
+    },
+    {
+     "id": "diff-3",
+     "type": "speech",
+     "text": "एवरेज स्पीड = 0.61 ÷ 0.1 = 6.1 m/s। यह 3 सेकंड की स्पीड के काफ़ी पास है!",
+     "title": "t=113.0s"
+    },
+    {
+     "id": "diff-4",
+     "type": "speech",
+     "text": "अब टाइम का अंतर और छोटा करते हैं। देखिए स्पीड कहाँ पहुँचती है।",
+     "title": "t=119.1s"
+    },
+    {
+     "id": "diff-5",
+     "type": "speech",
+     "text": "1 सेकंड का अंतर → 7 m/s",
+     "title": "t=124.1s"
+    },
+    {
+     "id": "diff-6",
+     "type": "speech",
+     "text": "0.1 सेकंड का अंतर → 6.1 m/s",
+     "title": "t=127.4s"
+    },
+    {
+     "id": "diff-7",
+     "type": "speech",
+     "text": "0.01 सेकंड का अंतर → 6.01 m/s",
+     "title": "t=131.0s"
+    },
+    {
+     "id": "diff-8",
+     "type": "speech",
+     "text": "0.001 सेकंड का अंतर → 6.001 m/s",
+     "title": "t=134.6s"
+    },
+    {
+     "id": "diff-9",
+     "type": "speech",
+     "text": "ग्राफ़ पर दोनों बिंदु पास आते जा रहे हैं, और उन्हें जोड़ने वाली रेखा एक टैंजेंट (स्पर्श रेखा) बनती जा रही है।",
+     "title": "t=138.5s"
+    },
+    {
+     "id": "diff-10",
+     "type": "speech",
+     "text": "जैसे-जैसे समय का अंतर छोटा होता जाता है, स्पीड छह के करीब पहुँचती जाती है।",
+     "title": "t=146.6s"
+    },
+    {
+     "id": "diff-11",
+     "type": "speech",
+     "text": "इसलिए ठीक 3 सेकंड पर स्पीड = 6 m/s। इस तरीके को ही डिफरेंशिएशन कहते हैं।",
+     "title": "t=153.0s"
+    }
+   ]
+  },
+  {
+   "id": "scene-power",
+   "stageId": "calculus-hindi-001",
+   "title": "पावर रूल क्यों काम करता है",
+   "order": 4,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-power",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "pow-wb",
+     "type": "wb_open"
+    },
+    {
+     "id": "pow-1",
+     "type": "wb_draw_latex",
+     "latex": "(t+h)^2-t^2 = 2th + h^2",
+     "x": 100,
+     "y": 100,
+     "width": 500
+    },
+    {
+     "id": "pow-2",
+     "type": "wb_draw_latex",
+     "latex": "\\frac{2th+h^2}{h}=2t+h \\to 2t",
+     "x": 100,
+     "y": 220,
+     "width": 500
+    },
+    {
+     "id": "power-0",
+     "type": "speech",
+     "text": "लेकिन 6 कहाँ से आया? सिर्फ़ रटने से काम नहीं चलेगा — देखिए कि t² से 2t क्यों बनता है।",
+     "title": "t=161.1s"
+    },
+    {
+     "id": "power-1",
+     "type": "speech",
+     "text": "यह एक वर्ग है जिसकी भुजा t है। इसका क्षेत्रफल = t × t = t²।",
+     "title": "t=168.2s"
+    },
+    {
+     "id": "power-2",
+     "type": "speech",
+     "text": "अब भुजा को थोड़ा-सा बढ़ाकर t + h कर देते हैं। h एक बहुत छोटा बदलाव है — जैसे 0.1।",
+     "title": "t=173.6s"
+    },
+    {
+     "id": "power-3",
+     "type": "speech",
+     "text": "बढ़े हुए हिस्से को देखिए: यह दो आयत और एक छोटा वर्ग में बँट जाता है।",
+     "title": "t=180.7s"
+    },
+    {
+     "id": "power-4",
+     "type": "speech",
+     "text": "हर आयत की लंबाई t और चौड़ाई h है, तो क्षेत्रफल = t × h। छोटे वर्ग का क्षेत्रफल = h × h = h²।",
+     "title": "t=186.7s"
+    },
+    {
+     "id": "power-5",
+     "type": "speech",
+     "text": "नया क्षेत्रफल − पुराना क्षेत्रफल = बढ़ा हुआ क्षेत्रफल:(t + h)² − t² = 2th + h²",
+     "title": "t=193.6s"
+    },
+    {
+     "id": "power-6",
+     "type": "speech",
+     "text": "स्पीड = बदलाव ÷ टाइम का अंतर। टाइम का अंतर h है, इसलिए h से भाग देते हैं: (2th + h²) ÷ h = 2t + h",
+     "title": "t=200.7s"
+    },
+    {
+     "id": "power-7",
+     "type": "speech",
+     "text": "अब h को छोटा करते जाइए। छोटा वर्ग h² तो इतना पतला हो जाता है कि लगभग गायब हो जाता है।",
+     "title": "t=208.4s"
+    },
+    {
+     "id": "power-8",
+     "type": "speech",
+     "text": "h शून्य के पास पहुँचा, तो 2t + h बन गया 2t। यानी स्पीड v(t) = 2t।",
+     "title": "t=216.2s"
+    },
+    {
+     "id": "power-9",
+     "type": "speech",
+     "text": "3 सेकंड पर: v(3) = 2 × 3 = 6 m/s। बिल्कुल वही जवाब, जो हमें पिछले सीन में मिला था!",
+     "title": "t=222.2s"
+    }
+   ]
+  },
+  {
+   "id": "scene-integ",
+   "stageId": "calculus-hindi-001",
+   "title": "इंटीग्रेशन क्यों काम करता है",
+   "order": 5,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-integ",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "int-wb",
+     "type": "wb_open"
+    },
+    {
+     "id": "int-1",
+     "type": "wb_draw_latex",
+     "latex": "\\int_0^3 2t\\,dt = 3^2-0^2 = 9",
+     "x": 100,
+     "y": 100,
+     "width": 500
+    },
+    {
+     "id": "integ-0",
+     "type": "speech",
+     "text": "अब उल्टा सवाल: अगर हर पल की स्पीड पता हो, तो कुल डिस्टेंस कैसे निकालें? यह स्पीड-टाइम ग्राफ़ है: v(t) = 2t।",
+     "title": "t=230.9s"
+    },
+    {
+     "id": "integ-1",
+     "type": "speech",
+     "text": "थोड़े-से टाइम में स्पीड लगभग एक जैसी रहती है। तब स्पीड × टाइम = डिस्टेंस — यानी एक पतले आयत का क्षेत्रफल।",
+     "title": "t=239.2s"
+    },
+    {
+     "id": "integ-2",
+     "type": "speech",
+     "text": "ग्राफ़ के नीचे के हिस्से को सिर्फ़ 3 आयतों में बाँटें, तो जोड़ = 0 + 2 + 4 = 6 मीटर। यह कम है, क्योंकि कुछ हिस्सा छूट गया।",
+     "title": "t=247.4s"
+    },
+    {
+     "id": "integ-3",
+     "type": "speech",
+     "text": "आयत बढ़ाते जाइए और उनकी चौड़ाई घटाते जाइए। छूटा हुआ हिस्सा कम होता जाता है।",
+     "title": "t=256.4s"
+    },
+    {
+     "id": "integ-4",
+     "type": "speech",
+     "text": "6 आयत → 7.5 मीटर",
+     "title": "t=262.4s"
+    },
+    {
+     "id": "integ-5",
+     "type": "speech",
+     "text": "12 आयत → 8.25 मीटर",
+     "title": "t=265.8s"
+    },
+    {
+     "id": "integ-6",
+     "type": "speech",
+     "text": "30 आयत → 8.7 मीटर",
+     "title": "t=269.2s"
+    },
+    {
+     "id": "integ-7",
+     "type": "speech",
+     "text": "150 आयत → 8.94 मीटर",
+     "title": "t=272.6s"
+    },
+    {
+     "id": "integ-8",
+     "type": "speech",
+     "text": "छोटे-छोटे टुकड़ों का जोड़ 9 मीटर के बिल्कुल करीब पहुँच जाता है। यही इंटीग्रेशन है।",
+     "title": "t=276.1s"
+    },
+    {
+     "id": "integ-9",
+     "type": "speech",
+     "text": "0 से 3 तक 2t का इंटीग्रल:= 3² − 0² = 9 − 0 = 9 मीटर",
+     "title": "t=283.2s"
+    },
+    {
+     "id": "integ-10",
+     "type": "speech",
+     "text": "ऐसा इसलिए, क्योंकि t² का डिफरेंशिएशन 2t है। तो 2t को जोड़ने पर t² वापस मिलता है — और गाड़ी सचमुच 9 मीटर चली थी!",
+     "title": "t=288.7s"
+    }
+   ]
+  },
+  {
+   "id": "scene-final",
+   "stageId": "calculus-hindi-001",
+   "title": "आख़िरी तुलना",
+   "order": 6,
+   "type": "slide",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "slide",
+    "canvas": {
+     "id": "slide-final",
+     "viewportSize": 1000,
+     "viewportRatio": 0.5625,
+     "theme": {
+      "backgroundColor": "#ffffff",
+      "themeColors": [
+       "#2563eb",
+       "#f59e0b",
+       "#ef4444",
+       "#8b5cf6",
+       "#16a34a"
+      ],
+      "fontColor": "#1f2937",
+      "fontName": "Noto Sans Devanagari"
+     },
+     "elements": [],
+     "background": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    }
+   },
+   "actions": [
+    {
+     "id": "final-0",
+     "type": "speech",
+     "text": "अब दोनों विचारों को साथ-साथ देखते हैं।",
+     "title": "t=298.9s"
+    },
+    {
+     "id": "final-1",
+     "type": "speech",
+     "text": "डिफरेंशिएशन से पता चलता है कि कोई चीज़ कितनी तेज़ी से बदल रही है।",
+     "title": "t=303.3s"
+    },
+    {
+     "id": "final-2",
+     "type": "speech",
+     "text": "इंटीग्रेशन छोटे-छोटे बदलावों को जोड़कर कुल हिसाब बताता है।",
+     "title": "t=309.5s"
+    },
+    {
+     "id": "final-3",
+     "type": "speech",
+     "text": "डिस्टेंस t² से स्पीड 2t मिली, और स्पीड 2t से वापस डिस्टेंस t² मिला। दोनों एक-दूसरे के उल्टे हैं।",
+     "title": "t=315.6s"
+    },
+    {
+     "id": "final-4",
+     "type": "speech",
+     "text": "याद रखिए: छोटा बदलाव लो → भाग दो → शून्य के पास ले जाओ। बधाई हो! आपने कैलकुलस की पहली सीढ़ी चढ़ ली।",
+     "title": "t=323.4s"
+    }
+   ]
+  },
+  {
+   "id": "scene-quiz",
+   "stageId": "calculus-hindi-001",
+   "title": "क्विज़",
+   "order": 7,
+   "type": "quiz",
+   "createdAt": 1797145927082,
+   "updatedAt": 1797145927082,
+   "content": {
+    "type": "quiz",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "single",
+      "question": "s(t) = t² हो, तो t = 5 सेकंड पर डिस्टेंस कितनी होगी?",
+      "options": [
+       {
+        "label": "10 मीटर",
+        "value": "A"
+       },
+       {
+        "label": "25 मीटर",
+        "value": "B"
+       },
+       {
+        "label": "7 मीटर",
+        "value": "C"
+       },
+       {
+        "label": "5 मीटर",
+        "value": "D"
+       }
+      ],
+      "answer": [
+       "B"
+      ],
+      "analysis": "फ़ॉर्मूला: s(t) = t² → t की जगह 5 रखिए: s(5) = 5² → 5² का मतलब 5 × 5 = 25 → उत्तर: 25 मीटर",
+      "hasAnswer": true,
+      "points": 1
+     },
+     {
+      "id": "q2",
+      "type": "single",
+      "question": "2 सेकंड पर डिस्टेंस 4 मीटर और 3 सेकंड पर 9 मीटर है। 2 से 3 सेकंड के बीच एवरेज स्पीड क्या है?",
+      "options": [
+       {
+        "label": "4 m/s",
+        "value": "A"
+       },
+       {
+        "label": "9 m/s",
+        "value": "B"
+       },
+       {
+        "label": "5 m/s",
+        "value": "C"
+       },
+       {
+        "label": "6 m/s",
+        "value": "D"
+       }
+      ],
+      "answer": [
+       "C"
+      ],
+      "analysis": "चली हुई दूरी = 9 − 4 = 5 मीटर → टाइम का अंतर = 3 − 2 = 1 सेकंड → एवरेज स्पीड = दूरी ÷ टाइम = 5 ÷ 1 = 5 → उत्तर: 5 m/s",
+      "hasAnswer": true,
+      "points": 1
+     },
+     {
+      "id": "q3",
+      "type": "single",
+      "question": "दूरी s(t) = t² के लिए (t + h)² − t² = 2th + h² है। h से भाग देकर h को शून्य के पास ले जाएँ, तो t = 4 पर स्पीड क्या होगी?",
+      "options": [
+       {
+        "label": "4 m/s",
+        "value": "A"
+       },
+       {
+        "label": "16 m/s",
+        "value": "B"
+       },
+       {
+        "label": "8 m/s",
+        "value": "C"
+       },
+       {
+        "label": "2 m/s",
+        "value": "D"
+       }
+      ],
+      "answer": [
+       "C"
+      ],
+      "analysis": "(2th + h²) ÷ h = 2t + h → h → 0 पर 2t + h बनता है 2t → v(t) = 2t, तो v(4) = 2 × 4 = 8 → उत्तर: 8 m/s",
+      "hasAnswer": true,
+      "points": 1
+     },
+     {
+      "id": "q4",
+      "type": "single",
+      "question": "स्पीड-टाइम ग्राफ़ में हर पतला आयत (स्पीड × थोड़ा टाइम) क्या बताता है?",
+      "options": [
+       {
+        "label": "थोड़ी-सी दूरी (डिस्टेंस)",
+        "value": "A"
+       },
+       {
+        "label": "थोड़ा-सा टाइम",
+        "value": "B"
+       },
+       {
+        "label": "गाड़ी का वज़न",
+        "value": "C"
+       },
+       {
+        "label": "सड़क की चौड़ाई",
+        "value": "D"
+       }
+      ],
+      "answer": [
+       "A"
+      ],
+      "analysis": "स्पीड × टाइम = डिस्टेंस → पतले आयत में टाइम बहुत थोड़ा है → इसलिए आयत का क्षेत्रफल = थोड़ी-सी दूरी → सारे आयत जोड़ने पर कुल दूरी मिलती है",
+      "hasAnswer": true,
+      "points": 1
+     },
+     {
+      "id": "q5",
+      "type": "single",
+      "question": "v(t) = 2t का 0 से 4 सेकंड तक इंटीग्रल (कुल दूरी) कितना होगा?",
+      "options": [
+       {
+        "label": "8 मीटर",
+        "value": "A"
+       },
+       {
+        "label": "4 मीटर",
+        "value": "B"
+       },
+       {
+        "label": "16 मीटर",
+        "value": "C"
+       },
+       {
+        "label": "2 मीटर",
+        "value": "D"
+       }
+      ],
+      "answer": [
+       "C"
+      ],
+      "analysis": "2t का इंटीग्रल t² है (क्योंकि t² का डिफरेंशिएशन 2t है) → ऊपरी सीमा 4 और निचली सीमा 0 रखिए → 4² − 0² = 16 − 0 = 16 → उत्तर: 16 मीटर (टेबल में s(4) = 16 भी था!)",
+      "hasAnswer": true,
+      "points": 1
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+  "file": "/home/user/test/openmaic-work/lesson-src/dist/lesson.html",
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "name": "loads fully offline (network blocked)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console / page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded Devanagari font loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape layout on desktop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "play advances time",
+      "ok": true,
+      "detail": "t=11.50"
+    },
+    {
+      "name": "pause stops time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2x speed is ~2x faster",
+      "ok": true,
+      "detail": "advanced 3.00s in 1.5s"
+    },
+    {
+      "name": "restart goes to start and plays",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seek slider jumps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene chip jumps to scene 6",
+      "ok": true,
+      "detail": "t=230.2"
+    },
+    {
+      "name": "time slider t=3 → s=9.00 m, v=6.00 m/s",
+      "ok": true,
+      "detail": "t = 3.00 → डिस्टेंस s = t × t = 3.00 × 3.00 = 9.00 m  |  स्पीड v = 2t = 2 × 3.00 = 6.00 m/s  |  स्पीड-टाइम ग्राफ़ का क्ष"
+    },
+    {
+      "name": "time slider t=4 → s=16.00 m, v=8.00 m/s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "car \"play\" animates the slider",
+      "ok": true,
+      "detail": "t=4.42"
+    },
+    {
+      "name": "diff lab: t0=3, h=0.1 → distance 0.61, avg speed 6.1000",
+      "ok": true,
+      "detail": "s(3.0) = 9.0000 m | s(3.1) = 9.6100 mदूरी का बदलाव = 0.6100 m ÷ टाइम का अंतर = 0.1 s = एवरेज स्पीड 6.1000 m/sठीक उसी पल की स्पीड (टैंजेंट की ढलान) = 2 × 3.0 = 6"
+    },
+    {
+      "name": "diff lab: h=0.001 → avg speed 6.0010",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diff lab table: avg speeds 7, 6.1, 6.01, 6.001 m/s",
+      "ok": true,
+      "detail": "[\"7 m/s\",\"6.1 m/s\",\"6.01 m/s\",\"6.001 m/s\"]"
+    },
+    {
+      "name": "integ lab: n=3 left sum = 6.0000 m",
+      "ok": true,
+      "detail": "n = 3 आयत | हर आयत की चौड़ाई = T ÷ n = 3.0 ÷ 3 = 1 sसारे आयतों का जोड़ = 6.0000 m | सही डिस्टेंस = T² = 3.0² = 9.00 m | फ़र्क = 3.0000 m"
+    },
+    {
+      "name": "integ lab: n=6 left sum = 7.5000 m",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "integ lab: n=12 left sum = 8.2500 m",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "integ lab: n=150 left sum = 8.9400 m, exact 9.00",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "integ lab: midpoint sum is exactly 9.0000 (linear v)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quiz has 5 MCQs",
+      "ok": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "quiz: all-correct → score 5 / 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quiz: step-by-step solutions shown (≥3 steps each)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quiz: wrong answer marked wrong & correct revealed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: no errors / no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: vertical classroom layout chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "tablet: no errors / no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet: vertical classroom layout chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet: no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    }
+  ]
+}

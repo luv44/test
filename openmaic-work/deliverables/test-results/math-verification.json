@@ -1,0 +1,127 @@
+[
+ {
+  "name": "s(1..4) = 1,4,9,16",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "s(3.1) = 9.61",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "distance 3→3.1 = 0.61",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "average speed 0.61/0.1 = 6.1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "avg speed h=1 → 7",
+  "pass": true,
+  "detail": "7.000000"
+ },
+ {
+  "name": "avg speed h=0.1 → 6.1",
+  "pass": true,
+  "detail": "6.100000"
+ },
+ {
+  "name": "avg speed h=0.01 → 6.01",
+  "pass": true,
+  "detail": "6.010000"
+ },
+ {
+  "name": "avg speed h=0.001 → 6.001",
+  "pass": true,
+  "detail": "6.001000"
+ },
+ {
+  "name": "avg speed 0→3 = 3, 3→4 = 7 (scene-3 cards)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "(t+h)²−t² = 2th+h² (grid test)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "(2th+h²)/h = 2t+h → 2t as h→0, v(3)=6",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "left Riemann n=3 → 6",
+  "pass": true,
+  "detail": "6.0000"
+ },
+ {
+  "name": "left Riemann n=6 → 7.5",
+  "pass": true,
+  "detail": "7.5000"
+ },
+ {
+  "name": "left Riemann n=12 → 8.25",
+  "pass": true,
+  "detail": "8.2500"
+ },
+ {
+  "name": "left Riemann n=30 → 8.7",
+  "pass": true,
+  "detail": "8.7000"
+ },
+ {
+  "name": "left Riemann n=150 → 8.94",
+  "pass": true,
+  "detail": "8.9400"
+ },
+ {
+  "name": "n=1e6 Riemann → 9",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "∫₀³ 2t dt = 3² − 0² = 9",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "quiz: s(5)=25",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "quiz: avg 2→3 = 5",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "quiz: 2t+h → 8 at t=4",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "quiz: ∫₀⁴ 2t dt = 16",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "quiz structure: 5 MCQs × 4 options, valid answer idx, solutions present",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "7 scenes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "total duration ≈ 332.7 s",
+  "pass": true,
+  "detail": "332.679"
+ }
+]

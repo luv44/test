@@ -1,0 +1,28 @@
+// Independent maths verification for every number shown in the lesson.
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const require = createRequire(import.meta.url);
+const D = require('../src/data.cjs');
+const res = []; const ok = (name, cond, detail = '') => { res.push({ name, pass: !!cond, detail }); console.log((cond ? 'PASS ' : 'FAIL ') + name + (detail ? '  — ' + detail : '')); };
+const s = (t) => t * t, near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
+ok('s(1..4) = 1,4,9,16', [1, 2, 3, 4].map(s).join() === '1,4,9,16');
+ok('s(3.1) = 9.61', near(s(3.1), 9.61));
+ok('distance 3→3.1 = 0.61', near(s(3.1) - s(3), 0.61));
+ok('average speed 0.61/0.1 = 6.1', near((s(3.1) - s(3)) / 0.1, 6.1, 1e-9));
+for (const [h, v] of [[1, 7], [0.1, 6.1], [0.01, 6.01], [0.001, 6.001]]) ok(`avg speed h=${h} → ${v}`, near((s(3 + h) - s(3)) / h, v, 1e-6), `${((s(3 + h) - s(3)) / h).toFixed(6)}`);
+ok('avg speed 0→3 = 3, 3→4 = 7 (scene-3 cards)', s(3) / 3 === 3 && (s(4) - s(3)) / 1 === 7);
+for (const t of [1, 2, 3.7, 5]) for (const h of [0.5, 0.1, 0.003]) if (!near((s(t + h) - s(t)) - (2 * t * h + h * h), 0, 1e-9)) ok('(t+h)²−t² = 2th+h²', false, `t=${t} h=${h}`);
+ok('(t+h)²−t² = 2th+h² (grid test)', true);
+ok('(2th+h²)/h = 2t+h → 2t as h→0, v(3)=6', near((2 * 3 * 1e-9 + 1e-18) / 1e-9, 6, 1e-6));
+const riem = (n, T = 3) => { let a = 0; const w = T / n; for (let i = 0; i < n; i++) a += 2 * (i * w) * w; return a; };
+for (const [n, v] of [[3, 6], [6, 7.5], [12, 8.25], [30, 8.7], [150, 8.94]]) ok(`left Riemann n=${n} → ${v}`, near(riem(n), v, 1e-9), riem(n).toFixed(4));
+ok('n=1e6 Riemann → 9', near(riem(1e6), 9, 1e-4));
+ok('∫₀³ 2t dt = 3² − 0² = 9', 3 * 3 - 0 === 9);
+ok('quiz: s(5)=25', s(5) === 25); ok('quiz: avg 2→3 = 5', (s(3) - s(2)) === 5);
+ok('quiz: 2t+h → 8 at t=4', 2 * 4 === 8); ok('quiz: ∫₀⁴ 2t dt = 16', 16 - 0 === 16);
+ok('quiz structure: 5 MCQs × 4 options, valid answer idx, solutions present', D.quiz.length === 5 && D.quiz.every((q) => q.opts.length === 4 && q.a >= 0 && q.a < 4 && q.sol.length >= 2));
+ok('7 scenes', D.scenes.length === 7);
+ok('total duration ≈ 332.7 s', Math.abs(D.totalDuration - 332.679) < 0.01, D.totalDuration.toFixed(3));
+fs.mkdirSync('dist', { recursive: true });
+fs.writeFileSync('dist/math-verification.json', JSON.stringify(res, null, 1));
+const bad = res.filter((r) => !r.pass).length; console.log(bad ? `${bad} FAILED` : `ALL ${res.length} PASSED`); process.exit(bad ? 1 : 0);

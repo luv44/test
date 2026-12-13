@@ -1,0 +1,10 @@
+upstream/
+node_modules/
+**/node_modules
+lesson-src/dist/
+**/.tools/
+render-*.log
+deliverables/work-*/
+deliverables/.*hf-transaction*/
+lesson-src/dist-*/
+deliverables/*.mp4
