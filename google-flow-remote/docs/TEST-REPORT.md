@@ -18,3 +18,10 @@
 * Cloudflare tunnel (quick or named): Cloudflare hosts are blocked in this sandbox; Cloudflare's own docs could not be read (limits above come from search excerpts: quick tunnels = 200 in-flight requests, no SSE, testing only, new hostname each run). Whether quick tunnels now add a "protection" layer that would block Claude's server-to-server calls is **unverified**.
 * Claude custom connector end-to-end (claude.ai → your URL) and the phone app: requires your tunnel. Per Anthropic's docs the same OAuth infrastructure serves mobile and the callback is `https://claude.ai/api/mcp/auth_callback`, but the docs do not describe adding connectors from the phone app; add it on claude.ai.
 * Google sign-in, Flow image, Veo video, real download: intentionally not attempted. Flow's page layout may break the upstream selectors.
+
+## Update: system-drive-only storage and safe TEMP (second revision)
+* Cause of the "mkdtemp D:\\Nami\\Temp" start-up failure: the user's Windows TEMP/TMP pointed at a folder that did not exist. Nothing in the package referenced D:.
+* Start scripts now set TEMP/TMP/TMPDIR to `%LOCALAPPDATA%\\GoogleFlowRemote\\Temp` (in the .cmd files and again in PowerShell) before Node, Playwright or Chrome start; `src/upstream.mjs` also forwards TMP/TMPDIR to the browser-controlling child (the SDK only forwards TEMP, Chrome reads TMP first).
+* Every start: off-system-drive environment overrides are ignored; config paths on another drive are moved to C: (existing C: paths, and therefore the Google login profile, are left untouched; a profile on another drive is copied with robocopy if reachable); 7 folders are created and write-tested; startup stops with a clear [FAIL] list otherwise.
+* PASS: `test/storage.test.ps1` (PowerShell 7, 29 checks, one skipped because the sandbox runs as root); Node suite 32/32; all scripts parse; no `D:` path anywhere in shipped scripts/config.
+* NOT TESTED: execution on Windows / Windows PowerShell 5.1 (including robocopy profile copy and real `D:` drive behaviour).

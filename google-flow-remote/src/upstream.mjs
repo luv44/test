@@ -31,6 +31,9 @@ export class Upstream {
         FLOW_DOWNLOAD_DIR: this.cfg.downloadDir,
         ...(this.cfg.childEnv ?? {}),
       };
+      // The SDK's default environment forwards TEMP but not TMP; Chrome reads TMP first. Pass both so the
+      // browser uses the temp folder chosen by the start script (never a missing drive).
+      for (const k of ["TEMP", "TMP", "TMPDIR"]) if (process.env[k]) env[k] = process.env[k];
       for (const k of ["FLOW_BROWSER_EXECUTABLE", "CHROME_PATH", "FLOW_FFPROBE_EXECUTABLE", "FLOW_PROFILE_DIR", "FLOW_DATABASE_FILE", "FLOW_STATE_FILE", "DISPLAY", "XAUTHORITY"]) {
         if (process.env[k]) env[k] ??= process.env[k];
       }

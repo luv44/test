@@ -1,8 +1,12 @@
 . "$PSScriptRoot\common.ps1"
 Set-Location $script:Root
+Set-SafeTemp                                   # TEMP/TMP -> %LOCALAPPDATA%\GoogleFlowRemote\Temp before Node, Playwright or Chrome start
+Say "Temp folder: $env:TEMP" DarkGray
+Say 'Checking folders (all on the system drive)...' Cyan
+$null = Invoke-StorageCheck
 if (-not (Test-NodeOk)) { Fail 'Node.js 22.13+ is missing. Run 1-Install.cmd first.' }
 if (-not (Test-Path (Join-Path $script:Root 'node_modules'))) { Fail 'Packages are not installed. Run 1-Install.cmd first.' }
-$cfg = Read-Config
+$cfg = Read-Config   # re-read: the storage check may have updated it
 if (-not $cfg) { Fail 'No config found. Run 1-Install.cmd first.' }
 $port = [int]$cfg.port
 New-Item -ItemType Directory -Force -Path $script:LogDir | Out-Null

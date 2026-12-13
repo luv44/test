@@ -1,5 +1,7 @@
 . "$PSScriptRoot\common.ps1"
 Set-Location $script:Root
+Set-SafeTemp
+$null = Clear-OffDriveOverrides
 Say '=== Google Flow Remote - installer ===' Cyan
 Say 'Installs the local server and the Cloudflare tunnel program. Your Google login stays on this laptop.' DarkGray
 
@@ -44,6 +46,7 @@ if ($haveAll) {
 if ($haveAll) { Say "`nPackages are already included and load correctly - no download needed." Green } else {
   Say "`nDownloading packages from npmjs.org. This can take 2-5 minutes on a slow connection or while antivirus scans the files." Cyan
   Say 'You will see lines scrolling - that means it is working. Do not close this window.' DarkGray
+  $env:npm_config_cache = Join-Path $script:Home_ 'npm-cache'
   & npm ci --omit=dev --no-audit --no-fund --loglevel=http --fetch-retries=3 --fetch-timeout=60000
   if ($LASTEXITCODE -ne 0) { Fail 'npm install failed. Check your internet connection and try again.' }
 }

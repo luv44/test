@@ -38,6 +38,9 @@ IMPORTANT ABOUT THE FREE QUICK TUNNEL
   the tunnel itself is free, domains are not).
 
 REFERENCE IMAGES: put files in  %USERPROFILE%\.google-flow-creator\uploads  (only that folder is allowed).
+FOLDERS: everything lives on the Windows system drive (normally C:). Each start sets TEMP/TMP to
+  %LOCALAPPDATA%\GoogleFlowRemote\Temp, moves any setting that points at another drive (for example D:) onto C:,
+  keeps your existing Google login, and checks every folder is writable. Run 4-Check-Folders.cmd to see the report.
 STOP: close the 2-Start window (or Ctrl+C). The tunnel stops with it.
 NEVER share: the Passcode, the API key, or the folder %LOCALAPPDATA%\GoogleFlowRemote.
 More: docs\SECURITY.md  and  docs\TEST-REPORT.md

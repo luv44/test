@@ -53,6 +53,17 @@ test("wrapper secrets are never passed to the browser-controlling child process"
   } finally { delete process.env.GFR_PASSCODE; delete process.env.GFR_STATIC_TOKEN; await t.close(); }
 });
 
+test("TEMP, TMP and TMPDIR reach the browser-controlling child (Chrome reads TMP first)", async () => {
+  const t = await startApp();
+  const saved = { TEMP: process.env.TEMP, TMP: process.env.TMP, TMPDIR: process.env.TMPDIR };
+  try {
+    process.env.TEMP = "/safe/gfr-temp"; process.env.TMP = "/safe/gfr-temp-b"; process.env.TMPDIR = "/safe/gfr-temp-c";   // child starts lazily, on the first call
+    const c = await t.client();
+    const v = JSON.parse((await c.callTool({ name: "mock_env_values", arguments: {} })).content[0].text);
+    assert.deepEqual([v.TEMP, v.TMP, v.TMPDIR], ["/safe/gfr-temp", "/safe/gfr-temp-b", "/safe/gfr-temp-c"]);
+  } finally { for (const [k, val] of Object.entries(saved)) { if (val === undefined) delete process.env[k]; else process.env[k] = val; } await t.close(); }
+});
+
 test("browser calls are serialised (one Flow action at a time)", async () => {
   const t = await startApp();
   try {

@@ -61,6 +61,7 @@ T("media_validate_local", { filePath: z.string() }, async (a) => out({ ok: fs.ex
 T("state_backup", { destinationPath: z.string().optional() }, async () => out({ ok: true }));
 // test-only helpers
 T("mock_env_keys", {}, async () => out({ keys: Object.keys(process.env) }));
+T("mock_env_values", {}, async () => out({ TEMP: process.env.TEMP, TMP: process.env.TMP, TMPDIR: process.env.TMPDIR }));
 T("mock_crash", {}, async () => { setTimeout(() => process.exit(1), 10); return out({ crashing: true }); });
 T("mock_sleep", { ms: z.number() }, async ({ ms }) => { const s = Date.now(); await new Promise((r) => setTimeout(r, ms)); return out({ start: s, end: Date.now() }); });
 
