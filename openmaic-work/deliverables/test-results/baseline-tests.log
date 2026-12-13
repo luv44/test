@@ -1,0 +1,9 @@
+
+ RUN  v4.1.8 /home/user/test/openmaic-work/upstream
+
+
+ Test Files  28 passed | 2 skipped (30)
+      Tests  411 passed | 99 skipped (510)
+   Start at  06:45:33
+   Duration  5.57s (transform 3.17s, setup 799ms, import 8.47s, tests 2.38s, environment 489ms)
+

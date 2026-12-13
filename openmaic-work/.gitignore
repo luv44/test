@@ -7,3 +7,4 @@ render-*.log
 deliverables/work-*/
 deliverables/.*hf-transaction*/
 lesson-src/dist-*/
+deliverables/*.mp4
