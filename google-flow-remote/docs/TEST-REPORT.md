@@ -31,3 +31,9 @@
 * `src/patch-upstream.mjs` applies five exact-match edits to the installed upstream `flow-adapter.js` at every start (idempotent, backup `.orig`, refuses unknown versions). 
 * PASS (Linux): patch tests against the real upstream code (signed-in flow.google.com → signed_in; accounts.google.com, look-alike hosts, a visible "Sign in" link → still login_required; URL allow-list accepts Flow hosts only); real CLI start reports `patched` then `already-patched`; full suite 36/36.
 * NOT VERIFIED: Flow's new project URL shape and page markup. Upstream's media detection still looks for links containing `/fx/tools/flow/project/.../edit/`, which may not match flow.google.com; image/video detection and download may need further adapter work once real pages are inspected.
+
+## Update 3: login detection that survives Flow's hidden "Sign in" link
+* Live result after pack 2: signed in on flow.google.com (page shows the account button and project list) yet `flow_confirm_login` still failed. Either the patch was not running or the old check counted hidden sign-in links; pack 3 fixes the second and makes the first observable (`gfr_status.compatPatch`).
+* Patch now has 6 per-edit-idempotent edits (upgrades files patched by pack 2). Detection: account chip present => signed in; otherwise only VISIBLE accounts.google.com "Sign in" links count.
+* PASS: real headless Chrome with intercepted https://flow.google.com pages (hidden link + chip, hidden link only, visible link); v1->v2 upgrade; real CLI start prints `patched` and `gfr_status` shows both edits; full suite 38/38.
+* NOT VERIFIED: real Flow markup (the account chip selector is based on the live accessible label seen on your page: "Google Account: <name> (<email>), Google membership").

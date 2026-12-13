@@ -9,6 +9,7 @@ import { OAuthServer, SCOPE } from "./oauth.mjs";
 import { ApprovalGate } from "./gate.mjs";
 import { Upstream } from "./upstream.mjs";
 import { FileShare } from "./files.mjs";
+import { inspectPatch } from "./patch-upstream.mjs";
 import { applyPolicy, PolicyError, GATED_NOTE } from "./policy.mjs";
 import { safeEqual, isInside } from "./util.mjs";
 
@@ -69,7 +70,7 @@ export async function createApp({ cfg, approvalProvider, now = () => Date.now(),
 
   async function handleCall(name, rawArgs) {
     if (name === "gfr_status") {
-      return text({ version: VERSION, publicUrl: cfg.publicUrl, upstreamReady: Boolean(upstream.client), pendingApprovals: gate.list().filter((a) => a.state === "pending").length, downloadDir: cfg.downloadDir });
+      return text({ version: VERSION, publicUrl: cfg.publicUrl, upstreamReady: Boolean(upstream.client), pendingApprovals: gate.list().filter((a) => a.state === "pending").length, downloadDir: cfg.downloadDir, compatPatch: cfg.childCommand ? "n/a (custom child)" : inspectPatch() });
     }
     if (name === "gfr_approvals") return text({ approvals: gate.list() });
     if (name === "gfr_asset_list") {

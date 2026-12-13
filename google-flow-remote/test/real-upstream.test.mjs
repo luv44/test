@@ -17,6 +17,8 @@ test("real upstream through the wrapper: 22 upstream tools + 4 wrapper tools, he
     const h = text(await c.callTool({ name: "mcp_health_check", arguments: {} }));
     console.log("# real health:", JSON.stringify({ status: h.status, browser: h.browserExecutable?.exists, ffprobe: h.ffprobe?.available }));
     assert.ok(["healthy", "degraded"].includes(h.status));
+    const st = text(await c.callTool({ name: "gfr_status", arguments: {} }));
+    assert.ok(typeof st.compatPatch === "object" && "hostsPatch" in st.compatPatch && "accountChipPatch" in st.compatPatch, "gfr_status reports the compatibility patch state");
     // gate holds against the real tool schema (jobId must be a UUID)
     const g = text(await c.callTool({ name: "flow_submit_generation", arguments: { jobId: "22222222-2222-4222-8222-222222222222", buttonLabel: "Generate", userApprovedCreditSpend: true } }));
     assert.equal(g.status, "approval_required");
