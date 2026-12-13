@@ -1,0 +1,6 @@
+# OpenMAIC analysis (THU-MAIC/OpenMAIC v1.6.1, MIT)
+**What it is:** Next.js 16 / React 19 pnpm monorepo that turns a prompt into an interactive classroom: LLM-generated outlines and scenes (slides, quizzes, interactive HTML, PBL), AI teacher + student agents, whiteboard actions (`wb_*`), spotlight/laser, TTS, and export (PPTX, standalone HTML, video via Hyperframes).
+**Packages:** `@openmaic/dsl` (Stage/Scene/Action types + validators), `renderer`, `exporter`, `generation`, `geometry`, `importer`, `editor`, `storage`.
+**Runs without external AI:** DSL types/validators; slide renderer; whiteboard/action playback; standalone-HTML and video export (`lib/video-export` compiles a classroom to a Hyperframes composition: one `index.html`, `data-composition-id`, `data-start/duration`, one paused GSAP timeline) rendered locally by `hyperframes` (headless Chromium + FFmpeg). Its test suite (video-export + dsl): 28 files / 411 tests pass offline.
+**Needs external services:** outline/scene generation, chat/discussion agents, TTS/ASR, image/video generation (LLM/provider API keys); PostgreSQL for server storage.
+**Our approach:** Claude replaces the generator (writes the lesson data); the OpenMAIC render path (Hyperframes composition contract + CLI) and DSL are reused; classroom visuals are custom-built because OpenMAIC's own export renders PPT-style slides.
