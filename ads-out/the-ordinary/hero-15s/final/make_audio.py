@@ -77,14 +77,18 @@ put(chirp(3.90, 90, 34, 0.18) * decay(3.90, 0.9) * 0.85)
 put(fft_band(noise(), lo=3000, hi=11000) * win(3.85, 5.6, 0.6, 0.9) * 0.10 * (0.7 + 0.3 * np.sin(2 * np.pi * 3.5 * T)))
 put(fft_band(noise(), lo=500, hi=6500) * win(4.05, 5.85, 0.7, 0.7) * 0.22, ramp(4.05, 5.85, -0.8, 0.8))
 bell(4.20, 1760, 0.16, 0.9, -0.3); bell(4.60, 1318, 0.26, 1.8, 0.0); bell(4.70, 2093, 0.10, 1.4, 0.3)
-put(fft_band(sine(55) + 0.3 * sine(110), hi=200) * win(4.05, 11.7, 0.8, 0.5) * 0.30)
-tick(4.32, 0.14, 3300, 0.2); tick(7.58, 0.12, 3300, 0.0); tick(9.38, 0.12, 3300, 0.0)                    # caption changes
+put(fft_band(sine(55) + 0.3 * sine(110), hi=200) * win(4.05, 12.0, 0.8, 0.5) * 0.30)
+tick(5.08, 0.14, 3300, -0.3); tick(6.37, 0.12, 3300, -0.3); tick(8.87, 0.12, 3300, -0.3)                  # caption changes
+for t0, t1, p0, p1 in ((4.35, 5.4, -0.3, 0.4), (6.0, 6.9, 0.2, 0.5), (8.5, 9.3, 0.4, 0.2), (11.1, 12.3, 0.5, 0.0)):   # soft camera-move whooshes
+    put(fft_band(noise(), lo=500, hi=5000) * win(t0, t1, (t1 - t0) * 0.5, (t1 - t0) * 0.5) * 0.12, ramp(t0, t1, p0, p1))
+for t0, f, g in ((5.20, 2637, 0.05), (5.52, 3136, 0.04), (6.10, 2349, 0.045), (6.42, 3520, 0.035)):          # molecule draw-on: tiny glass pings
+    bell(t0, f, g, 0.5, -0.5)
 # ---- hero: swell, hit and sweep as the bottle takes the frame (11.7 s), CTA tick, tail
-put(fft_band(noise(), lo=300, hi=8000) * win(10.7, 11.75, 0.9, 0.1) * ramp(10.7, 11.7, 0, 1) ** 1.6 * 0.34, ramp(10.7, 11.7, 0.6, -0.2))
-put(chirp(11.65, 95, 40, 0.14) * decay(11.65, 0.8) * 0.60)
-bell(11.65, 1568, 0.18, 2.4, 0.0); bell(11.71, 2349, 0.08, 1.8, 0.25)
-put(fft_band(noise(), lo=600, hi=7500) * win(11.7, 13.4, 0.6, 0.8) * 0.16, ramp(11.7, 13.4, -0.8, 0.8))
-tick(11.72, 0.12, 3300, 0.0); tick(13.08, 0.12, 3300, 0.0); tick(14.05, 0.26, 2500, 0.0)
+put(fft_band(noise(), lo=300, hi=8000) * win(11.2, 12.05, 0.8, 0.1) * ramp(11.2, 12.0, 0, 1) ** 1.6 * 0.34, ramp(11.2, 12.0, 0.6, -0.2))
+put(chirp(12.0, 95, 40, 0.14) * decay(12.0, 0.8) * 0.60)
+bell(12.0, 1568, 0.18, 2.4, 0.0); bell(12.06, 2349, 0.08, 1.8, 0.25)
+put(fft_band(noise(), lo=600, hi=7500) * win(12.0, 13.7, 0.6, 0.8) * 0.16, ramp(12.0, 13.7, -0.8, 0.8))
+tick(12.02, 0.12, 3300, 0.0); tick(13.12, 0.12, 3300, 0.0); tick(11.8, 0.26, 2500, 0.0); tick(14.3, 0.10, 3000, 0.0)
 put(fft_band(noise(), lo=4500, hi=12000) * win(14.1, 14.95, 0.15, 0.6) * 0.09, ramp(14.1, 14.95, -0.6, 0.6))   # shimmer across the button
 put(fft_band(sine(55) + 0.4 * sine(110), hi=200) * win(13.8, 15.0, 0.4, 0.95) * 0.5)
 # ---- a short stereo room: two different decaying tails so the effects have width
@@ -125,7 +129,7 @@ def pad(freqs):
     return y / len(freqs)
 minor = pad([110, 164.8, 220, 261.6]) + 0.9 * sine(55)
 major = pad([110, 164.8, 220, 277.2, 329.6]) + 0.9 * sine(55)
-sw = ramp(11.4, 12.2)
+sw = ramp(11.6, 12.4)
 music = (minor * (1 - sw) + major * sw) * (1 + 0.12 * np.sin(2 * np.pi * 0.17 * T))
 amp = np.interp(T, [0, 3, 4, 6, 11.2, 12.4, 13.5, 15], [0.10, 0.18, 0.22, 0.26, 0.30, 0.55, 0.45, 0.18]).astype(np.float32)
 music = fft_band(music * amp, hi=2200) * duck

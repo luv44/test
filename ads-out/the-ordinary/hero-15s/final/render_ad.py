@@ -48,9 +48,19 @@ def smooth_path(keys, sigma=0.55):
     return t, np.convolve(pad, k, "valid")[: len(t)]
 
 
-CAM_S = smooth_path([(0, 1.14), (5.0, 1.14), (8.6, 1.01), (11.0, 1.015), (16.4, 1.06)])
-CAM_Y = smooth_path([(0, 0.43), (5.0, 0.43), (8.6, 0.47), (16.4, 0.47)])
-cam = lambda t: (float(np.interp(t, *CAM_S)), float(np.interp(t, *CAM_Y)) * H)
+SH = 1.35          # product scenes run on their own clock: tp = t + SH
+# camera keys in picture time t: (t, scale, screen x of the bottle centre, aimed world row as a fraction of H)
+# medium reveal -> macro on the label (bottle to the right, copy column on the left) -> macro on the cap -> shoulder -> pull back to the hero
+CAM_KEYS = [(0, 1.14, 540, .43), (4.3, 1.14, 540, .43), (5.4, 1.50, 780, .52), (6.9, 1.82, 770, .575), (7.7, 1.80, 770, .53),
+            (9.0, 1.60, 800, .36), (11.0, 1.45, 800, .50), (11.5, 1.45, 800, .50), (12.4, 1.04, 540, .47), (15.0, 1.07, 540, .47)]
+CAM_S = smooth_path([(k[0] + SH, k[1]) for k in CAM_KEYS])
+CAM_X = smooth_path([(k[0] + SH, k[2]) for k in CAM_KEYS])
+CAM_Y = smooth_path([(k[0] + SH, k[3]) for k in CAM_KEYS])
+
+
+def cam(t):
+    s_ = float(np.interp(t, *CAM_S)); sx = float(np.interp(t, *CAM_X))
+    return s_, 540 - (sx - 540) / s_, float(np.interp(t, *CAM_Y)) * H
 YC = 0.46 * H                       # screen row the camera aims at
 BOTTLE_H, BOTTLE_BASE = 0.48 * H, 0.72 * H       # world size and base row; at camera scale 1.0 the bottle is 48% of the frame
 HORIZON = 0.60
@@ -82,7 +92,7 @@ def load_bottle():
 BODY, RIM, ALPHA, ASPECT = load_bottle()
 
 
-def bottle_sprite(hb, expo_body, expo_rim):
+def bottle_sprite(hb, expo_body, expo_rim, sharpen=False):
     """Resize the premultiplied bottle to hb pixels tall in ONE resample from the full-size photo."""
     rgb = np.clip(BODY * expo_body + RIM * expo_rim, 0, 1)
     rgba = np.dstack([rgb, ALPHA])
@@ -90,6 +100,12 @@ def bottle_sprite(hb, expo_body, expo_rim):
     wb = max(2, int(round(hb * ASPECT)))
     im = im.resize((wb, int(round(hb))), Image.LANCZOS)
     pm = np.asarray(im).astype(np.float32) / 255            # premultiplied
+    if sharpen:                                              # macro shots enlarge the 1080 px photo: a light unsharp mask on the interior only (never the outline)
+        a8 = Image.fromarray((pm[..., 3] * 255).astype(np.uint8))
+        inner = np.asarray(a8.filter(ImageFilter.MinFilter(9))).astype(np.float32) / 255
+        inner = np.asarray(Image.fromarray((inner * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(np.float32) / 255
+        sh = np.asarray(Image.fromarray((pm[..., :3] * 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=1.6, percent=70, threshold=2))).astype(np.float32) / 255
+        pm = np.dstack([np.clip(pm[..., :3] + (sh - pm[..., :3]) * inner[..., None], 0, 1), pm[..., 3]])
     return pm[..., :3], pm[..., 3]
 
 
@@ -98,14 +114,14 @@ HW, HH = W // 2, H // 2
 GX, GY = np.meshgrid(np.arange(HW, dtype=np.float32) * 2 + 1, np.arange(HH, dtype=np.float32) * 2 + 1)
 
 
-def plate(t, s, cy, f_light):
-    wx = (GX - W / 2) / s + W / 2
+def plate(t, s, cx, cy, f_light):
+    wx = (GX - W / 2) / s + cx
     wy = (GY - YC) / s + cy
     u, v = wx / W, wy / H
     cool = np.array([0.78, 0.88, 1.0], np.float32)
     # wall: near-black, one big soft cool backlight behind the product
     glow = np.exp(-(((u - 0.5) / 0.45) ** 2 + ((v - 0.40) / 0.34) ** 2))
-    gboost = 1 + 0.40 * float(ss((t - 12.6) / 1.6))          # backlight swells for the hero shot
+    gboost = 1 + 0.40 * float(ss((t - 12.4) / 1.6))          # backlight swells for the hero shot
     wall = 0.010 + 0.022 * np.clip(1 - np.abs(v - 0.30) / 0.6, 0, 1) + 0.16 * gboost * glow
     vm = 2 * HORIZON - v                                              # mirror image of the wall in the floor
     fglow = np.exp(-(((u - 0.5) / 0.40) ** 2 + ((vm - 0.40) / 0.34) ** 2))
@@ -121,7 +137,7 @@ def plate(t, s, cy, f_light):
         streak = np.exp(-(((u - ux) / 0.035) ** 2)) * np.clip((v - 0.40) / 0.12, 0, 1) * np.clip((1.0 - v) / 0.15, 0, 1)
         img = img + streak[..., None] * col * k * drift
     # soft light sweeps across wall and floor while the bottle is revealed, and again for the hero shot
-    for t0 in (5.5, 13.05):
+    for t0 in (5.5, 12.9):
         p = (t - t0) / 1.7
         if 0 <= p <= 1:
             d = (u - 0.22 * (v - 0.5)) - (-0.25 + 1.5 * ss(p))
@@ -139,12 +155,12 @@ VIG = vignette()
 
 
 def product_frame(t):
-    s, cy = cam(t)
+    s, cx, cy = cam(t)
     f_light = 0.25 + 0.75 * ss((t - 4.8) / 1.2)           # the studio light comes up as the plate arrives
-    amb = plate(t, s, cy, f_light)
+    amb = plate(t, s, cx, cy, f_light)
     # bottle geometry on screen
     hb = BOTTLE_H * s
-    bx = W / 2
+    bx = (540 - cx) * s + W / 2
     by = (BOTTLE_BASE - cy) * s + YC
     wb = hb * ASPECT
     # contact shadow, drawn into the half-res plate: wide soft ellipse + tight dark line under the base
@@ -156,8 +172,9 @@ def product_frame(t):
     vis = max(expo_rim, expo_body)
     amb = amb * (1 - (0.55 * sh1 + 0.40 * sh2) * vis)[..., None]
     img = np.asarray(Image.fromarray(np.clip(amb * 255, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+    science(img, t - SH)
     if vis > 0.001:
-        rgb, a = bottle_sprite(hb, expo_body, expo_rim)
+        rgb, a = bottle_sprite(hb, expo_body, expo_rim * (1 - 0.65 * float(ss((s - 1.15) / 0.45))), sharpen=s > 1.3)    # less edge light in the macro shots
         bh, bw = a.shape
         x0, y0 = int(round(bx - bw / 2)), int(round(by - bh))
         # reflection: the bottle mirrored in the floor, dimmer, softer, fading with distance
@@ -172,20 +189,20 @@ def product_frame(t):
         paste_over(img, rr[..., :3] / np.maximum(rr[..., 3:4], 1e-3), rr_a, x0, ry0)
         # a moving highlight on the glass during the two light sweeps (inside the bottle outline only)
         hl = np.zeros_like(a)
-        for t0 in (5.5, 13.05):
+        for t0 in (5.5, 12.9):
             p = (t - t0) / 1.7
             if 0 <= p <= 1:
                 xs = np.linspace(0, 1, bw, dtype=np.float32)[None, :]
                 ys = np.linspace(0, 1, bh, dtype=np.float32)[:, None]
                 d = (xs - 0.22 * (ys - 0.5)) - (-0.25 + 1.5 * ss(p))
-                hl += np.exp(-(d / 0.11) ** 2) * 0.20 * np.sin(math.pi * p) ** 0.7
+                hl += np.exp(-(d / 0.11) ** 2) * 0.14 * np.sin(math.pi * p) ** 0.7
         paste_pm(img, np.clip(rgb + hl[..., None] * a[..., None] * np.array([0.9, 0.95, 1.0], np.float32), 0, 1), a, x0, y0)
     if t >= 5.4:
         small = Image.fromarray(np.clip(img * 255, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
         b = np.asarray(small).astype(np.float32) / 255
         b = np.clip(b - 0.80, 0, 1)
         b = np.asarray(Image.fromarray((b * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
-        img = img + b * (0.22 + 0.18 * float(ss((t - 12.6) / 1.5)))
+        img = img + b * (0.22 + 0.18 * float(ss((t - 12.4) / 1.5)))
     return img
 
 
@@ -204,6 +221,90 @@ def paste_pm(dst, pm_rgb, alpha, x0, y0):
     if ye <= ys or xe <= xs:
         return
     dst[ys:ye, xs:xe] = dst[ys:ye, xs:xe] * (1 - alpha[ys - y0:ye - y0, xs - x0:xe - x0, None]) + pm_rgb[ys - y0:ye - y0, xs - x0:xe - x0]
+
+
+
+# ---------------------------------------------------------------- subtle scientific overlay (illustrative line drawings, no data, no claims)
+FNT = lambda w, z: ImageFont.truetype(FONT % w, z)
+_rng = np.random.default_rng(42)
+PART = np.stack([_rng.uniform(0, W, 46), _rng.uniform(260, 1560, 46), _rng.uniform(-30, -8, 46), _rng.uniform(-6, 6, 46),
+                 _rng.uniform(1.4, 3.6, 46), _rng.uniform(0, 6.3, 46)], 1)
+COOL = np.array([0.78, 0.90, 1.0], np.float32)
+
+
+def _seg_draw(d, segs, p, fill, width=2):
+    """draw the first fraction p of an ordered list of line segments (a draw-on animation)."""
+    n = len(segs); k = p * n
+    for i, ((x0, y0), (x1, y1)) in enumerate(segs):
+        f = min(1.0, max(0.0, k - i))
+        if f > 0:
+            d.line([(x0, y0), (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)], fill=fill, width=width)
+
+
+def _ring(cx, cy, R, n, a0):
+    return [(cx + R * math.cos(math.radians(a0 + 360 * k / n)), cy + R * math.sin(math.radians(a0 + 360 * k / n))) for k in range(n)]
+
+
+def science(img, tr):
+    env = float(ss((tr - 4.7) / 0.7)) * (1 - float(ss((tr - 11.3) / 0.6)))
+    hero = 0.30 * float(ss((tr - 11.9) / 0.6))                 # only a trace of dust behind the hero
+    e = env + hero
+    if e <= 0.01:
+        return
+    lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
+    for x, y, vy, vx, r, ph in PART:                            # slow drifting motes
+        yy = 260 + (y - 260 + vy * tr) % 1300; xx = (x + vx * tr) % W
+        a = int(255 * (0.25 + 0.20 * math.sin(1.3 * tr + ph)))
+        d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=max(0, a))
+    lay = lay.filter(ImageFilter.GaussianBlur(1.1))
+    m1 = np.asarray(lay).astype(np.float32) / 255 * 0.55
+    mol = Image.new("L", (W, H), 0); d = ImageDraw.Draw(mol)
+    # niacinamide: a pyridine ring with its amide branch, drawn on
+    cx, cy, R = 270, 1330, 56
+    v = _ring(cx, cy, R, 6, -90)
+    segs = [(v[k], v[(k + 1) % 6]) for k in range(6)]
+    cc = (v[3][0], v[3][1] + R); o = (cc[0] - 0.87 * R, cc[1] + 0.5 * R); nh = (cc[0] + 0.87 * R, cc[1] + 0.5 * R)
+    segs += [(v[3], cc), (cc, o), (cc, nh)]
+    p = float(ease_out((tr - 5.0) / 1.5))
+    _seg_draw(d, segs, p, 150, 2)
+    # inner double bonds
+    for a_, b_ in ((0, 1), (2, 3), (4, 5)):
+        ax, ay = v[a_]; bx_, by_ = v[b_]
+        ix, iy = cx + 0.78 * (ax - cx), cy + 0.78 * (ay - cy); jx, jy = cx + 0.78 * (bx_ - cx), cy + 0.78 * (by_ - cy)
+        mx = 0.12
+        d.line([(ix + (jx - ix) * mx, iy + (jy - iy) * mx), (ix + (jx - ix) * (1 - mx), iy + (jy - iy) * (1 - mx))], fill=int(110 * p), width=2)
+    f1 = FNT("Medium", 22)
+    for txt, (x, y) in (("N", v[1]), ("O", o), ("NH2", nh)):
+        d.text((x + 8, y - 6), txt, font=f1, fill=int(150 * p), anchor="lm")
+    d.text((cx - R - 20, cy - R - 52), "NIACINAMIDE", font=FNT("Medium", 22), fill=int(170 * p), anchor="lm")
+    # zinc PCA: a zinc node bound to two five-membered rings
+    zx, zy = 250, 400
+    p2 = float(ease_out((tr - 5.8) / 1.5))
+    zs = _ring(zx - 105, zy, 32, 5, 0) ; zs2 = _ring(zx + 105, zy, 32, 5, 180)
+    segs2 = [(zs[k], zs[(k + 1) % 5]) for k in range(5)] + [((zx - 73, zy), (zx - 26, zy)), ((zx + 73, zy), (zx + 26, zy))] + [(zs2[k], zs2[(k + 1) % 5]) for k in range(5)]
+    _seg_draw(d, segs2, p2, 150, 2)
+    d.ellipse([zx - 24, zy - 24, zx + 24, zy + 24], outline=int(150 * p2), width=2)
+    d.text((zx, zy), "Zn", font=FNT("Medium", 22), fill=int(190 * p2), anchor="mm")
+    d.text((zx - 74, zy - 76), "ZINC PCA", font=FNT("Medium", 22), fill=int(170 * p2), anchor="lm")
+    mol = mol.filter(ImageFilter.GaussianBlur(0.8))
+    m2 = np.asarray(mol).astype(np.float32) / 255 * 0.50
+    m = np.clip(m1 * 0.9 + m2, 0, 1) * e
+    img += m[..., None] * COOL
+
+
+def calm(img):
+    """Takes the edge off the studio lights in the Flow footage: darkens the light bars at the frame edges, the softbox corner and the
+    orange floor glow, and rolls the highlights off. The droplet itself (centre column) keeps its look."""
+    xs = (np.arange(W, dtype=np.float32) / W)[None, :]; ys = (np.arange(H, dtype=np.float32) / H)[:, None]
+    edge = np.clip((np.abs(xs - 0.5) - 0.27) / 0.15, 0, 1)
+    edge = edge * edge * (3 - 2 * edge)
+    tl = np.clip((0.42 - xs) / 0.14, 0, 1) * np.clip((0.22 - ys) / 0.10, 0, 1)
+    dark = 1 - 0.90 * np.maximum(edge, tl)
+    out = img * dark[..., None]
+    warm = np.clip((out[..., 0] - out[..., 2] - 0.10) / 0.30, 0, 1)
+    out = out * (1 - 0.55 * warm)[..., None]
+    lum = out.mean(2, keepdims=True)
+    return np.where(lum > 0.55, out * (0.55 + (lum - 0.55) * 0.65) / np.maximum(lum, 1e-3), out)
 
 
 # ---------------------------------------------------------------- typography
@@ -297,7 +398,7 @@ def make_cta():
 CTA_PILL, CTA_RING, CTA_LABEL = make_cta()
 
 
-def draw_cta(img, t, t_in=13.95, cy=1468):
+def draw_cta(img, t, t_in=11.5, cy=1468):
     p = float(ease_out((t - t_in) / 0.7))
     if p <= 0:
         return
@@ -332,7 +433,6 @@ def hairline(img, t, cx, y, length, t_in, t_out, a=0.7):
     img[y:y + 2, x0:x0 + L] = img[y:y + 2, x0:x0 + L] * (1 - a * p) + a * p
 
 
-SH = 1.35          # product scenes run on their own clock: tp = t + SH (the reveal arrives 1.35 s earlier than in v2)
 TEXTS = [
     # problem (0-3 s)
     Text("Excess", "Light", 104, 380, x=92, align="left", tracking=-2, t_in=0.05, t_out=2.65, stagger=0.05, fade=0.5, rise=24),
@@ -340,15 +440,22 @@ TEXTS = [
     Text("Uneven", "Light", 104, 700, x=92, align="left", tracking=-2, t_in=1.13, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
     Text("skin", "Light", 104, 818, x=92, align="left", tracking=-2, t_in=1.30, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
     Text("texture?", "Light", 104, 936, x=92, align="left", tracking=-2, t_in=1.50, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
-    # product + ingredients
-    Text("NIACINAMIDE 10% + ZINC 1%", "Medium", 34, 318, tracking=11, t_in=4.30, t_out=7.25, stagger=0.02, fade=0.55, rise=14),
-    # benefits
-    Text("HELPS CONTROL EXCESS OIL", "Medium", 34, 318, tracking=11, t_in=7.55, t_out=9.50, stagger=0.02, fade=0.55, rise=14),
-    Text("IMPROVES THE APPEARANCE", "Medium", 34, 300, tracking=11, t_in=9.35, t_out=11.55, stagger=0.02, fade=0.55, rise=14),
-    Text("OF SKIN TEXTURE", "Medium", 34, 352, tracking=11, t_in=9.75, t_out=11.55, stagger=0.03, fade=0.55, rise=14),
+    # ingredients (left column while the bottle is macro-framed on the right)
+    Text("NIACINAMIDE", "Medium", 40, 900, x=90, align="left", tracking=4, t_in=5.05, t_out=7.0, stagger=0.03, fade=0.5, rise=14),
+    Text("10% +", "Medium", 40, 956, x=90, align="left", tracking=4, t_in=5.30, t_out=7.0, stagger=0.03, fade=0.5, rise=14),
+    Text("ZINC 1%", "Medium", 40, 1012, x=90, align="left", tracking=4, t_in=5.45, t_out=7.0, stagger=0.03, fade=0.5, rise=14),
+    # benefit 1: 51 px (was 34 px), fully visible for about 2.1 s
+    Text("HELPS", "Medium", 51, 640, x=90, align="left", tracking=5, t_in=6.35, t_out=9.35, stagger=0.03, fade=0.45, rise=14),
+    Text("CONTROL", "Medium", 51, 716, x=90, align="left", tracking=5, t_in=6.47, t_out=9.35, stagger=0.03, fade=0.45, rise=14),
+    Text("EXCESS OIL", "Medium", 51, 792, x=90, align="left", tracking=5, t_in=6.59, t_out=9.35, stagger=0.03, fade=0.45, rise=14),
+    # benefit 2
+    Text("IMPROVES THE", "Medium", 51, 900, x=90, align="left", tracking=3, t_in=8.85, t_out=11.75, stagger=0.025, fade=0.45, rise=14),
+    Text("APPEARANCE", "Medium", 51, 976, x=90, align="left", tracking=3, t_in=8.97, t_out=11.75, stagger=0.025, fade=0.45, rise=14),
+    Text("OF SKIN", "Medium", 51, 1052, x=90, align="left", tracking=3, t_in=9.09, t_out=11.75, stagger=0.03, fade=0.45, rise=14),
+    Text("TEXTURE", "Medium", 51, 1128, x=90, align="left", tracking=3, t_in=9.21, t_out=11.75, stagger=0.03, fade=0.45, rise=14),
     # close
-    Text("TARGETED SKINCARE.", "Medium", 34, 300, tracking=11, t_in=11.75, t_out=99, stagger=0.028, fade=0.55, rise=14),
-    Text("SIMPLE SCIENCE.", "Medium", 34, 352, tracking=11, t_in=13.05, t_out=99, stagger=0.04, fade=0.55, rise=14),
+    Text("TARGETED SKINCARE.", "Medium", 38, 300, tracking=9, t_in=12.0, t_out=99, stagger=0.028, fade=0.55, rise=14),
+    Text("SIMPLE SCIENCE.", "Medium", 38, 352, tracking=9, t_in=13.1, t_out=99, stagger=0.04, fade=0.55, rise=14),
 ]
 
 
@@ -379,12 +486,12 @@ def main():
         t = i / FPS
         T1, T2 = 3.2, 3.85          # transition into the product plate
         if t < 2.9:
-            img = drop[min(i, len(drop) - 1)].astype(np.float32) / 255
+            img = calm(drop[min(i, len(drop) - 1)].astype(np.float32) / 255)
         elif t < 3.1:
             p = float(ss((t - 2.9) / 0.2))
-            img = drop[min(i, len(drop) - 1)].astype(np.float32) / 255 * (1 - p) + splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255 * p
+            img = calm(drop[min(i, len(drop) - 1)].astype(np.float32) / 255) * (1 - p) + calm(splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255) * p
         else:
-            sp = splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255
+            sp = calm(splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255)
             if t < T1:
                 img = sp
             else:
@@ -400,8 +507,9 @@ def main():
             tx.halo_pass(img, t)
         for tx in TEXTS:
             tx.draw(img, t)
-        hairline(img, t, W // 2, 372, 120, 4.5, 7.25)
-        hairline(img, t, W // 2, 404, 120, 7.7, 11.5)
+        hairline(img, t, 150, 845, 120, 5.0, 7.0)
+        hairline(img, t, 150, 585, 120, 6.3, 9.35)
+        hairline(img, t, 150, 845, 120, 8.8, 11.75)
         draw_cta(img, t)
         img = img + (rng.standard_normal((H, W, 1)).astype(np.float32) * 0.008)       # fine film grain over everything
         return np.clip(img * 255 + 0.5, 0, 255).astype(np.uint8)
