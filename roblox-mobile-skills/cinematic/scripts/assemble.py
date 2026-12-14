@@ -30,7 +30,7 @@ af = (f"anoisesrc=d={dur}:c=pink:r=44100:a=0.5,highpass=f=500,lowpass=f=9000,vol
       f"[rain][pad]amix=inputs=2:normalize=0,afade=t=in:st=0:d=0.8,afade=t=out:st={dur - 1.5:.2f}:d=1.5,aformat=sample_fmts=fltp:channel_layouts=stereo[aout]")
 cmd = [a.ffmpeg, "-y", "-framerate", str(a.fps), "-start_number", "0", "-i", f"{a.frames}/f_%04d.png",
        "-filter_complex", f"[0:v]{vf}[v];{af}", "-map", "[v]", "-map", "[aout]",
-       "-frames:v", str(a.frames_count), "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
+       "-frames:v", str(a.frames_count), "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
        "-profile:v", "high", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "160k", "-shortest", a.out]
 print(" ".join(cmd))
 sys.exit(subprocess.call(cmd))
