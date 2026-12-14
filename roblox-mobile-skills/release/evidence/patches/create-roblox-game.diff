@@ -1,0 +1,21 @@
+--- a/create-roblox-game/scripts/new_game.py
++++ b/create-roblox-game/scripts/new_game.py
+@@ -26,7 +26,17 @@
+ import sys
+ from pathlib import Path
+ 
+-CODE_SKILL = Path.home() / ".claude" / "skills" / "roblox-code" / "scripts" / "new_project.py"
++def _sibling_skill_script(skill, rel):
++    """Find a sibling skill (mobile edition: skills sit side by side, e.g. /mnt/skills/user/<skill>)."""
++    import os as _os
++    here = Path(__file__).resolve().parents[2]
++    for base in (_os.environ.get("ROBLOX_SKILLS_DIR"), str(here), "/mnt/skills/user", str(Path.home() / ".claude" / "skills")):
++        if base and (Path(base) / skill / rel).exists():
++            return Path(base) / skill / rel
++    return Path("/mnt/skills/user") / skill / rel
++
++
++CODE_SKILL = _sibling_skill_script("roblox-code", "scripts/new_project.py")
+ 
+ TODO = "TODO"
+ 

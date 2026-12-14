@@ -1,0 +1,104 @@
+--- a/roblox-cutscene/scripts/make_bundle.py
++++ b/roblox-cutscene/scripts/make_bundle.py
+@@ -102,9 +102,15 @@
+     project = Path(a.project).resolve()
+     xml = build(project)
+     rbxm = xml.with_suffix(".rbxm")      # Open Cloud takes binary models only
++    if a.upload:
++        raise SystemExit("--upload is disabled in the Claude.ai mobile edition (no uploading to Roblox accounts). The .rbxmx bundle was written; import it by hand.")
++    import shutil as _sh
++    if not _sh.which("lune"):
++        print("bundle .rbxmx written:", xml, "(no Lune in this container, so the binary .rbxm step is skipped)")
++        return
+     subprocess.run(["lune", "run", str(HERE / "luau" / "to_rbxm.luau"), str(xml), str(rbxm)], check=True, cwd=a.lune_cwd)
+     print("rbxm", rbxm.stat().st_size, "bytes")
+-    if a.upload:
++    if False:
+         aid, err = upload(rbxm, project.name)
+         print("asset", aid, err or "")
+         if aid:
+--- a/roblox-cutscene/scripts/storyboard/examples/example_panels.py
++++ b/roblox-cutscene/scripts/storyboard/examples/example_panels.py
+@@ -23,7 +23,7 @@
+ import sys
+ 
+ # Works from the skill folder and when copied into a project's design/storyboard/.
+-for _p in (r"__SKILL_STORYBOARD__", os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
++for _p in (r"__SKILL_STORYBOARD__", os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "/mnt/skills/user/roblox-cutscene/scripts/storyboard",
+            os.path.join(os.path.expanduser("~"), ".claude", "skills", "roblox-cutscene", "scripts", "storyboard")):
+     if os.path.exists(os.path.join(_p, "sketch.py")):
+         sys.path.insert(0, _p)
+--- a/roblox-cutscene/scripts/storyboard/render.py
++++ b/roblox-cutscene/scripts/storyboard/render.py
+@@ -25,7 +25,9 @@
+     for c in CANDIDATES:
+         if os.path.exists(c):
+             return c
+-    for name in ("msedge", "chrome", "google-chrome", "chromium"):
++    if os.environ.get("ROBLOX_BROWSER") and os.path.exists(os.environ["ROBLOX_BROWSER"]):
++        return os.environ["ROBLOX_BROWSER"]
++    for name in ("msedge", "chrome", "google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
+         p = shutil.which(name)
+         if p:
+             return p
+--- a/roblox-cutscene/scripts/make_bundle.py
++++ b/roblox-cutscene/scripts/make_bundle.py
+@@ -62,35 +62,8 @@
+     return out
+ 
+ 
+-def call(key, method, url, body=None, headers=None):
+-    req = urllib.request.Request(url, data=body, method=method, headers={"x-api-key": key, **(headers or {})})
+-    try:
+-        with urllib.request.urlopen(req, timeout=300) as r:
+-            return r.status, json.load(r)
+-    except urllib.error.HTTPError as e:
+-        return e.code, e.read().decode(errors="replace")[:600]
+-
+-
+-def upload(path: Path, title: str):
+-    key, user = os.environ["ROBLOX_API_KEY"], os.environ["ROBLOX_USER_ID"]
+-    meta = {"assetType": "Model", "displayName": f"CutsceneBundle {title}"[:50],
+-            "description": "Cutscene install bundle (private)", "creationContext": {"creator": {"userId": user}}}
+-    b = uuid.uuid4().hex
+-    body = b"".join([
+-        f"--{b}\r\nContent-Disposition: form-data; name=\"request\"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n".encode(),
+-        f"--{b}\r\nContent-Disposition: form-data; name=\"fileContent\"; filename=\"{path.name}\"\r\nContent-Type: model/x-rbxm\r\n\r\n".encode(),
+-        path.read_bytes(), f"\r\n--{b}--\r\n".encode()])
+-    st, res = call(key, "POST", API + "/assets", body, {"Content-Type": f"multipart/form-data; boundary={b}"})
+-    if st != 200:
+-        return None, f"POST {st}: {res}"
+-    op = res.get("path") or res.get("operationId")
+-    url = API + "/" + op if op.startswith("operations/") else API + "/operations/" + op
+-    for _ in range(90):
+-        st, res = call(key, "GET", url)
+-        if st == 200 and res.get("done"):
+-            return (res["response"]["assetId"], None) if "response" in res else (None, str(res.get("error")))
+-        time.sleep(2)
+-    return None, "timeout"
++def upload(*args, **kwargs):
++    raise SystemExit("--upload is disabled in the Claude.ai mobile edition (no uploading to Roblox accounts).")
+ 
+ 
+ def main():
+--- a/roblox-cutscene/scripts/make_bundle.py
++++ b/roblox-cutscene/scripts/make_bundle.py
+@@ -20,8 +20,6 @@
+ import os
+ import subprocess
+ import time
+-import urllib.error
+-import urllib.request
+ import uuid
+ from pathlib import Path
+ from xml.sax.saxutils import escape
+--- a/roblox-cutscene/scripts/make_bundle.py
++++ b/roblox-cutscene/scripts/make_bundle.py
+@@ -25,7 +25,6 @@
+ from xml.sax.saxutils import escape
+ 
+ HERE = Path(__file__).resolve().parent
+-API = "https://apis.roblox.com/assets/v1"
+ 
+ 
+ def item(name, source, ref):

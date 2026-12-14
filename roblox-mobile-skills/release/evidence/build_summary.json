@@ -1,0 +1,168 @@
+{
+  "create-roblox-game": {
+    "zip": "create-roblox-game.zip",
+    "bytes": 133729,
+    "sha256": "1897357abe7f4e2acd27e987782481ec07970e60fe60ae95592fb868a93b52ae",
+    "stubs": [
+      "scripts/apply_attributes.py",
+      "scripts/capture_frames.ps1",
+      "scripts/market_stats.py",
+      "scripts/place_state.py",
+      "scripts/preflight.py",
+      "scripts/push_place.py",
+      "scripts/push_rojo_build.py",
+      "scripts/push_sources.py",
+      "scripts/rbxmx_apply.py",
+      "scripts/recover_mcp.py",
+      "scripts/reload_place.py",
+      "scripts/studio_mcp.py",
+      "scripts/verify_sync.py"
+    ],
+    "removed": [],
+    "patches": [
+      "scripts/new_game.py"
+    ],
+    "path_subs": 21
+  },
+  "roblox-code": {
+    "zip": "roblox-code.zip",
+    "bytes": 173514,
+    "sha256": "a6c3b4fcf3a85ec11d4e45d770fda85f44f881db9b853754fd2f92672b2c36cb",
+    "stubs": [
+      "scripts/check_types.py"
+    ],
+    "removed": [],
+    "patches": [],
+    "path_subs": 1
+  },
+  "roblox-animation": {
+    "zip": "roblox-animation.zip",
+    "bytes": 178365,
+    "sha256": "45c2a1259a8e34c5e7c449a792e8604e2918249a39e10c2cf06a8aaa1c228803",
+    "stubs": [
+      "scripts/upload_animation.py",
+      "scripts/anim_group_upload.py"
+    ],
+    "removed": [],
+    "patches": [],
+    "path_subs": 0
+  },
+  "roblox-ui": {
+    "zip": "roblox-ui.zip",
+    "bytes": 263892,
+    "sha256": "a1c72481872ae6a0428ccd27944e5e12dfc4f91e66a911648fc92191c138fef5",
+    "stubs": [
+      "scripts/gen_icons_cf.py",
+      "scripts/upload_icons.py",
+      "scripts/studio_photo.py",
+      "scripts/studio_preview.py"
+    ],
+    "removed": [
+      "scripts/kaggle_icon_ab.py"
+    ],
+    "patches": [],
+    "path_subs": 1
+  },
+  "roblox-map": {
+    "zip": "roblox-map.zip",
+    "bytes": 202915,
+    "sha256": "4367bf2c6e6723fab6190162dccd0d20fe0bb516037e6dbb7874a410c054ffe0",
+    "stubs": [
+      "scripts/serve_map.py",
+      "scripts/capture_receiver.py"
+    ],
+    "removed": [],
+    "patches": [
+      "scripts/build_map.py",
+      "scripts/build_map.py"
+    ],
+    "path_subs": 0
+  },
+  "roblox-cutscene": {
+    "zip": "roblox-cutscene.zip",
+    "bytes": 157514,
+    "sha256": "5110689d2915e0e4d3084bc25ae16eb18acafb2d3afd08059e92bd0aabbe7e2d",
+    "stubs": [
+      "scripts/upload_images.py",
+      "scripts/record.py",
+      "scripts/fracture/fracture.py"
+    ],
+    "removed": [],
+    "patches": [
+      "scripts/make_bundle.py",
+      "scripts/storyboard/examples/example_panels.py",
+      "scripts/storyboard/render.py",
+      "scripts/make_bundle.py",
+      "scripts/make_bundle.py",
+      "scripts/make_bundle.py"
+    ],
+    "path_subs": 2
+  },
+  "game-feasibility": {
+    "zip": "game-feasibility.zip",
+    "bytes": 36132,
+    "sha256": "faa99fc30201c9a1454629bb75fab33131a80accea12de76c9d1feb6913b07bb",
+    "stubs": [],
+    "removed": [],
+    "patches": [],
+    "path_subs": 2
+  },
+  "roblox-game-ideas": {
+    "zip": "roblox-game-ideas.zip",
+    "bytes": 26393,
+    "sha256": "33c6d746d1c97c01dd41cf200b74cde41b64dcda43b07797252c65cfe831fe4f",
+    "stubs": [
+      "scripts/trend_scan.py",
+      "scripts/steam_scan.py",
+      "scripts/meme_scan.py"
+    ],
+    "removed": [],
+    "patches": [],
+    "path_subs": 1
+  },
+  "roblox-market-research": {
+    "zip": "roblox-market-research.zip",
+    "bytes": 21414,
+    "sha256": "aedfc2ad6fc5b88435a51361a3c461865fcf5921d09e58bc27e63fad42c3087c",
+    "stubs": [
+      "scripts/market_scan.py"
+    ],
+    "removed": [],
+    "patches": [],
+    "path_subs": 0
+  },
+  "roblox-liveops": {
+    "zip": "roblox-liveops.zip",
+    "bytes": 100012,
+    "sha256": "feaa877d4b186130ea6418c1b18ffd36322fc5d959070dc88a6e29c76fd1cbc0",
+    "stubs": [],
+    "removed": [],
+    "patches": [
+      "scripts/feedback_report.py",
+      "scripts/feedback_report.py"
+    ],
+    "path_subs": 2
+  },
+  "roblox-game-health": {
+    "zip": "roblox-game-health.zip",
+    "bytes": 44928,
+    "sha256": "ae44dd9ed06b9d21af0d9805f6bebfc9138f80d0523e44bd47c883648bbd845a",
+    "stubs": [
+      "scripts/collect.py",
+      "scripts/saves.py",
+      "scripts/set_group_key.ps1"
+    ],
+    "removed": [],
+    "patches": [],
+    "path_subs": 1
+  },
+  "roblox-build-orchestrator": {
+    "zip": "roblox-build-orchestrator.zip",
+    "bytes": 69804,
+    "sha256": "00294762cba7d45b30f4f2e9637a71d88c82578d0e1339ec802114f7c3492b1b",
+    "stubs": [],
+    "removed": [],
+    "patches": [],
+    "path_subs": 0
+  }
+}
