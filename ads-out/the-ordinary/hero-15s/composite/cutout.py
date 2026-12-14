@@ -14,7 +14,7 @@ The label, shape and cap come from your pixels. This script never changes them. 
 """
 import argparse, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
 def main():
@@ -22,13 +22,17 @@ def main():
     ap.add_argument("--photo", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--alpha", help="optional mask (white = keep) made elsewhere")
-    ap.add_argument("--tolerance", type=int, default=18, help="background colour tolerance 0-60 (default 18)")
+    ap.add_argument("--tolerance", type=int, default=18, help="how uneven the background corners may be (default 18)")
+    ap.add_argument("--threshold", type=int, default=4, help="how far a pixel must differ from the background to count as product (default 4)")
+    ap.add_argument("--close", type=int, default=3, help="pixels of outline gap to bridge (default 3)")
+    ap.add_argument("--min-edge", type=int, default=1500, help="smallest long edge accepted (default 1500)")
+    ap.add_argument("--erode", type=int, default=1, help="shave this many pixels off the outline to remove a pale fringe (default 1)")
     ap.add_argument("--feather", type=float, default=1.2, help="edge softening in pixels")
     a = ap.parse_args()
     img = Image.open(a.photo).convert("RGB")
     w, h = img.size
-    if max(w, h) < 1500:
-        sys.exit(f"{a.photo} is {w}x{h}. Use the original photo (2000 px or more on the long edge).")
+    if max(w, h) < a.min_edge:
+        sys.exit(f"{a.photo} is {w}x{h}. Use the original photo (2000 px or more on the long edge), or lower --min-edge if you accept the softer result.")
     if a.alpha:
         mask = Image.open(a.alpha).convert("L").resize(img.size)
     else:
@@ -38,15 +42,26 @@ def main():
         spread = np.abs(corners - bg).max()
         if spread > a.tolerance * 1.5:
             sys.exit(f"The corners of the photo are not one even colour (spread {spread:.0f}). A plain background is needed for the automatic "
-                     "cutout. Re-take the photo on white, or cut it out in an editor and pass that PNG to composite.py.")
-        sentinel = (255, 0, 254)
-        work = img.copy()
-        for pt in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
-            if work.getpixel(pt) != sentinel:
-                ImageDraw.floodfill(work, pt, sentinel, thresh=a.tolerance)
-        keep = (np.asarray(work).astype(int) != np.array(sentinel)).any(axis=2)
+                     "cutout. Re-take the photo on white, or cut it out in an editor and pass that PNG with --alpha.")
+        # 1) everything that differs even slightly from the background is "object"; 2) close tiny gaps in the outline;
+        # 3) flood the OUTSIDE from the borders and treat all that is not outside as the product. This keeps a white
+        #    product (white cap, frosted glass) solid, which a plain colour-tolerance flood-fill would eat into.
+        diff = np.abs(arr - bg).max(axis=2)
+        obj = Image.fromarray(((diff >= a.threshold) * 255).astype("uint8"), "L")
+        pad = 40
+        obj = ImageOps.expand(obj, border=pad, fill=0)
+        k = a.close * 2 + 1
+        obj = obj.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+        sentinel = 128
+        outside = obj.copy()
+        for pt in [(0, 0), (outside.width - 1, 0), (0, outside.height - 1), (outside.width - 1, outside.height - 1)]:
+            if outside.getpixel(pt) == 0:
+                ImageDraw.floodfill(outside, pt, sentinel)
+        keep = (np.asarray(outside) != sentinel)[pad:-pad, pad:-pad]
         mask = Image.fromarray((keep * 255).astype("uint8"), "L")
-        mask = mask.filter(ImageFilter.MedianFilter(5))          # remove specks
+        mask = mask.filter(ImageFilter.MedianFilter(5))
+    if a.erode > 0:
+        mask = mask.filter(ImageFilter.MinFilter(a.erode * 2 + 1))
     if a.feather > 0:
         mask = mask.filter(ImageFilter.GaussianBlur(a.feather))
     out = img.convert("RGBA")

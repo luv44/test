@@ -1,0 +1,27 @@
+{
+ "references": [
+  {
+   "role": "front",
+   "file": "reference/ref-front.png",
+   "sha256": "952582cd20ced6bf09b7c3ad0f651dc4edffb2310e3424b38f7e53e0ed8ae79e",
+   "width": 1080,
+   "height": 1080,
+   "format": "png",
+   "attested_authentic": true,
+   "source_note": "cropped from phone screenshots of retailer product images, supplied by the user, who states they are authentic",
+   "min_edge": 1000
+  },
+  {
+   "role": "angled",
+   "file": "reference/ref-angled.png",
+   "sha256": "ca46482a1e6e32451a4928f4dfec2a3df8ef080a1cf6b3294122a82ee5eaee2d",
+   "width": 1080,
+   "height": 1080,
+   "format": "png",
+   "attested_authentic": true,
+   "source_note": "cropped from phone screenshots of retailer product images, supplied by the user, who states they are authentic",
+   "min_edge": 1000
+  }
+ ],
+ "product": "The Ordinary Niacinamide 10% + Zinc 1%"
+}

@@ -16,6 +16,8 @@ config JSON (all times in seconds, positions as fractions of the frame):
   "reflection": {"opacity": 0.30, "fade_frac": 0.55},                  mirror image in the floor (optional)
   "shadow": {"opacity": 0.55, "blur": 22},                             soft contact shadow (optional)
   "tone": {"gamma": 1.0, "gain": 0.95},                                match a bright studio photo to the dark scene (optional)
+  "shade": {"edge": 0.35, "centre": 0.45},                             darken toward the sides so a flat photo reads as rounded (optional)
+  "rim": {"strength": 0.5, "width": 3.0},                              warm rim on the left edge, cool rim on the right (optional)
   "camera": [ {"t": 0, "scale": 1.10, "dx": 0.0, "dy": -0.05}, {"t": 4, "scale": 1.0, "dx": 0.0, "dy": 0.0} ]   whole-frame move (optional)
 }
 Two overlapping entries in "bottles" make a short dissolve between two real photographs (front and angled).
@@ -68,6 +70,8 @@ def main():
     ap.add_argument("--plate", required=True)
     ap.add_argument("--config", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--ss", type=float, default=0.0, help="start this many seconds into the plate")
+    ap.add_argument("--dur", type=float, help="use only this many seconds of the plate")
     ap.add_argument("--crf", type=int, default=14)
     a = ap.parse_args()
     cfg = json.load(open(a.config))
@@ -78,9 +82,24 @@ def main():
         im = prepare(b["file"], H, cfg.get("height_frac", 0.46))
         arr = np.asarray(im).astype(np.float32) / 255.0
         rgb = np.clip((arr[..., :3] ** (1.0 / tone.get("gamma", 1.0))) * tone.get("gain", 1.0), 0, 1)
+        bh_, bw_ = rgb.shape[:2]
+        xs_ = np.linspace(0, 1, bw_, dtype=np.float32)
+        if cfg.get("shade"):
+            sd = cfg["shade"]
+            prof = 1.0 - sd.get("edge", 0.35) * np.clip(np.abs(xs_ - sd.get("centre", 0.45)) / 0.55, 0, 1) ** 2
+            rgb = rgb * prof[None, :, None]
+        if cfg.get("rim"):
+            rm = cfg["rim"]
+            a_img = Image.fromarray((arr[..., 3] * 255).astype(np.uint8))
+            inner = np.asarray(a_img.filter(ImageFilter.GaussianBlur(rm.get("width", 3.0)))).astype(np.float32) / 255
+            edge = np.clip(arr[..., 3] - inner, 0, 1) * 2.2
+            warm = np.array([1.0, 0.84, 0.62], np.float32); cool = np.array([0.82, 0.92, 1.0], np.float32)
+            mix = np.clip((xs_ - 0.25) / 0.5, 0, 1)[None, :, None]
+            rgb = np.clip(rgb + edge[..., None] * (warm * (1 - mix) + cool * mix) * rm.get("strength", 0.5), 0, 1)
         bottles.append((b, rgb, arr[..., 3]))
     ax, ay = cfg.get("anchor", [0.5, 0.8])
-    rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.plate, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    seek = (["-ss", str(a.ss)] if a.ss else []) + (["-t", str(a.dur)] if a.dur else [])
+    rd = subprocess.Popen(["ffmpeg", "-v", "error", *seek, "-i", a.plate, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                            "-an", "-c:v", "libx264", "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     size, i = W * H * 3, 0

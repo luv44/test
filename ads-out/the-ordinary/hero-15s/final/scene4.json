@@ -1,0 +1,55 @@
+{
+ "height_frac": 0.4,
+ "anchor": [
+  0.38,
+  0.77
+ ],
+ "reflection": {
+  "opacity": 0.32,
+  "fade_frac": 0.6
+ },
+ "shadow": {
+  "opacity": 0.6,
+  "blur": 22
+ },
+ "tone": {
+  "gamma": 1.0,
+  "gain": 0.95
+ },
+ "shade": {
+  "edge": 0.38,
+  "centre": 0.45
+ },
+ "rim": {
+  "strength": 0.55,
+  "width": 3.0
+ },
+ "bottles": [
+  {
+   "file": "work/bottle-angled.png",
+   "t_in": -0.1,
+   "fade_in": 0.05,
+   "t_out": 3.1,
+   "fade_out": 1.2
+  },
+  {
+   "file": "work/bottle-front.png",
+   "t_in": 1.9,
+   "fade_in": 1.2
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "scale": 1.0,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "t": 4,
+   "scale": 1.035,
+   "dx": 0.004,
+   "dy": 0.006
+  }
+ ]
+}
