@@ -7,5 +7,5 @@ sh = lambda *c: subprocess.run(list(map(str, c)), check=True)
 sh("python3", "render_ad.py", "--out", "work/video-silent.mp4")
 sh("python3", "make_audio.py")
 sh("ffmpeg", "-v", "error", "-y", "-i", "work/video-silent.mp4", "-i", "work/audio.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=7,apad",
-   "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", "15", "-movflags", "+faststart", "ad-15s-1080x1920-v2.mp4")
-print("done: ad-15s-1080x1920-v2.mp4")
+   "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", "15", "-movflags", "+faststart", "ad-15s-1080x1920-v3-direct-response.mp4")
+print("done: ad-15s-1080x1920-v3-direct-response.mp4")

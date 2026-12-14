@@ -48,8 +48,8 @@ def smooth_path(keys, sigma=0.55):
     return t, np.convolve(pad, k, "valid")[: len(t)]
 
 
-CAM_S = smooth_path([(0, 1.14), (5.0, 1.14), (8.6, 1.01), (10.0, 1.015), (15.0, 1.06)])
-CAM_Y = smooth_path([(0, 0.43), (5.0, 0.43), (8.6, 0.47), (15.0, 0.47)])
+CAM_S = smooth_path([(0, 1.14), (5.0, 1.14), (8.6, 1.01), (11.0, 1.015), (16.4, 1.06)])
+CAM_Y = smooth_path([(0, 0.43), (5.0, 0.43), (8.6, 0.47), (16.4, 0.47)])
 cam = lambda t: (float(np.interp(t, *CAM_S)), float(np.interp(t, *CAM_Y)) * H)
 YC = 0.46 * H                       # screen row the camera aims at
 BOTTLE_H, BOTTLE_BASE = 0.48 * H, 0.72 * H       # world size and base row; at camera scale 1.0 the bottle is 48% of the frame
@@ -105,7 +105,7 @@ def plate(t, s, cy, f_light):
     cool = np.array([0.78, 0.88, 1.0], np.float32)
     # wall: near-black, one big soft cool backlight behind the product
     glow = np.exp(-(((u - 0.5) / 0.45) ** 2 + ((v - 0.40) / 0.34) ** 2))
-    gboost = 1 + 0.40 * float(ss((t - 10.0) / 1.6))          # backlight swells for the hero shot
+    gboost = 1 + 0.40 * float(ss((t - 12.6) / 1.6))          # backlight swells for the hero shot
     wall = 0.010 + 0.022 * np.clip(1 - np.abs(v - 0.30) / 0.6, 0, 1) + 0.16 * gboost * glow
     vm = 2 * HORIZON - v                                              # mirror image of the wall in the floor
     fglow = np.exp(-(((u - 0.5) / 0.40) ** 2 + ((vm - 0.40) / 0.34) ** 2))
@@ -121,7 +121,7 @@ def plate(t, s, cy, f_light):
         streak = np.exp(-(((u - ux) / 0.035) ** 2)) * np.clip((v - 0.40) / 0.12, 0, 1) * np.clip((1.0 - v) / 0.15, 0, 1)
         img = img + streak[..., None] * col * k * drift
     # soft light sweeps across wall and floor while the bottle is revealed, and again for the hero shot
-    for t0 in (5.5, 10.4):
+    for t0 in (5.5, 13.05):
         p = (t - t0) / 1.7
         if 0 <= p <= 1:
             d = (u - 0.22 * (v - 0.5)) - (-0.25 + 1.5 * ss(p))
@@ -172,7 +172,7 @@ def product_frame(t):
         paste_over(img, rr[..., :3] / np.maximum(rr[..., 3:4], 1e-3), rr_a, x0, ry0)
         # a moving highlight on the glass during the two light sweeps (inside the bottle outline only)
         hl = np.zeros_like(a)
-        for t0 in (5.5, 10.4):
+        for t0 in (5.5, 13.05):
             p = (t - t0) / 1.7
             if 0 <= p <= 1:
                 xs = np.linspace(0, 1, bw, dtype=np.float32)[None, :]
@@ -185,7 +185,7 @@ def product_frame(t):
         b = np.asarray(small).astype(np.float32) / 255
         b = np.clip(b - 0.80, 0, 1)
         b = np.asarray(Image.fromarray((b * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
-        img = img + b * (0.22 + 0.18 * float(ss((t - 10.0) / 1.5)))
+        img = img + b * (0.22 + 0.18 * float(ss((t - 12.6) / 1.5)))
     return img
 
 
@@ -297,7 +297,7 @@ def make_cta():
 CTA_PILL, CTA_RING, CTA_LABEL = make_cta()
 
 
-def draw_cta(img, t, t_in=13.55, cy=1468):
+def draw_cta(img, t, t_in=13.95, cy=1468):
     p = float(ease_out((t - t_in) / 0.7))
     if p <= 0:
         return
@@ -332,15 +332,23 @@ def hairline(img, t, cx, y, length, t_in, t_out, a=0.7):
     img[y:y + 2, x0:x0 + L] = img[y:y + 2, x0:x0 + L] * (1 - a * p) + a * p
 
 
+SH = 1.35          # product scenes run on their own clock: tp = t + SH (the reveal arrives 1.35 s earlier than in v2)
 TEXTS = [
-    Text("10%", "Light", 190, 470, x=92, align="left", tracking=-3, t_in=0.70, t_out=3.10, stagger=0.06, fade=0.5, rise=26),
-    Text("Niacinamide.", "Regular", 50, 590, x=98, align="left", tracking=1.5, t_in=1.05, t_out=3.10, stagger=0.03),
-    Text("1%", "Light", 190, 760, x=92, align="left", tracking=-3, t_in=1.70, t_out=3.10, stagger=0.06, fade=0.5, rise=26),
-    Text("Zinc.", "Regular", 50, 876, x=98, align="left", tracking=1.5, t_in=2.05, t_out=3.10, stagger=0.04),
-    Text("NO MYSTERY.", "Medium", 40, 1490, x=520, align="left", tracking=15, t_in=3.45, t_out=4.75, stagger=0.045),
-    Text("NIACINAMIDE 10% + ZINC 1%", "Medium", 34, 318, tracking=11, t_in=6.10, t_out=9.90, stagger=0.02, fade=0.55, rise=14),
-    Text("CLINICAL FORMULATIONS", "Medium", 34, 300, tracking=11, t_in=10.25, t_out=99, stagger=0.028, fade=0.55, rise=14),
-    Text("WITH INTEGRITY", "Medium", 34, 352, tracking=11, t_in=11.65, t_out=99, stagger=0.04, fade=0.55, rise=14),
+    # problem (0-3 s)
+    Text("Excess", "Light", 104, 380, x=92, align="left", tracking=-2, t_in=0.05, t_out=2.65, stagger=0.05, fade=0.5, rise=24),
+    Text("oil?", "Light", 104, 498, x=92, align="left", tracking=-2, t_in=0.30, t_out=2.65, stagger=0.05, fade=0.5, rise=24),
+    Text("Uneven", "Light", 104, 700, x=92, align="left", tracking=-2, t_in=1.13, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
+    Text("skin", "Light", 104, 818, x=92, align="left", tracking=-2, t_in=1.30, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
+    Text("texture?", "Light", 104, 936, x=92, align="left", tracking=-2, t_in=1.50, t_out=2.65, stagger=0.04, fade=0.5, rise=24),
+    # product + ingredients
+    Text("NIACINAMIDE 10% + ZINC 1%", "Medium", 34, 318, tracking=11, t_in=4.30, t_out=7.25, stagger=0.02, fade=0.55, rise=14),
+    # benefits
+    Text("HELPS CONTROL EXCESS OIL", "Medium", 34, 318, tracking=11, t_in=7.55, t_out=9.50, stagger=0.02, fade=0.55, rise=14),
+    Text("IMPROVES THE APPEARANCE", "Medium", 34, 300, tracking=11, t_in=9.35, t_out=11.55, stagger=0.02, fade=0.55, rise=14),
+    Text("OF SKIN TEXTURE", "Medium", 34, 352, tracking=11, t_in=9.75, t_out=11.55, stagger=0.03, fade=0.55, rise=14),
+    # close
+    Text("TARGETED SKINCARE.", "Medium", 34, 300, tracking=11, t_in=11.75, t_out=99, stagger=0.028, fade=0.55, rise=14),
+    Text("SIMPLE SCIENCE.", "Medium", 34, 352, tracking=11, t_in=13.05, t_out=99, stagger=0.04, fade=0.55, rise=14),
 ]
 
 
@@ -369,6 +377,7 @@ def main():
 
     def frame(i):
         t = i / FPS
+        T1, T2 = 3.2, 3.85          # transition into the product plate
         if t < 2.9:
             img = drop[min(i, len(drop) - 1)].astype(np.float32) / 255
         elif t < 3.1:
@@ -376,24 +385,23 @@ def main():
             img = drop[min(i, len(drop) - 1)].astype(np.float32) / 255 * (1 - p) + splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255 * p
         else:
             sp = splash[min(int(round((t - 2.9) * FPS)), len(splash) - 1)].astype(np.float32) / 255
-            if t < 4.55:
+            if t < T1:
                 img = sp
             else:
-                p = float(ss((t - 4.55) / 0.65))
+                p = float(ss((t - T1) / (T2 - T1)))
                 img = zoom_blur(sp, 0.16 * p ** 1.3) * (1 - 0.55 * p)
-                img = img * (1 - p) + product_frame(t) * p if p < 1 else product_frame(t)
-        if t >= 5.2:
-            img = product_frame(t) if t >= 5.2 and t >= 4.55 else img
-        if t >= 5.2:
+                img = img * (1 - p) + product_frame(t + SH) * p if p < 1 else product_frame(t + SH)
+        if t >= T2:
             img = img * VIG
-        elif t >= 4.55:
-            img = img * (VIG * float(ss((t - 4.55) / 0.65)) + (1 - float(ss((t - 4.55) / 0.65))))
+        elif t >= T1:
+            img = img * (VIG * float(ss((t - T1) / (T2 - T1))) + (1 - float(ss((t - T1) / (T2 - T1)))))
         # text: halos first, then letters, so letters are never darkened
         for tx in TEXTS:
             tx.halo_pass(img, t)
         for tx in TEXTS:
             tx.draw(img, t)
-        hairline(img, t, W // 2, 372, 120, 6.3, 9.9)
+        hairline(img, t, W // 2, 372, 120, 4.5, 7.25)
+        hairline(img, t, W // 2, 404, 120, 7.7, 11.5)
         draw_cta(img, t)
         img = img + (rng.standard_normal((H, W, 1)).astype(np.float32) * 0.008)       # fine film grain over everything
         return np.clip(img * 255 + 0.5, 0, 255).astype(np.uint8)
