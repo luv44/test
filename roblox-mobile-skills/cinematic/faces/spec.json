@@ -1,0 +1,11 @@
+{"milo": {
+  "base": {"eyes": {"iris": [[70,40,25],[150,95,55]], "lid": 0.2, "tilt": 3, "w": 100, "h": 106}, "brows": {"angle": -4, "y": 74}, "mouth": "flat"},
+  "expressions": {
+    "neutral":   {"eyes": {"lid": 0.28}, "brows": {"angle": -6}, "mouth": "flat"},
+    "blink":     {"eyes": {"closed": "line"}, "brows": {"angle": -4}, "mouth": "flat"},
+    "curious":   {"eyes": {"lid": 0.05, "iris_scale": 1.05}, "brows": {"angle_left": -14, "angle_right": 2, "raise": 8}, "mouth": "flat"},
+    "surprised": {"eyes": {"lid": 0.0, "iris_scale": 0.85, "h": 118}, "brows": {"angle": -10, "raise": 16}, "mouth": "gasp"},
+    "worried":   {"eyes": {"lid": 0.1, "iris_scale": 1.12}, "brows": {"angle": -22, "raise": 4}, "mouth": "frown"},
+    "tender":    {"eyes": {"lid": 0.22, "iris_scale": 1.1}, "brows": {"angle": -12, "raise": 2}, "mouth": "smile"},
+    "joy":       {"eyes": {"closed": "happy"}, "brows": {"angle": -8, "raise": 8}, "mouth": "smile"}
+  }}}
