@@ -337,7 +337,7 @@ TEXTS = [
     Text("Niacinamide.", "Regular", 50, 590, x=98, align="left", tracking=1.5, t_in=1.05, t_out=3.10, stagger=0.03),
     Text("1%", "Light", 190, 760, x=92, align="left", tracking=-3, t_in=1.70, t_out=3.10, stagger=0.06, fade=0.5, rise=26),
     Text("Zinc.", "Regular", 50, 876, x=98, align="left", tracking=1.5, t_in=2.05, t_out=3.10, stagger=0.04),
-    Text("NO MYSTERY.", "Medium", 40, 1490, tracking=15, t_in=3.45, t_out=4.75, stagger=0.045),
+    Text("NO MYSTERY.", "Medium", 40, 1490, x=520, align="left", tracking=15, t_in=3.45, t_out=4.75, stagger=0.045),
     Text("NIACINAMIDE 10% + ZINC 1%", "Medium", 34, 318, tracking=11, t_in=6.10, t_out=9.90, stagger=0.02, fade=0.55, rise=14),
     Text("CLINICAL FORMULATIONS", "Medium", 34, 300, tracking=11, t_in=10.25, t_out=99, stagger=0.028, fade=0.55, rise=14),
     Text("WITH INTEGRITY", "Medium", 34, 352, tracking=11, t_in=11.65, t_out=99, stagger=0.04, fade=0.55, rise=14),
