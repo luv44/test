@@ -27,6 +27,8 @@ def main():
     ap.add_argument("--close", type=int, default=3, help="pixels of outline gap to bridge (default 3)")
     ap.add_argument("--min-edge", type=int, default=1500, help="smallest long edge accepted (default 1500)")
     ap.add_argument("--erode", type=int, default=1, help="shave this many pixels off the outline to remove a pale fringe (default 1)")
+    ap.add_argument("--smooth", type=float, default=2.0, help="outline smoothing in pixels (default 2)")
+    ap.add_argument("--decon", type=int, default=3, help="width in pixels of the edge band whose colour is rebuilt from the inside (default 3)")
     ap.add_argument("--feather", type=float, default=1.2, help="edge softening in pixels")
     a = ap.parse_args()
     img = Image.open(a.photo).convert("RGB")
@@ -60,11 +62,26 @@ def main():
         keep = (np.asarray(outside) != sentinel)[pad:-pad, pad:-pad]
         mask = Image.fromarray((keep * 255).astype("uint8"), "L")
         mask = mask.filter(ImageFilter.MedianFilter(5))
+    # Edge refinement: smooth the stair-stepped outline, shave the pale fringe, then soften by about one pixel.
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(a.smooth))).astype(np.float32) / 255
+    mask = Image.fromarray((np.clip((m - 0.5) * 6 + 0.5, 0, 1) * 255).astype("uint8"), "L")     # re-sharpen the blurred outline
     if a.erode > 0:
         mask = mask.filter(ImageFilter.MinFilter(a.erode * 2 + 1))
     if a.feather > 0:
         mask = mask.filter(ImageFilter.GaussianBlur(a.feather))
-    out = img.convert("RGBA")
+    # Decontaminate: pixels along the edge still carry some of the white studio background. Replace their colour with the
+    # colour of the product just inside the outline (normalised blur of the interior). Only edge colour changes; the label
+    # and the body keep their original pixels.
+    rgb = np.asarray(img).astype(np.float32)
+    al = np.asarray(mask).astype(np.float32) / 255
+    inner = np.asarray(mask.filter(ImageFilter.MinFilter(2 * a.decon + 1))).astype(np.float32) / 255
+    blur_r = max(2.0, a.decon * 1.5)
+    num = np.stack([np.asarray(Image.fromarray(((rgb[..., c] * inner).clip(0, 255)).astype("uint8")).filter(ImageFilter.GaussianBlur(blur_r))) for c in range(3)], -1).astype(np.float32)
+    den = np.asarray(Image.fromarray((inner * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(blur_r))).astype(np.float32)[..., None] / 255
+    fill = num / np.maximum(den, 1e-3)
+    band = np.clip(1 - inner, 0, 1)[..., None]
+    rgb = rgb * (1 - band) + fill * band
+    out = Image.fromarray(rgb.clip(0, 255).astype("uint8"), "RGB").convert("RGBA")
     out.putalpha(mask)
     bbox = mask.point(lambda v: 255 if v > 20 else 0).getbbox()
     if not bbox:

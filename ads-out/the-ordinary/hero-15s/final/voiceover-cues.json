@@ -1,12 +1,61 @@
 {
  "_note": "voiceover.wav is the user's generated voice-over. I cannot hear it, so each take is mapped to the planned phrase by timing and order only: 8 spoken chunks found by silence. If a phrase is wrong, change 'src' (seconds in the wav) and 'at' (seconds in the ad) here and rebuild.",
  "takes": [
-  {"phrase": "Ten percent.",                       "src": [0.0, 0.8],  "at": 0.70},
-  {"phrase": "One percent.",                       "src": [1.1, 1.9],  "at": 1.70},
-  {"phrase": "No mystery.",                        "src": [2.4, 3.2],  "at": 3.40},
-  {"phrase": "Niacinamide ten percent plus zinc one percent.", "src": [3.5, 5.2], "at": 7.30},
-  {"phrase": "Clinical formulations.",             "src": [5.5, 6.7],  "at": 10.60},
-  {"phrase": "With integrity.",                    "src": [7.2, 9.2],  "at": 12.00},
-  {"phrase": "Shop now.",                          "src": [9.5, 10.25],"at": 14.20}
+  {
+   "phrase": "Ten percent.",
+   "src": [
+    0.0,
+    0.8
+   ],
+   "at": 0.7
+  },
+  {
+   "phrase": "One percent.",
+   "src": [
+    1.1,
+    1.9
+   ],
+   "at": 1.7
+  },
+  {
+   "phrase": "No mystery.",
+   "src": [
+    2.4,
+    3.2
+   ],
+   "at": 3.4
+  },
+  {
+   "phrase": "Niacinamide ten percent plus zinc one percent.",
+   "src": [
+    3.5,
+    5.2
+   ],
+   "at": 6.2
+  },
+  {
+   "phrase": "Clinical formulations.",
+   "src": [
+    5.5,
+    6.7
+   ],
+   "at": 10.2
+  },
+  {
+   "phrase": "With integrity.",
+   "src": [
+    7.2,
+    9.2
+   ],
+   "at": 11.65
+  },
+  {
+   "phrase": "Shop now.",
+   "src": [
+    9.5,
+    10.25
+   ],
+   "at": 13.85
+  }
  ]
 }
