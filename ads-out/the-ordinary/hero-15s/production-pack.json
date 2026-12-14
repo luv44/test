@@ -272,7 +272,7 @@
    "start": 7.0,
    "end": 11.0,
    "visual": "The camera tilts up and pulls back from the pool to reveal the real hero bottle standing on the same obsidian surface. A narrow strip softbox sweeps left to right, running a specular highlight along the bottle's glass edges. The label becomes fully readable by about 9.5 s.",
-   "camera": "Smooth crane up with a gentle pull-back. 35 mm look easing to 50 mm. Ends at a slightly low hero angle. Almost no motion on the bottle itself.",
+   "camera": "Smooth crane up with a gentle pull-back. 35 mm easing to 50 mm. Finishes at a slightly low hero angle that matches the angled reference image. The bottle stays still.",
    "transition_out": "Continuous. The shot flows straight into scene 4 with no cut.",
    "vo": [
     [
@@ -311,8 +311,8 @@
    "name": "Hero Shot And CTA",
    "start": 11.0,
    "end": 15.0,
-   "visual": "Final hero composition: bottle in the lower centre, top 40 percent left as clean dark gradient for text. One last small droplet falls into the pool beside the bottle at 11.2 s and a single ripple reaches the bottle base. A final glint travels down the glass edge.",
-   "camera": "Very slow push-in, about 3 percent scale over the shot. No other movement, so the text is easy to read.",
+   "visual": "Final hero composition: the bottle in the lower centre, the top 40 percent left as a clean dark gradient for text. One last small droplet falls into the pool beside the bottle and a single ripple reaches its base. The camera arcs slowly from the angled view to the straight front-on view, ending on the front-facing hero shot. A final glint travels down the glass edge.",
+   "camera": "Very slow camera arc from the angled view to the straight front-on view (roughly 20 to 30 degrees) with a 3 percent push-in. The bottle stays still. Everything else locked.",
    "transition_out": "Final frame holds for 0.5 s, then end. Fade the audio tail, not the picture.",
    "vo": [
     [
@@ -361,104 +361,6 @@
    ]
   }
  ],
- "flow": {
-  "settings": [
-   "Aspect ratio 9:16. Generate 3 to 4 takes of every scene and keep the best.",
-   "Check Flow's current options before you start. Use frames-to-video (first and last frame) if your version offers it, otherwise text-to-video with the first-frame image as the reference. Clip length options change, so if Flow only gives fixed-length clips, generate the full clip and trim to the planned range. Each scene was planned to sit inside the first 3 to 4 seconds of a clip.",
-   "Scenes 1 and 2 contain no bottle. Scenes 3 and 4 need your real product reference image attached (see Product Reference Requirements).",
-   "Generate in order. The final frame you choose for each scene becomes the first frame for the next one.",
-   "Never ask Flow for readable text. Words are added in the editor."
-  ],
-  "plans": [
-   [
-    "Plan A (preferred for scenes 3 and 4)",
-    "Give Flow your real product render or photo as the first frame, and write only camera and light motion into the prompt. Keep the product motion minimal."
-   ],
-   [
-    "Plan B (fallback if the label or bottle shape drifts)",
-    "Generate scenes 3 and 4 as bottle-free plates (empty obsidian surface and pool with the same light sweep), then place your real product cut-out on top in the editor and animate it with 2.5D camera keyframes. This keeps the packaging 100 percent accurate."
-   ]
-  ],
-  "scenes": [
-   {
-    "n": 1,
-    "len": "3.0 s",
-    "ref": "None. First frame K0, last frame K1.",
-    "prompt": "Photorealistic CGI macro product-commercial shot, vertical 9:16. In a pitch-black studio void, a single perfectly clear, slightly viscous serum droplet is already falling straight toward the camera from the very first frame. Thin cool-white rim lights draw a bright edge around its transparent surface, and two small rectangular softbox reflections are visible inside it. The droplet accelerates gently, stretches, then relaxes into a near-perfect sphere that grows until it fills most of the frame, with a glowing warm-white strip light refracted upside down inside it. Extreme macro on a 100 mm lens look, razor-sharp droplet surface, very shallow depth of field, clean deep-black background with no dust. Physically accurate refraction and surface tension, high contrast, premium luxury product film look, 24 fps.",
-    "camera": "Slow push-in that eases faster toward the end. Extreme macro.",
-    "lighting": "Two thin cool-white rim lights plus a warm-white strip light that appears in the refraction. Everything else black.",
-    "audio": "Silent clip. Sound is added in the edit.",
-    "avoid": "bottle, packaging, hands, people, text, logos, watermark, dust, bubbles, cloudy liquid, extra droplets, camera shake"
-   },
-   {
-    "n": 2,
-    "len": "4.0 s",
-    "ref": "None. First frame K1, last frame K2.",
-    "prompt": "Photorealistic CGI slow-motion macro, vertical 9:16. A clear serum droplet that is a perfect sphere touches a mirror-black glossy obsidian surface. A thin, symmetrical crown-shaped splash rises, one tiny satellite droplet bounces up and settles, and concentric ripples spread outward and slowly calm into a perfectly still, circular pool of clear serum. Two strip softbox reflections slide across the pool's surface as the ripples fade. The camera sits very low, almost at surface level, on a 100 mm macro look, and orbits about ten degrees very slowly while the focus gently pulls from the near ripple to the far edge of the pool. Deep black background, thin cool-white rim light with one warm accent, physically accurate fluid motion, premium commercial look, 24 fps rendered as high frame-rate slow motion.",
-    "camera": "Low macro, locked off, very slow 10 degree orbit, gentle focus pull.",
-    "lighting": "Cool-white rim light, warm accent, two strip softbox reflections on the liquid.",
-    "audio": "Silent clip. Impact and ripple sounds are added in the edit.",
-    "avoid": "bottle, packaging, hands, people, text, logos, watermark, foam, bubbles, cloudy or milky liquid, jittery splash, more than one droplet bouncing"
-   },
-   {
-    "n": 3,
-    "len": "4.0 s",
-    "ref": "Attach the real product reference image. First frame K2, last frame K3.",
-    "prompt": "Photorealistic CGI product reveal, vertical 9:16. Starting from the calm circular pool of clear serum on the black obsidian surface, the camera tilts up and pulls back in one smooth crane move to reveal the hero product [HERO BOTTLE: match the attached product reference image exactly] standing upright on the same glossy surface. Keep the bottle's shape, proportions, cap or dropper, colours, label layout and label text exactly as in the reference. Do not redesign, restyle, rotate, re-letter or add anything to the packaging. A narrow strip softbox sweeps slowly from left to right, travelling a soft specular highlight along the bottle's glass edges, then the bottle settles into premium studio lighting: soft key from the upper left, cool rim light from behind on both edges, subtle mirror reflection on the floor. Camera is a smooth crane-up with a gentle pull-back, a 35 mm look easing to 50 mm, finishing at a slightly low hero angle. Very little motion on the product itself. 24 fps, deep blacks, luxury commercial finish.",
-    "camera": "Crane up with a gentle pull-back, 35 mm easing to 50 mm, ending slightly low. Minimal product motion.",
-    "lighting": "Soft key upper left, cool rim light behind both edges, travelling strip-light highlight, subtle floor reflection.",
-    "audio": "Silent clip.",
-    "avoid": "redesigned bottle, different label, new logos, extra bottles, boxes, hands, people, readable invented text, warped or melting glass, color shifts, wobbling label"
-   },
-   {
-    "n": 4,
-    "len": "4.0 s",
-    "ref": "Attach the same real product reference image. First frame K3, last frame K4.",
-    "prompt": "Photorealistic CGI final hero shot, vertical 9:16. The same product [HERO BOTTLE: match the attached product reference image exactly] stands on the same black obsidian surface, locked in the lower centre of the frame, with the upper 40 percent of the frame a clean dark gradient left empty for text added later. At the start of the shot one small clear serum droplet falls from above into the pool beside the bottle, sending a single gentle ripple outward that reaches the bottle's base and fades. A final soft glint travels down the bottle's glass edge. The camera performs a very slow push-in of about three percent and nothing else moves. Premium studio lighting unchanged from the previous shot: soft key from the upper left, cool rim light from behind, subtle floor reflection. The packaging must stay exactly as in the reference image, with no changes to shape, colours or label. 24 fps, deep blacks, luxury commercial finish.",
-    "camera": "Very slow 3 percent push-in, otherwise locked.",
-    "lighting": "Same as scene 3, plus one soft glint down the glass edge.",
-    "audio": "Silent clip.",
-    "avoid": "packaging changes, label changes, generated text, logos, extra bottles, hands, people, camera shake, bottle wobble, colour shifts"
-   }
-  ]
- },
- "frames": [
-  {
-   "id": "K0",
-   "time": "0.0 s",
-   "role": "First frame of scene 1",
-   "ref": false,
-   "prompt": "Vertical 9:16 photorealistic macro CGI still. A single perfectly clear, slightly viscous serum droplet hangs high in a pitch-black studio void, small in the upper-centre of the frame, edge-lit by thin cool-white rim lights, with two tiny rectangular softbox reflections inside it. Deep blacks, razor-sharp droplet, shallow depth of field, premium luxury product-film look. No bottle, no text, no logos, no hands, no people."
-  },
-  {
-   "id": "K1",
-   "time": "3.0 s",
-   "role": "Last frame of scene 1 and first frame of scene 2",
-   "ref": false,
-   "prompt": "Vertical 9:16 photorealistic macro CGI still. A large, perfectly spherical clear serum droplet just about to touch a mirror-black glossy obsidian surface, filling the frame, with a warm-white strip light refracted upside down inside it and its mirror reflection waiting below. Cool-white rim lights, deep blacks, extreme macro, shallow depth of field. No bottle, no text, no logos, no hands, no people."
-  },
-  {
-   "id": "K2",
-   "time": "7.0 s",
-   "role": "Last frame of scene 2 and first frame of scene 3",
-   "ref": false,
-   "prompt": "Vertical 9:16 photorealistic macro CGI still. A perfectly still, circular pool of clear serum on a black obsidian surface, seen from a low angle, with two strip softbox reflections lying across the liquid and the faintest last ripple at the edge. Deep black background, cool-white rim light, premium studio look. The upper third of the frame is dark and empty. No bottle, no text, no logos, no hands, no people."
-  },
-  {
-   "id": "K3",
-   "time": "11.0 s",
-   "role": "Last frame of scene 3 and first frame of scene 4",
-   "ref": true,
-   "prompt": "Vertical 9:16 photorealistic CGI product still. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands upright on a black obsidian surface slightly right of the vertical centre, lit by a soft upper-left key, cool rim light behind on both edges and a subtle mirror reflection on the floor, with a calm pool of clear serum beside it. Slightly low hero angle, deep blacks, premium luxury look. Use the reference image as the only source for the bottle: do not redesign it and do not generate or alter any label text. One bottle only. No hands, no people."
-  },
-  {
-   "id": "K4",
-   "time": "15.0 s",
-   "role": "Last frame of scene 4 (end card)",
-   "ref": true,
-   "prompt": "Vertical 9:16 photorealistic CGI product still, end-card composition. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands in the lower centre of the frame on the black obsidian surface, with a calm pool of clear serum beside it, the upper 40 percent of the frame a clean dark gradient left empty for text. Same lighting as the previous frame, a soft glint on the glass edge. Use the reference image as the only source for the bottle: no redesign, and do not generate or alter any label text. One bottle only. No hands, no people."
-  }
- ],
  "camera_table": [
   [
    "1",
@@ -477,14 +379,14 @@
   [
    "3",
    "7.0-11.0",
-   "Crane up with gentle pull-back, ending slightly low",
+   "Crane up with a gentle pull-back, ending slightly low at the angled-reference view",
    "35 mm easing to 50 mm",
    "Continuous into scene 4"
   ],
   [
    "4",
    "11.0-15.0",
-   "Very slow 3 percent push-in, otherwise locked",
+   "Slow 20 to 30 degree arc from angled to front-on, 3 percent push-in; bottle stays still",
    "50 mm look",
    "Hold last frame 0.5 s; fade audio tail only"
   ]
@@ -539,7 +441,7 @@
   ],
   [
    "Product check",
-   "Pause on 9.5 s, 11.0 s and 15.0 s. Compare the bottle to your reference photos side by side: shape, proportions, label text, colours. If anything has drifted, switch to Plan B for that scene."
+   "Pause on 9.5 s, 11.0 s and 15.0 s. Compare the bottle with ref-front.jpg and ref-angled.jpg: shape, proportions, label text, colours. If anything has drifted, use the fallback in the Simple Flow Workflow section."
   ],
   [
    "Text",
@@ -603,40 +505,424 @@
    "Scene 4, small, under the CTA. Only with the brand's and retailers' permission"
   ]
  ],
+ "legacy": {
+  "flow": {
+   "settings": [
+    "Aspect ratio 9:16. Generate 3 to 4 takes of every scene and keep the best.",
+    "Check Flow's current options before you start. Use frames-to-video (first and last frame) if your version offers it, otherwise text-to-video with the first-frame image as the reference. Clip length options change, so if Flow only gives fixed-length clips, generate the full clip and trim to the planned range. Each scene was planned to sit inside the first 3 to 4 seconds of a clip.",
+    "Scenes 1 and 2 contain no bottle. Scenes 3 and 4 need your real product reference image attached (see Product Reference Requirements).",
+    "Generate in order. The final frame you choose for each scene becomes the first frame for the next one.",
+    "Never ask Flow for readable text. Words are added in the editor."
+   ],
+   "plans": [
+    [
+     "Plan A (preferred for scenes 3 and 4)",
+     "Give Flow your real product render or photo as the first frame, and write only camera and light motion into the prompt. Keep the product motion minimal."
+    ],
+    [
+     "Plan B (fallback if the label or bottle shape drifts)",
+     "Generate scenes 3 and 4 as bottle-free plates (empty obsidian surface and pool with the same light sweep), then place your real product cut-out on top in the editor and animate it with 2.5D camera keyframes. This keeps the packaging 100 percent accurate."
+    ]
+   ],
+   "scenes": [
+    {
+     "n": 1,
+     "len": "3.0 s",
+     "ref": "None. First frame K0, last frame K1.",
+     "prompt": "Photorealistic CGI macro product-commercial shot, vertical 9:16. In a pitch-black studio void, a single perfectly clear, slightly viscous serum droplet is already falling straight toward the camera from the very first frame. Thin cool-white rim lights draw a bright edge around its transparent surface, and two small rectangular softbox reflections are visible inside it. The droplet accelerates gently, stretches, then relaxes into a near-perfect sphere that grows until it fills most of the frame, with a glowing warm-white strip light refracted upside down inside it. Extreme macro on a 100 mm lens look, razor-sharp droplet surface, very shallow depth of field, clean deep-black background with no dust. Physically accurate refraction and surface tension, high contrast, premium luxury product film look, 24 fps.",
+     "camera": "Slow push-in that eases faster toward the end. Extreme macro.",
+     "lighting": "Two thin cool-white rim lights plus a warm-white strip light that appears in the refraction. Everything else black.",
+     "audio": "Silent clip. Sound is added in the edit.",
+     "avoid": "bottle, packaging, hands, people, text, logos, watermark, dust, bubbles, cloudy liquid, extra droplets, camera shake"
+    },
+    {
+     "n": 2,
+     "len": "4.0 s",
+     "ref": "None. First frame K1, last frame K2.",
+     "prompt": "Photorealistic CGI slow-motion macro, vertical 9:16. A clear serum droplet that is a perfect sphere touches a mirror-black glossy obsidian surface. A thin, symmetrical crown-shaped splash rises, one tiny satellite droplet bounces up and settles, and concentric ripples spread outward and slowly calm into a perfectly still, circular pool of clear serum. Two strip softbox reflections slide across the pool's surface as the ripples fade. The camera sits very low, almost at surface level, on a 100 mm macro look, and orbits about ten degrees very slowly while the focus gently pulls from the near ripple to the far edge of the pool. Deep black background, thin cool-white rim light with one warm accent, physically accurate fluid motion, premium commercial look, 24 fps rendered as high frame-rate slow motion.",
+     "camera": "Low macro, locked off, very slow 10 degree orbit, gentle focus pull.",
+     "lighting": "Cool-white rim light, warm accent, two strip softbox reflections on the liquid.",
+     "audio": "Silent clip. Impact and ripple sounds are added in the edit.",
+     "avoid": "bottle, packaging, hands, people, text, logos, watermark, foam, bubbles, cloudy or milky liquid, jittery splash, more than one droplet bouncing"
+    },
+    {
+     "n": 3,
+     "len": "4.0 s",
+     "ref": "Attach the real product reference image. First frame K2, last frame K3.",
+     "prompt": "Photorealistic CGI product reveal, vertical 9:16. Starting from the calm circular pool of clear serum on the black obsidian surface, the camera tilts up and pulls back in one smooth crane move to reveal the hero product [HERO BOTTLE: match the attached product reference image exactly] standing upright on the same glossy surface. Keep the bottle's shape, proportions, cap or dropper, colours, label layout and label text exactly as in the reference. Do not redesign, restyle, rotate, re-letter or add anything to the packaging. A narrow strip softbox sweeps slowly from left to right, travelling a soft specular highlight along the bottle's glass edges, then the bottle settles into premium studio lighting: soft key from the upper left, cool rim light from behind on both edges, subtle mirror reflection on the floor. Camera is a smooth crane-up with a gentle pull-back, a 35 mm look easing to 50 mm, finishing at a slightly low hero angle. Very little motion on the product itself. 24 fps, deep blacks, luxury commercial finish.",
+     "camera": "Crane up with a gentle pull-back, 35 mm easing to 50 mm, ending slightly low. Minimal product motion.",
+     "lighting": "Soft key upper left, cool rim light behind both edges, travelling strip-light highlight, subtle floor reflection.",
+     "audio": "Silent clip.",
+     "avoid": "redesigned bottle, different label, new logos, extra bottles, boxes, hands, people, readable invented text, warped or melting glass, color shifts, wobbling label"
+    },
+    {
+     "n": 4,
+     "len": "4.0 s",
+     "ref": "Attach the same real product reference image. First frame K3, last frame K4.",
+     "prompt": "Photorealistic CGI final hero shot, vertical 9:16. The same product [HERO BOTTLE: match the attached product reference image exactly] stands on the same black obsidian surface, locked in the lower centre of the frame, with the upper 40 percent of the frame a clean dark gradient left empty for text added later. At the start of the shot one small clear serum droplet falls from above into the pool beside the bottle, sending a single gentle ripple outward that reaches the bottle's base and fades. A final soft glint travels down the bottle's glass edge. The camera performs a very slow push-in of about three percent and nothing else moves. Premium studio lighting unchanged from the previous shot: soft key from the upper left, cool rim light from behind, subtle floor reflection. The packaging must stay exactly as in the reference image, with no changes to shape, colours or label. 24 fps, deep blacks, luxury commercial finish.",
+     "camera": "Very slow 3 percent push-in, otherwise locked.",
+     "lighting": "Same as scene 3, plus one soft glint down the glass edge.",
+     "audio": "Silent clip.",
+     "avoid": "packaging changes, label changes, generated text, logos, extra bottles, hands, people, camera shake, bottle wobble, colour shifts"
+    }
+   ]
+  },
+  "frames": [
+   {
+    "id": "K0",
+    "time": "0.0 s",
+    "role": "First frame of scene 1",
+    "ref": false,
+    "prompt": "Vertical 9:16 photorealistic macro CGI still. A single perfectly clear, slightly viscous serum droplet hangs high in a pitch-black studio void, small in the upper-centre of the frame, edge-lit by thin cool-white rim lights, with two tiny rectangular softbox reflections inside it. Deep blacks, razor-sharp droplet, shallow depth of field, premium luxury product-film look. No bottle, no text, no logos, no hands, no people."
+   },
+   {
+    "id": "K1",
+    "time": "3.0 s",
+    "role": "Last frame of scene 1 and first frame of scene 2",
+    "ref": false,
+    "prompt": "Vertical 9:16 photorealistic macro CGI still. A large, perfectly spherical clear serum droplet just about to touch a mirror-black glossy obsidian surface, filling the frame, with a warm-white strip light refracted upside down inside it and its mirror reflection waiting below. Cool-white rim lights, deep blacks, extreme macro, shallow depth of field. No bottle, no text, no logos, no hands, no people."
+   },
+   {
+    "id": "K2",
+    "time": "7.0 s",
+    "role": "Last frame of scene 2 and first frame of scene 3",
+    "ref": false,
+    "prompt": "Vertical 9:16 photorealistic macro CGI still. A perfectly still, circular pool of clear serum on a black obsidian surface, seen from a low angle, with two strip softbox reflections lying across the liquid and the faintest last ripple at the edge. Deep black background, cool-white rim light, premium studio look. The upper third of the frame is dark and empty. No bottle, no text, no logos, no hands, no people."
+   },
+   {
+    "id": "K3",
+    "time": "11.0 s",
+    "role": "Last frame of scene 3 and first frame of scene 4",
+    "ref": true,
+    "prompt": "Vertical 9:16 photorealistic CGI product still. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands upright on a black obsidian surface slightly right of the vertical centre, lit by a soft upper-left key, cool rim light behind on both edges and a subtle mirror reflection on the floor, with a calm pool of clear serum beside it. Slightly low hero angle, deep blacks, premium luxury look. Use the reference image as the only source for the bottle: do not redesign it and do not generate or alter any label text. One bottle only. No hands, no people."
+   },
+   {
+    "id": "K4",
+    "time": "15.0 s",
+    "role": "Last frame of scene 4 (end card)",
+    "ref": true,
+    "prompt": "Vertical 9:16 photorealistic CGI product still, end-card composition. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands in the lower centre of the frame on the black obsidian surface, with a calm pool of clear serum beside it, the upper 40 percent of the frame a clean dark gradient left empty for text. Same lighting as the previous frame, a soft glint on the glass edge. Use the reference image as the only source for the bottle: no redesign, and do not generate or alter any label text. One bottle only. No hands, no people."
+   }
+  ],
+  "ref_requirements": [
+   "Provided by you, from the real product. A photo you or the brand took, or an official render. I cannot get these from this environment.",
+   "Front view, straight on, with the label fully readable, on a plain white or light grey background.",
+   "Back, left and right views, and two three-quarter views (left and right).",
+   "Top-down view showing the cap or dropper top, and a view with the cap or dropper removed if it comes off.",
+   "A flat, undistorted close-up of the whole label at the highest resolution available, so every letter is readable.",
+   "A side shot with a ruler or a hand-sized object for scale (the verified size is 1 fl oz / 30 mL).",
+   "A clean cut-out on a transparent background (PNG) of the front view, for compositing (Plan B).",
+   "At least 2000 pixels on the long edge, sharp, no motion blur, no heavy retouching, no filters.",
+   "A photo including a grey card or colour chart, or a note of the exact label colours, so colours can be matched rather than guessed.",
+   "A real sample of the serum on a clear dish or glass, photographed or filmed under light, so its clarity and thickness can be matched.",
+   "Name each file clearly: front.jpg, back.jpg, left.jpg, right.jpg, three-quarter-left.jpg, label-flat.jpg, top.jpg, cutout-front.png, serum-sample.jpg.",
+   "Written permission to use the brand's name, packaging and trademarks. This is a speculative concept, so no rights have been checked."
+  ],
+  "checklist": [
+   [
+    "Prep",
+    "Product reference images collected (all items in Product Reference Requirements)"
+   ],
+   [
+    "Prep",
+    "Real serum sample photographed or filmed"
+   ],
+   [
+    "Prep",
+    "Permission to use brand name and packaging confirmed (or this stays a concept)"
+   ],
+   [
+    "Images",
+    "Keyframes K0 to K4 generated; K3 and K4 checked against the reference"
+   ],
+   [
+    "Flow",
+    "Scene 1 clip chosen (3 or 4 takes compared)"
+   ],
+   [
+    "Flow",
+    "Scene 2 clip chosen"
+   ],
+   [
+    "Flow",
+    "Scene 3 clip chosen, bottle matches reference (Plan A) or plate made for compositing (Plan B)"
+   ],
+   [
+    "Flow",
+    "Scene 4 clip chosen, same checks"
+   ],
+   [
+    "Edit",
+    "Timeline built, cuts and dissolve placed"
+   ],
+   [
+    "Edit",
+    "On-screen text added and inside the safe area"
+   ],
+   [
+    "Sound",
+    "Voice-over, sound effects and music placed and levelled"
+   ],
+   [
+    "QC",
+    "Bottle shape, proportions and label text checked frame by frame against references"
+   ],
+   [
+    "QC",
+    "No invented text, no extra bottles, no warped glass, no colour jumps between scenes"
+   ],
+   [
+    "QC",
+    "Read the whole ad against the facts table: nothing claims a benefit, price, vegan or cruelty-free status"
+   ],
+   [
+    "QC",
+    "First 3 seconds hold attention with the sound off"
+   ],
+   [
+    "Export",
+    "H.264 9:16 master and muted version exported"
+   ]
+  ]
+ },
+ "simple": {
+  "intro": "Everything on this page is copy-and-paste. Nothing here needs an API, an MCP connection or any account link: you paste prompts into Google Flow and drop in two photos.",
+  "steps": [
+   "Take or collect the two reference images (see Reference Images below): ref-front.jpg and ref-angled.jpg.",
+   "Make the 5 key images first (K0 to K4), one at a time, with the 'starting image' and 'ending image' prompts in each scene. Each ending image is reused as the next scene's starting image, so you make five images, not eight. Attach the reference images where a card says so.",
+   "Open Google Flow, make a new project, and choose the option that lets you give a starting image and an ending image (often called frames to video). Check Flow's current menus, since names and options change.",
+   "For each scene: upload its starting and ending images, paste the video prompt, set 9:16 and the duration shown. If your version has a negative-prompt box, paste the negative list there. If not, the same list is already written at the end of every prompt.",
+   "Generate 3 to 4 takes per scene. Check each one with the pass/fail list. Keep the best. If Flow only offers a fixed clip length, generate it and trim to the scene's duration in your editor.",
+   "Put the four clips in order and finish in your editor (see Final Editing Sequence): cuts, text, voice-over, sound effects, music."
+  ],
+  "blocks": [
+   [
+    "Lighting and background (already inside every prompt)",
+    "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction."
+   ],
+   [
+    "Product lock (already inside every prompt that shows the bottle)",
+    "PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear."
+   ]
+  ],
+  "refs": [
+   [
+    "ref-front.jpg",
+    "Straight-on view of the bottle, label fully readable, whole bottle in frame with a margin around it, plain white or light grey background, soft even light, sharp, at least 2000 px on the long edge, no hands, no filters, no heavy retouching."
+   ],
+   [
+    "ref-angled.jpg",
+    "The same bottle in the same session, same distance, same light and same colour, turned about 20 to 30 degrees from front-on, with the label still partly readable. Whole bottle in frame, same background, same resolution."
+   ]
+  ],
+  "ref_notes": [
+   "These two must be real photos or official renders of the real product. I cannot get them from this environment, and nothing in the research describes the packaging.",
+   "If the bottle is transparent, the serum inside it is visible in your photos, and the clear, slightly viscous look in the prompts is only a stand-in until you check it against them.",
+   "The prompts never show the back or the sides, because only these two views are known. The camera arcs between the two views; it never circles the bottle.",
+   "You are responsible for having permission to use the brand's name and packaging. This is a speculative concept, so no rights were checked."
+  ],
+  "qc": [
+   "Scenes 1 and 2: the droplet is clear and glossy, there is no bottle, no text, no stray droplets, the light matches the style block, and the motion is smooth.",
+   "Scenes 3 and 4: put your reference photo next to a paused frame. Shape, proportions, cap or dropper, label layout, label letters and colours must all match. One bottle only. No back or side view. No wobble or drift in the label.",
+   "Every scene: the first frame matches the starting image and the last frame matches the ending image, and the black level, rim-light colour and floor reflections match the neighbouring scenes.",
+   "If scene 3 or 4 still changes the packaging after 4 takes: generate that scene again with a prompt that has no bottle (delete the product lock and the bottle from the starting and ending images), and place the real bottle in the editor. Cut the front view out of ref-front.jpg with any background-remover and animate it with a slow zoom and the same light sweep. This keeps the packaging exactly original."
+  ],
+  "scenes": [
+   {
+    "n": 1,
+    "name": "The Drop (hook)",
+    "duration": "3.0 s",
+    "product": false,
+    "start": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Subject: a single clear serum droplet hangs high in the upper centre of the frame, small, edge-lit by the thin cool-white rim lights, with two tiny rectangular softbox reflections visible inside it. Extreme macro, razor-sharp droplet. The rest of the frame is empty black. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed.",
+     "key": "K0"
+    },
+    "end": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Subject: a large, perfectly spherical clear serum droplet fills most of the frame, just about to touch the mirror-black obsidian floor, with the warm-white strip light refracted upside down inside it and its mirror reflection waiting below. Extreme macro. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed.",
+     "key": "K1",
+     "same_as_next_start": true
+    },
+    "video": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Begin exactly on the starting image and end exactly on the ending image. The droplet is already falling toward the camera from the first frame. It accelerates gently, stretches, then relaxes into a near-perfect sphere that grows until it almost touches the glossy floor. Physically accurate refraction and surface tension. Camera: extreme macro 100 mm look, slow push-in that eases faster as the droplet approaches, steady frame, no shake. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed."
+    },
+    "camera": "Extreme macro, 100 mm look. Slow push-in that eases faster as the droplet approaches. Steady frame.",
+    "negative": [
+     "bottle",
+     "packaging",
+     "box",
+     "hands",
+     "people",
+     "text overlays",
+     "captions",
+     "logos not on the original label",
+     "watermark",
+     "dust",
+     "camera shake",
+     "colour cast",
+     "lens flare",
+     "bubbles",
+     "foam",
+     "cloudy or milky liquid"
+    ],
+    "transition": "Hard match-cut to scene 2 on the near-touch frame. The ending image of scene 1 is the starting image of scene 2."
+   },
+   {
+    "n": 2,
+    "name": "The Impact",
+    "duration": "4.0 s",
+    "product": false,
+    "start": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Subject: a large, perfectly spherical clear serum droplet fills most of the frame, just about to touch the mirror-black obsidian floor, with the warm-white strip light refracted upside down inside it and its mirror reflection waiting below. Extreme macro. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed.",
+     "key": "K1",
+     "same_as_prev_end": true
+    },
+    "end": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Subject: a perfectly still, circular pool of clear serum on the obsidian floor, seen from a low angle near floor level, with two strip softbox reflections lying across the liquid and the faintest last ripple at the far edge. The upper third of the frame is dark and empty. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed.",
+     "key": "K2",
+     "same_as_next_start": true
+    },
+    "video": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Begin exactly on the starting image and end exactly on the ending image. In slow motion the spherical droplet meets the mirror-black floor. A thin, symmetrical crown-shaped splash rises, one tiny satellite droplet bounces up and settles, and concentric ripples spread outward and slowly calm into a perfectly still circular pool. Two strip softbox reflections slide across the pool as the ripples fade. Camera: very low, almost at floor level, macro 100 mm look, locked off with a very slow orbit of about ten degrees around the pool, a gentle focus pull from the near ripple to the far edge. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid, jittery splash, more than one bouncing droplet, extra puddles.",
+     "attach": "No reference image needed."
+    },
+    "camera": "Very low, almost at floor level, macro. Locked off with a very slow 10 degree orbit around the pool only. Gentle focus pull from the near ripple to the far edge.",
+    "negative": [
+     "bottle",
+     "packaging",
+     "box",
+     "hands",
+     "people",
+     "text overlays",
+     "captions",
+     "logos not on the original label",
+     "watermark",
+     "dust",
+     "camera shake",
+     "colour cast",
+     "lens flare",
+     "bubbles",
+     "foam",
+     "cloudy or milky liquid",
+     "jittery splash",
+     "more than one bouncing droplet",
+     "extra puddles"
+    ],
+    "transition": "8-frame motion-blur dissolve at 6.7 to 7.0 s as the camera starts to tilt up. The ending image of scene 2 is the starting image of scene 3."
+   },
+   {
+    "n": 3,
+    "name": "The Reveal",
+    "duration": "4.0 s",
+    "product": true,
+    "start": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. Subject: a perfectly still, circular pool of clear serum on the obsidian floor, seen from a low angle near floor level, with two strip softbox reflections lying across the liquid and the faintest last ripple at the far edge. The upper third of the frame is dark and empty. Do not include: bottle, packaging, box, hands, people, text overlays, captions, logos not on the original label, watermark, dust, camera shake, colour cast, lens flare, bubbles, foam, cloudy or milky liquid.",
+     "attach": "No reference image needed.",
+     "key": "K2",
+     "same_as_prev_end": true
+    },
+    "end": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear. Subject: the bottle stands upright on the obsidian floor, centred slightly right, shown from the angle of the angled reference image and photographed from a slightly low hero angle, with a calm pool of clear serum beside it. Soft key light on the label side, rim light on both glass edges, a subtle mirror reflection on the floor. Calm and premium. Do not include: redesigned bottle, different label, new or extra logos, extra bottles, boxes, invented or misspelled text, warped or melting glass, colour shifts, wobbling or drifting label, back or side of the bottle, rotating bottle, hands, people, watermark, camera shake, dust.",
+     "attach": "Attach BOTH reference images: ref-front.jpg and ref-angled.jpg.",
+     "key": "K3",
+     "same_as_next_start": true
+    },
+    "video": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear. Begin exactly on the starting image and end exactly on the ending image. The camera tilts up and pulls back from the pool in one smooth crane move to reveal the bottle standing on the same floor. A narrow strip light sweeps slowly left to right along the bottle's glass edges, then settles. The bottle itself does not move: the camera does all the moving. Camera: smooth crane up with a gentle pull-back, 35 mm look easing to 50 mm, finishing at a slightly low hero angle that matches the angled reference image. Do not include: redesigned bottle, different label, new or extra logos, extra bottles, boxes, invented or misspelled text, warped or melting glass, colour shifts, wobbling or drifting label, back or side of the bottle, rotating bottle, hands, people, watermark, camera shake, dust.",
+     "attach": "Attach BOTH reference images: ref-front.jpg and ref-angled.jpg."
+    },
+    "camera": "Smooth crane up with a gentle pull-back. 35 mm easing to 50 mm. Finishes at a slightly low hero angle that matches the angled reference image. The bottle stays still.",
+    "negative": [
+     "redesigned bottle",
+     "different label",
+     "new or extra logos",
+     "extra bottles",
+     "boxes",
+     "invented or misspelled text",
+     "warped or melting glass",
+     "colour shifts",
+     "wobbling or drifting label",
+     "back or side of the bottle",
+     "rotating bottle",
+     "hands",
+     "people",
+     "watermark",
+     "camera shake",
+     "dust"
+    ],
+    "transition": "Continuous, no cut. The ending image of scene 3 is the starting image of scene 4."
+   },
+   {
+    "n": 4,
+    "name": "Hero Shot And CTA",
+    "duration": "4.0 s",
+    "product": true,
+    "start": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear. Subject: the bottle stands upright on the obsidian floor, centred slightly right, shown from the angle of the angled reference image and photographed from a slightly low hero angle, with a calm pool of clear serum beside it. Soft key light on the label side, rim light on both glass edges, a subtle mirror reflection on the floor. Calm and premium. Do not include: redesigned bottle, different label, new or extra logos, extra bottles, boxes, invented or misspelled text, warped or melting glass, colour shifts, wobbling or drifting label, back or side of the bottle, rotating bottle, hands, people, watermark, camera shake, dust.",
+     "attach": "Attach BOTH reference images: ref-front.jpg and ref-angled.jpg.",
+     "key": "K3",
+     "same_as_prev_end": true
+    },
+    "end": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear. Subject: the bottle stands upright in the lower centre of the frame, shown straight-on exactly as in the front-facing reference image, with a calm pool of clear serum beside it. The upper 40 percent of the frame is a clean dark gradient left empty for text. A soft glint on the glass edge. Calm and premium. Do not include: redesigned bottle, different label, new or extra logos, extra bottles, boxes, invented or misspelled text, warped or melting glass, colour shifts, wobbling or drifting label, back or side of the bottle, rotating bottle, hands, people, watermark, camera shake, dust.",
+     "attach": "Attach BOTH reference images: ref-front.jpg and ref-angled.jpg.",
+     "key": "K4"
+    },
+    "video": {
+     "prompt": "Vertical 9:16 photorealistic CGI product commercial. Setting: a seamless pitch-black studio void with a mirror-black glossy obsidian floor. Lighting, identical in every shot: one soft rectangular key softbox from the upper left, two thin cool-white rim lights from behind left and right that draw bright edges, and one warm-white strip light that makes long reflections on the floor and the glass. Nothing else is lit. Colour: deep true blacks, cool-white highlights, one warm accent, no colour cast. Lens look: macro 100 mm for droplets, 35 to 50 mm for product shots, shallow depth of field. Smooth motion only, 24 fps, no handheld shake, no dust, premium luxury commercial look. The serum is clear and slightly viscous, glossy, with realistic surface tension and refraction. PRODUCT LOCK: the product is the exact bottle shown in the two attached reference images, the front-facing image and the angled image. Reproduce its exact shape, proportions, cap or dropper, material, colours, label layout, label text and graphics. Do not redesign, restyle, simplify, re-letter, recolour or add anything to it. One bottle only. Never show the back or the sides of the bottle: only the angle of the angled image and the front-on view of the front-facing image may appear. Begin exactly on the starting image and end exactly on the ending image. At the start one small clear serum droplet falls from above the frame into the pool beside the bottle, sending one gentle ripple outward that reaches the bottle's base and fades. A final soft glint travels down the glass edge. The bottle itself does not move, rotate or change in any way: only the camera moves. Camera: a very slow arc of roughly 20 to 30 degrees from the angled view to the straight front-on view, with a push-in of about three percent. Everything else stays locked. Do not include: redesigned bottle, different label, new or extra logos, extra bottles, boxes, invented or misspelled text, warped or melting glass, colour shifts, wobbling or drifting label, back or side of the bottle, rotating bottle, hands, people, watermark, camera shake, dust.",
+     "attach": "Attach BOTH reference images: ref-front.jpg and ref-angled.jpg."
+    },
+    "camera": "Very slow camera arc from the angled view to the straight front-on view (roughly 20 to 30 degrees) with a 3 percent push-in. The bottle stays still. Everything else locked.",
+    "negative": [
+     "redesigned bottle",
+     "different label",
+     "new or extra logos",
+     "extra bottles",
+     "boxes",
+     "invented or misspelled text",
+     "warped or melting glass",
+     "colour shifts",
+     "wobbling or drifting label",
+     "back or side of the bottle",
+     "rotating bottle",
+     "hands",
+     "people",
+     "watermark",
+     "camera shake",
+     "dust"
+    ],
+    "transition": "Hold the final frame for 0.5 s, fade only the audio. Add the CTA text in the editor. This image is the final frame."
+   }
+  ]
+ },
  "ref_requirements": [
-  "Provided by you, from the real product. A photo you or the brand took, or an official render. I cannot get these from this environment.",
-  "Front view, straight on, with the label fully readable, on a plain white or light grey background.",
-  "Back, left and right views, and two three-quarter views (left and right).",
-  "Top-down view showing the cap or dropper top, and a view with the cap or dropper removed if it comes off.",
-  "A flat, undistorted close-up of the whole label at the highest resolution available, so every letter is readable.",
-  "A side shot with a ruler or a hand-sized object for scale (the verified size is 1 fl oz / 30 mL).",
-  "A clean cut-out on a transparent background (PNG) of the front view, for compositing (Plan B).",
-  "At least 2000 pixels on the long edge, sharp, no motion blur, no heavy retouching, no filters.",
-  "A photo including a grey card or colour chart, or a note of the exact label colours, so colours can be matched rather than guessed.",
-  "A real sample of the serum on a clear dish or glass, photographed or filmed under light, so its clarity and thickness can be matched.",
-  "Name each file clearly: front.jpg, back.jpg, left.jpg, right.jpg, three-quarter-left.jpg, label-flat.jpg, top.jpg, cutout-front.png, serum-sample.jpg.",
-  "Written permission to use the brand's name, packaging and trademarks. This is a speculative concept, so no rights have been checked."
+  "Two photos only: ref-front.jpg and ref-angled.jpg. The exact requirements are in the Simple Flow Workflow section.",
+  "No other views are needed because the prompts never show the back or the sides of the bottle."
  ],
  "checklist": [
   [
    "Prep",
-   "Product reference images collected (all items in Product Reference Requirements)"
+   "ref-front.jpg and ref-angled.jpg collected and checked"
   ],
   [
    "Prep",
-   "Real serum sample photographed or filmed"
+   "Permission to use the brand name and packaging confirmed (or this stays a concept)"
   ],
   [
-   "Prep",
-   "Permission to use brand name and packaging confirmed (or this stays a concept)"
+   "Key images",
+   "K0, K1, K2 made (no bottle)"
   ],
   [
-   "Images",
-   "Keyframes K0 to K4 generated; K3 and K4 checked against the reference"
+   "Key images",
+   "K3 and K4 made with both reference images attached, and checked against the photos"
   ],
   [
    "Flow",
-   "Scene 1 clip chosen (3 or 4 takes compared)"
+   "Scene 1 clip chosen"
   ],
   [
    "Flow",
@@ -644,19 +930,19 @@
   ],
   [
    "Flow",
-   "Scene 3 clip chosen, bottle matches reference (Plan A) or plate made for compositing (Plan B)"
+   "Scene 3 clip chosen and passes the packaging check"
   ],
   [
    "Flow",
-   "Scene 4 clip chosen, same checks"
+   "Scene 4 clip chosen and passes the packaging check"
   ],
   [
    "Edit",
-   "Timeline built, cuts and dissolve placed"
+   "Timeline built, hard cut at 3.0 s and dissolve at 6.7 to 7.0 s placed"
   ],
   [
    "Edit",
-   "On-screen text added and inside the safe area"
+   "On-screen text added inside the safe area"
   ],
   [
    "Sound",
@@ -664,15 +950,7 @@
   ],
   [
    "QC",
-   "Bottle shape, proportions and label text checked frame by frame against references"
-  ],
-  [
-   "QC",
-   "No invented text, no extra bottles, no warped glass, no colour jumps between scenes"
-  ],
-  [
-   "QC",
-   "Read the whole ad against the facts table: nothing claims a benefit, price, vegan or cruelty-free status"
+   "Read the whole ad against the facts table: no benefit, price, vegan or cruelty-free claim"
   ],
   [
    "QC",
