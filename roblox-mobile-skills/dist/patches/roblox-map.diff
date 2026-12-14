@@ -1,0 +1,22 @@
+--- a/roblox-map/scripts/build_map.py
++++ b/roblox-map/scripts/build_map.py
+@@ -64,7 +64,7 @@
+     spec_path = os.path.abspath(spec_path)
+     raw = specmod.load_spec(spec_path)
+     name = raw.get("name", "map")
+-    out = os.path.abspath(a.out or os.path.join(os.path.dirname(raw["__dir__"]), "work", name))
++    out = os.path.abspath(a.out or os.path.join(os.environ.get("ROBLOX_OUT", "/mnt/user-data/outputs/roblox"), "map", name))
+     os.makedirs(out, exist_ok=True)
+     py = sys.executable
+ 
+--- a/roblox-map/scripts/build_map.py
++++ b/roblox-map/scripts/build_map.py
+@@ -85,6 +85,8 @@
+         raise SystemExit("prove FAILED - fix the spec before building (read the report above)")
+ 
+     if a.serve:
++        raise SystemExit("--serve is disabled in the Claude.ai mobile edition (it feeds Studio over a local server). Use emit.py and import by hand.")
++    if False:
+         print("\nIn Studio, run the bootstrap first, then each loader through execute_luau:")
+         print("--- bootstrap: python scripts/serve_map.py <spec> --print-bootstrap prints it; "
+               "it is scripts/luau/build.lua with the port filled in")

@@ -1,0 +1,1281 @@
+{
+ "results": [
+  {
+   "group": "package",
+   "name": "create-roblox-game.zip structure",
+   "status": "PASS",
+   "detail": "34 files, 131 KB, top-level ['create-roblox-game'], SKILL.md at ['create-roblox-game/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "game-feasibility.zip structure",
+   "status": "PASS",
+   "detail": "12 files, 35 KB, top-level ['game-feasibility'], SKILL.md at ['game-feasibility/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-animation.zip structure",
+   "status": "PASS",
+   "detail": "46 files, 174 KB, top-level ['roblox-animation'], SKILL.md at ['roblox-animation/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-build-orchestrator.zip structure",
+   "status": "PASS",
+   "detail": "26 files, 68 KB, top-level ['roblox-build-orchestrator'], SKILL.md at ['roblox-build-orchestrator/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-code.zip structure",
+   "status": "PASS",
+   "detail": "53 files, 169 KB, top-level ['roblox-code'], SKILL.md at ['roblox-code/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-cutscene.zip structure",
+   "status": "PASS",
+   "detail": "42 files, 154 KB, top-level ['roblox-cutscene'], SKILL.md at ['roblox-cutscene/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-health.zip structure",
+   "status": "PASS",
+   "detail": "15 files, 44 KB, top-level ['roblox-game-health'], SKILL.md at ['roblox-game-health/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-ideas.zip structure",
+   "status": "PASS",
+   "detail": "11 files, 26 KB, top-level ['roblox-game-ideas'], SKILL.md at ['roblox-game-ideas/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-liveops.zip structure",
+   "status": "PASS",
+   "detail": "36 files, 98 KB, top-level ['roblox-liveops'], SKILL.md at ['roblox-liveops/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-map.zip structure",
+   "status": "PASS",
+   "detail": "52 files, 198 KB, top-level ['roblox-map'], SKILL.md at ['roblox-map/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-market-research.zip structure",
+   "status": "PASS",
+   "detail": "10 files, 21 KB, top-level ['roblox-market-research'], SKILL.md at ['roblox-market-research/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-ui.zip structure",
+   "status": "PASS",
+   "detail": "47 files, 258 KB, top-level ['roblox-ui'], SKILL.md at ['roblox-ui/SKILL.md']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "create-roblox-game frontmatter",
+   "status": "PASS",
+   "detail": "name=create-roblox-game desc_len=471 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "create-roblox-game official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "game-feasibility frontmatter",
+   "status": "PASS",
+   "detail": "name=game-feasibility desc_len=414 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "game-feasibility official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-animation frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-animation desc_len=399 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-animation official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-build-orchestrator frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-build-orchestrator desc_len=418 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-build-orchestrator official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-code frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-code desc_len=428 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-code official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-cutscene frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-cutscene desc_len=390 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-cutscene official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-health frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-game-health desc_len=437 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-health official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-ideas frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-game-ideas desc_len=391 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-game-ideas official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-liveops frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-liveops desc_len=491 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-liveops official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-map frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-map desc_len=441 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-map official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-market-research frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-market-research desc_len=417 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-market-research official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-ui frontmatter",
+   "status": "PASS",
+   "detail": "name=roblox-ui desc_len=392 keys=['compatibility', 'description', 'license', 'name']",
+   "cmd": null
+  },
+  {
+   "group": "package",
+   "name": "roblox-ui official quick_validate",
+   "status": "PASS",
+   "detail": "Skill is valid!",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "create-roblox-game: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "create-roblox-game: file accounting",
+   "status": "PASS",
+   "detail": "identical=8 path-substituted=4 patched=1 ['scripts/new_game.py'] stubbed=13 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "game-feasibility: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "game-feasibility: file accounting",
+   "status": "PASS",
+   "detail": "identical=4 path-substituted=1 patched=0 [] stubbed=0 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-animation: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-animation: file accounting",
+   "status": "PASS",
+   "detail": "identical=36 path-substituted=0 patched=0 [] stubbed=2 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-build-orchestrator: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-build-orchestrator: file accounting",
+   "status": "PASS",
+   "detail": "identical=10 path-substituted=0 patched=0 [] stubbed=0 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-code: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-code: file accounting",
+   "status": "PASS",
+   "detail": "identical=43 path-substituted=1 patched=0 [] stubbed=1 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-cutscene: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-cutscene: file accounting",
+   "status": "PASS",
+   "detail": "identical=26 path-substituted=2 patched=3 ['scripts/make_bundle.py', 'scripts/storyboard/examples/example_panels.py', 'scripts/storyboard/render.py'] stubbed=3 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-game-health: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-game-health: file accounting",
+   "status": "PASS",
+   "detail": "identical=4 path-substituted=1 patched=0 [] stubbed=3 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-game-ideas: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-game-ideas: file accounting",
+   "status": "PASS",
+   "detail": "identical=0 path-substituted=1 patched=0 [] stubbed=3 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-liveops: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-liveops: file accounting",
+   "status": "PASS",
+   "detail": "identical=25 path-substituted=2 patched=1 ['scripts/feedback_report.py'] stubbed=0 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-map: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-map: file accounting",
+   "status": "PASS",
+   "detail": "identical=41 path-substituted=0 patched=1 ['scripts/build_map.py'] stubbed=2 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-market-research: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-market-research: file accounting",
+   "status": "PASS",
+   "detail": "identical=2 path-substituted=0 patched=0 [] stubbed=1 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-ui: original SKILL.md + LICENSE + notices byte-exact",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "preservation",
+   "name": "roblox-ui: file accounting",
+   "status": "PASS",
+   "detail": "identical=34 path-substituted=1 patched=1 ['REMOVED scripts/kaggle_icon_ab.py'] stubbed=4 missing=0",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "create-roblox-game: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "game-feasibility: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-animation: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-build-orchestrator: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-code: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-cutscene: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-game-health: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-game-ideas: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-liveops: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-map: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-market-research: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "references",
+   "name": "roblox-ui: every $SK/... path in SKILL.md/workflows exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "no network/HTTP code in any active script",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "no API-key / token environment reads in any active script",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "no cookie handling in any active script",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "no Kaggle scripts shipped",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "no active script shells out to powershell/Studio MCP/curl/wget",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "all 32 disabled stubs exit 3 with a message",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "policy",
+   "name": "importing a disabled stub raises a clear 'disabled' SystemExit",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "compile",
+   "name": "every shipped .py compiles",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "sweep",
+   "name": "--help sweep of 112 active scripts",
+   "status": "PASS",
+   "detail": "{\"ok\": 99, \"needs_bpy\": 8, \"needs_other_lib\": 1, \"tool_missing\": 1, \"other\": 3}",
+   "cmd": null
+  },
+  {
+   "group": "sweep",
+   "name": "scripts needing Blender (unsupported here, observed)",
+   "status": "EXPECTED-UNSUPPORTED",
+   "detail": "8 scripts import bpy/bmesh",
+   "cmd": null
+  },
+  {
+   "group": "map",
+   "name": "prove.py minimal (WARN allowed, exit 1)",
+   "status": "PASS",
+   "detail": "rc=1; RESULT: WARN",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/prove.py minimal"
+  },
+  {
+   "group": "map",
+   "name": "prove.py sky_citadel PASS",
+   "status": "PASS",
+   "detail": "rc=0; RESULT: PASS",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/prove.py sky_citadel"
+  },
+  {
+   "group": "map",
+   "name": "plan.py -> plan.png",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/plan.png",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/plan.py sky_citadel --prove -o /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/plan.png"
+  },
+  {
+   "group": "map",
+   "name": "plan.png is a real image",
+   "status": "PASS",
+   "detail": "1720x980",
+   "cmd": null
+  },
+  {
+   "group": "map",
+   "name": "emit.py --lua duel_arena",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/build.lua  (4760 bytes, 14 parts)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/emit.py duel_arena --lua /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/build.lua"
+  },
+  {
+   "group": "map",
+   "name": "emit.py --rbxmx duel_arena",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/Arena.rbxmx  (8857 bytes, 14 parts)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/emit.py duel_arena --rbxmx /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/Arena.rbxmx"
+  },
+  {
+   "group": "map",
+   "name": "Arena.rbxmx is well-formed XML",
+   "status": "PASS",
+   "detail": "root <roblox>, 15 items",
+   "cmd": null
+  },
+  {
+   "group": "map",
+   "name": "lighting.py golden_hour",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/lighting.lua",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/lighting.py golden_hour --theme sky_citadel -o /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/lighting.lua"
+  },
+  {
+   "group": "map",
+   "name": "map outputs: Luau lite check (2 files)",
+   "status": "PASS",
+   "detail": "2 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "map",
+   "name": "map outputs: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "map",
+   "name": "build_map.py meadow_island -> outputs folder",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/meadow/terrain",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/build_map.py meadow_island --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/meadow"
+  },
+  {
+   "group": "map",
+   "name": "build_map.py default output is NOT inside the skill folder",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/Minimal/plan.png",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/build_map.py minimal"
+  },
+  {
+   "group": "map",
+   "name": "verify_map.py (sabotage self-test)",
+   "status": "PASS",
+   "detail": "rc=0; 11/11 sabotages caught by the intended check",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/verify_map.py"
+  },
+  {
+   "group": "map",
+   "name": "checks_terrain.py --selftest",
+   "status": "PASS",
+   "detail": "rc=0; ok   organic  T2 want PASS got PASS land p5-p95 44-176 studs, gentle ground levels at [50, 74, 92, 110, 176]",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/checks_terrain.py --selftest"
+  },
+  {
+   "group": "map",
+   "name": "prove.py on a user spec path",
+   "status": "PASS",
+   "detail": "rc=1; RESULT: FAIL",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/prove.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/user.json"
+  },
+  {
+   "group": "map",
+   "name": "build_map.py --serve is refused",
+   "status": "PASS",
+   "detail": "rc=1; --serve is disabled in the Claude.ai mobile edition (it feeds Studio over a local server). Use emit.py and import by hand.",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-map/scripts/build_map.py minimal --serve --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/map/x"
+  },
+  {
+   "group": "ui",
+   "name": "ui_build.py coin_hud -> png/model/luau",
+   "status": "PASS",
+   "detail": "rc=0; [luau]  /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/CoinHud.lua",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/ui_build.py /tmp/skills-user-c0maqvwf/roblox-ui/examples/coin_hud.json --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui"
+  },
+  {
+   "group": "ui",
+   "name": "CoinHud.png is a real 1280x720 image",
+   "status": "PASS",
+   "detail": "1280x720",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "CoinHud.model.json parses (Rojo model)",
+   "status": "PASS",
+   "detail": "keys ['attributes', 'children', 'className', 'properties']",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "CoinHud.lua: Luau lite check (1 files)",
+   "status": "PASS",
+   "detail": "1 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "CoinHud.lua: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "verify_ui.py",
+   "status": "PASS",
+   "detail": "rc=0; 1 specs, 0 failures",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/verify_ui.py /tmp/skills-user-c0maqvwf/roblox-ui/examples/coin_hud.json"
+  },
+  {
+   "group": "ui",
+   "name": "verify_gestalt.py",
+   "status": "PASS",
+   "detail": "rc=0; 1 specs, 0 gestalt warning(s)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/verify_gestalt.py /tmp/skills-user-c0maqvwf/roblox-ui/examples/coin_hud.json"
+  },
+  {
+   "group": "ui",
+   "name": "settings_page.py",
+   "status": "PASS",
+   "detail": "rc=0; [spec] /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings.json  SettingsPage",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/settings_page.py --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings.json"
+  },
+  {
+   "group": "ui",
+   "name": "ui_build.py on the generated settings spec",
+   "status": "PASS",
+   "detail": "rc=0; [luau]  /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings/SettingsPage.lua",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/ui_build.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings.json --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings --png --model --luau"
+  },
+  {
+   "group": "ui",
+   "name": "verify_ui.py on the generated settings spec",
+   "status": "PASS",
+   "detail": "rc=0; 1 specs, 0 failures",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/verify_ui.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/settings.json"
+  },
+  {
+   "group": "ui",
+   "name": "settings build: Luau lite check (1 files)",
+   "status": "PASS",
+   "detail": "1 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "settings build: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "ui",
+   "name": "glyphs.py (local vector icons)",
+   "status": "PASS",
+   "detail": "rc=0; 8 glyphs -> /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/icons",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/glyphs.py --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/ui/icons --size 128"
+  },
+  {
+   "group": "ui",
+   "name": "nineslice.py selftest",
+   "status": "PASS",
+   "detail": "rc=0; selftest PASSED",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-ui/scripts/nineslice.py selftest"
+  },
+  {
+   "group": "ui",
+   "name": "verify_ui.py rejects a corrupted spec (negative test)",
+   "status": "PASS",
+   "detail": "rc=1",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "to_roblox.py example-fk-punch.json",
+   "status": "PASS",
+   "detail": "rc=0, 6195 chars; ",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "to_roblox.py example-fk-wave.json",
+   "status": "PASS",
+   "detail": "rc=0, 6166 chars; ",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "to_roblox.py example-fk-roundhouse.json",
+   "status": "PASS",
+   "detail": "rc=0, 6655 chars; ",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "to_roblox.py example-uppercut.json",
+   "status": "PASS",
+   "detail": "rc=0, 4761 chars; ",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "to_roblox.py 3 clips with the verifying builder + custom folder",
+   "status": "PASS",
+   "detail": "rc=0",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "animation builders: Luau lite check (5 files)",
+   "status": "PASS",
+   "detail": "5 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "animation builders: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "animation",
+   "name": "anim_render.py (Blender render)",
+   "status": "EXPECTED-UNSUPPORTED",
+   "detail": "needs bpy; Blender is not in the container",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "new_project.py scaffold",
+   "status": "PASS",
+   "detail": "rc=0;       python \"/tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/storyboard/render.py\" design/storyboard)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/new_project.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj --name Test Cutscene"
+  },
+  {
+   "group": "cutscene",
+   "name": "storyboard panels.py -> SVG",
+   "status": "PASS",
+   "detail": "rc=0; 6 panels written to /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj/design/storyboard/svg",
+   "cmd": "/usr/local/bin/python3 design/storyboard/panels.py"
+  },
+  {
+   "group": "cutscene",
+   "name": "storyboard render.py -> sheet.png",
+   "status": "PASS",
+   "detail": "1630x468",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "SVG panels exist and are XML",
+   "status": "PASS",
+   "detail": "6 SVGs",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "faces.py -> decals + sheet",
+   "status": "PASS",
+   "detail": "rc=0; wrote 1 faces + sheet.png to faces/out",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/faces.py faces/spec.json faces/out"
+  },
+  {
+   "group": "cutscene",
+   "name": "faces sheet.png is a real image",
+   "status": "PASS",
+   "detail": "1280x256",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "make_lines.py -> speed lines",
+   "status": "PASS",
+   "detail": "rc=0; ok /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj/lines",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/make_lines.py lines"
+  },
+  {
+   "group": "cutscene",
+   "name": "kits.py list on an empty project",
+   "status": "PASS",
+   "detail": "rc=0; ",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/kits.py list --from /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj"
+  },
+  {
+   "group": "cutscene",
+   "name": "timeline DSL runs and emits CutsceneData.lua",
+   "status": "PASS",
+   "detail": "rc=0 emitted=['runtime/CutsceneData.lua']  2.40-  3.05  0.65s  medium_hero_low\n    3.05-  4.40  1.35s  reverse_rival_push\n    4.40-  6.00  1.60s  close_rival_hold",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "cutscene engine + data: Luau lite check (3 files)",
+   "status": "PASS",
+   "detail": "3 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "cutscene engine + data: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "cutscene",
+   "name": "make_bundle.py writes .rbxmx without Lune",
+   "status": "PASS",
+   "detail": "rc=0; bundle .rbxmx written: /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj/work/bundle.rbxmx (no Lune in this container, so the binary .",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/make_bundle.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj"
+  },
+  {
+   "group": "cutscene",
+   "name": "make_bundle.py --upload is refused",
+   "status": "PASS",
+   "detail": "rc=1; --upload is disabled in the Claude.ai mobile edition (no uploading to Roblox accounts). The .rbxmx bundle was written; import it by hand.",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-cutscene/scripts/make_bundle.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/cutscene/Proj --upload"
+  },
+  {
+   "group": "code",
+   "name": "new_project.py scaffold",
+   "status": "PASS",
+   "detail": "rc=0; if it is not, the toolchain is broken and nothing after this is trustworthy.",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-code/scripts/new_project.py Coin Dash --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/CoinDash"
+  },
+  {
+   "group": "code",
+   "name": "scaffolded project: Luau lite check (9 files)",
+   "status": "PASS",
+   "detail": "9 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "scaffolded project: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "check_ambiguous_calls.py on the scaffold",
+   "status": "PASS",
+   "detail": "rc=0; 0 ambiguous call(s)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-code/scripts/check_ambiguous_calls.py --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/CoinDash"
+  },
+  {
+   "group": "code",
+   "name": "check_placement.py on the scaffold",
+   "status": "PASS",
+   "detail": "rc=0; 0 placement finding(s)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-code/scripts/check_placement.py --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/CoinDash"
+  },
+  {
+   "group": "code",
+   "name": "lite checker flags an unclosed function (negative test)",
+   "status": "PASS",
+   "detail": "1 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 1 with problems",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "mobile_luau_check.py --self-test",
+   "status": "PASS",
+   "detail": "self-test OK: lite checker accepts the good sample and flags 5 broken samples",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "json_to_luau.py",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/Config.luau (301 bytes)",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-code/scripts/json_to_luau.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/cfg.json --key config --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/code/Config.luau --name Config"
+  },
+  {
+   "group": "code",
+   "name": "json_to_luau output: Luau lite check (1 files)",
+   "status": "PASS",
+   "detail": "1 file(s) checked with LITE heuristic (no luau-analyze on PATH; not a compiler): 0 with problems",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "json_to_luau output: real luau-analyze (SyntaxError only)",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "code",
+   "name": "check.py full toolchain gates (rojo/lune/selene/stylua/wally)",
+   "status": "EXPECTED-UNSUPPORTED",
+   "detail": "toolchain not present:   \u001b[31mFAIL\u001b[0m  Packages/ is missing - run `wally install` first",
+   "cmd": null
+  },
+  {
+   "group": "feasibility",
+   "name": "score.py full audit",
+   "status": "PASS",
+   "detail": "rc=0; **After the changes (forecast, not measured): 50/100, WEAK.**",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/game-feasibility/scripts/score.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/feasibility/audit.json --out /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/feasibility/scorecard.md"
+  },
+  {
+   "group": "feasibility",
+   "name": "score.py refuses a missing dimension (negative test)",
+   "status": "PASS",
+   "detail": "rc=1 REFUSED:\n- dimension 'risk' is not scored",
+   "cmd": null
+  },
+  {
+   "group": "feasibility",
+   "name": "score.py refuses a high score with no evidence (negative test)",
+   "status": "PASS",
+   "detail": "rc=1 REFUSED:\n- demand: a score of 9 needs at least one evidence item",
+   "cmd": null
+  },
+  {
+   "group": "liveops",
+   "name": "liveops.py init",
+   "status": "PASS",
+   "detail": "rc=0; wrote /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/liveops/Game/design/liveops.json - fill every TODO, then liveops.py install / gen / check",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-liveops/scripts/liveops.py init --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/liveops/Game"
+  },
+  {
+   "group": "liveops",
+   "name": "validate fails while TODOs remain (gate works)",
+   "status": "PASS",
+   "detail": "rc=1",
+   "cmd": null
+  },
+  {
+   "group": "liveops",
+   "name": "contract structure available to fill",
+   "status": "PASS",
+   "detail": "16 TODO markers",
+   "cmd": null
+  },
+  {
+   "group": "liveops",
+   "name": "feedback_report.py --pull refused",
+   "status": "PASS",
+   "detail": ".ai mobile edition: it needed an Open Cloud API key. Export notes from Creator Dashboard and use --notes, --csv or --ai.",
+   "cmd": null
+  },
+  {
+   "group": "liveops",
+   "name": "feedback_report.py --notes (offline)",
+   "status": "PASS",
+   "detail": "rc=0; wrote liveops/feedback/report_2026-12-14_0631.md",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-liveops/scripts/feedback_report.py --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/liveops/Game --notes /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/liveops/Game/notes.json"
+  },
+  {
+   "group": "liveops",
+   "name": "pace_sim.py (needs Lune)",
+   "status": "EXPECTED-UNSUPPORTED",
+   "detail": "Lune not in container",
+   "cmd": null
+  },
+  {
+   "group": "health",
+   "name": "rate.py on a hand-built snapshot (SYNTHETIC numbers)",
+   "status": "PASS",
+   "detail": "rc=0; WROTE /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/health/reports/health_2026-12-14.md",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-game-health/scripts/rate.py /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/health/snap.json --days 7 --report /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/health/reports"
+  },
+  {
+   "group": "health",
+   "name": "rate.py output is labelled by the harness as synthetic only",
+   "status": "PASS",
+   "detail": "numbers are made up to exercise the arithmetic, not real game data",
+   "cmd": null
+  },
+  {
+   "group": "market",
+   "name": "lifecycle.py on a SYNTHETIC scan JSON",
+   "status": "PASS",
+   "detail": "rc=0 st Game 3 | 5,000 | 0.8 | 2026-01-01 | 3 | synthetic test row |\n| 10 | Test Game 4 | 6,000,000 | 0.8 | 2026-01-01 | 4 | synthetic test row |",
+   "cmd": null
+  },
+  {
+   "group": "orchestrator",
+   "name": "run_log.py init (solo)",
+   "status": "PASS",
+   "detail": "rc=0; some other kind of run, because there is no other kind of run.",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-build-orchestrator/scripts/run_log.py init --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/orch/build-runs --run main --mode solo"
+  },
+  {
+   "group": "orchestrator",
+   "name": "run_log.py start --help",
+   "status": "PASS",
+   "detail": "usage: run_log.py start [-h] [--dir DIR] [--run RUN] --stage STAGE",
+   "cmd": null
+  },
+  {
+   "group": "orchestrator",
+   "name": "run_log.py status",
+   "status": "PASS",
+   "detail": "rc=0; no stage currently running",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-build-orchestrator/scripts/run_log.py status --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/orch/build-runs --run main"
+  },
+  {
+   "group": "orchestrator",
+   "name": "run_log.py report",
+   "status": "PASS",
+   "detail": "rc=0;   none",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/roblox-build-orchestrator/scripts/run_log.py report --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/orch/build-runs --run main"
+  },
+  {
+   "group": "orchestrator",
+   "name": "8 workflow files (index + seven adapted agents)",
+   "status": "PASS",
+   "detail": "00-coordination.md, 01-market-scout.md, 02-map.md, 03-ui.md, 04-animation.md, 05-mesh-brief.md, 06-vfx-brief.md, 07-sfx-cue-sheet.md",
+   "cmd": null
+  },
+  {
+   "group": "orchestrator",
+   "name": "7 original agent files preserved verbatim",
+   "status": "PASS",
+   "detail": "7 files",
+   "cmd": null
+  },
+  {
+   "group": "orchestrator",
+   "name": "every script the workflows name exists",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "new_game.py finds the sibling roblox-code skill (path patch)",
+   "status": "PASS",
+   "detail": "rc=0;   python /mnt/skills/user/create-roblox-game/scripts/validate.py",
+   "cmd": "/usr/local/bin/python3 /tmp/skills-user-c0maqvwf/create-roblox-game/scripts/new_game.py Coin Dash --dir /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts/create/CoinDash"
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "design/game.json created",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "validate.py fails while the contract has TODOs (gate works)",
+   "status": "PASS",
+   "detail": "rc=1",
+   "cmd": null
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "section.py --help",
+   "status": "PASS",
+   "detail": "usage: section.py [-h] {brief,resume,handoff,close,approve} ...",
+   "cmd": null
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "preflight.py is disabled (probed Studio and the Open Cloud API)",
+   "status": "PASS",
+   "detail": "rc=3",
+   "cmd": null
+  },
+  {
+   "group": "create-roblox-game",
+   "name": "mobile_env_check.py (replacement, no network)",
+   "status": "PASS",
+   "detail": "python 3.13.18   output folder: /tmp/claude-0/s/459718129191/scratchpad/work/finalA/artifacts",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "create-roblox-game: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "game-feasibility: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-animation: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-build-orchestrator: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-code: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-cutscene: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-game-health: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-game-ideas: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-liveops: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-map: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-market-research: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  },
+  {
+   "group": "hygiene",
+   "name": "roblox-ui: running the scripts did not write into the skill folder",
+   "status": "PASS",
+   "detail": "",
+   "cmd": null
+  }
+ ],
+ "elapsed_s": 66.9,
+ "python": "3.13.18",
+ "luau_analyze": true
+}

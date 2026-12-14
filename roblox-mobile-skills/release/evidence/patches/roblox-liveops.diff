@@ -1,0 +1,65 @@
+--- a/roblox-liveops/scripts/feedback_report.py
++++ b/roblox-liveops/scripts/feedback_report.py
+@@ -55,49 +55,8 @@
+ 
+ # ----------------------------------------------------------------------------- sources
+ 
+-def api(url: str, key: str) -> dict:
+-    req = urllib.request.Request(url, headers={"x-api-key": key})
+-    with urllib.request.urlopen(req, timeout=30) as r:
+-        return json.loads(r.read().decode("utf-8"))
+-
+-
+-def pull(game: Path, c: dict, suffix: str, cursor: str | None) -> tuple[list[dict], str | None]:
+-    key = os.environ.get("ROBLOX_API_KEY")
+-    universe = c["place"].get("universe_id")
+-    if not key:
+-        sys.exit("--pull needs ROBLOX_API_KEY (Open Cloud key with data-store read on this experience)")
+-    if not isinstance(universe, int):
+-        sys.exit("--pull needs place.universe_id in design/liveops.json")
+-    store = c["stores"][c["feedback"]["store"]] + suffix
+-    base = f"https://apis.roblox.com/cloud/v2/universes/{universe}/data-stores/{urllib.parse.quote(store)}/entries"
+-    ids, token = [], None
+-    while True:
+-        q = {"maxPageSize": "256"}
+-        if token:
+-            q["pageToken"] = token
+-        page = api(f"{base}?{urllib.parse.urlencode(q)}", key)
+-        for e in page.get("dataStoreEntries", []):
+-            eid = e.get("id") or str(e.get("path", "")).rsplit("/", 1)[-1]
+-            if eid.startswith("fb-") and (cursor is None or eid > cursor):
+-                ids.append(eid)
+-        token = page.get("nextPageToken")
+-        if not token:
+-            break
+-    ids.sort()
+-    notes = []
+-    for eid in ids:
+-        e = api(f"{base}/{urllib.parse.quote(eid)}", key)
+-        v = e.get("value")
+-        if isinstance(v, str):
+-            try:
+-                v = json.loads(v)
+-            except json.JSONDecodeError:
+-                v = {"text": v}
+-        if isinstance(v, dict) and v.get("text"):
+-            v["key"] = eid
+-            v["source"] = "mailbox"
+-            notes.append(v)
+-    return notes, (ids[-1] if ids else cursor)
++def pull(*args, **kwargs):
++    sys.exit("--pull is disabled in the Claude.ai mobile edition: it needed an Open Cloud API key. Export notes from Creator Dashboard and use --notes, --csv or --ai.")
+ 
+ 
+ def from_csv(path: Path) -> list[dict]:
+--- a/roblox-liveops/scripts/feedback_report.py
++++ b/roblox-liveops/scripts/feedback_report.py
+@@ -29,8 +29,6 @@
+ import os
+ import sys
+ import time
+-import urllib.parse
+-import urllib.request
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
