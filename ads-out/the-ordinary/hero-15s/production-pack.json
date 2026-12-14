@@ -1,0 +1,686 @@
+{
+ "title": "Niacinamide 10% + Zinc 1%: 15-Second Cinematic 3D Product Ad",
+ "label": "SPECULATIVE CREATIVE CONCEPT",
+ "banner": "Speculative creative concept. Not a proven winning advertisement: no performance data exists for it, and none is claimed. This is not an official The Ordinary ad and is not affiliated with or approved by The Ordinary or DECIEM. It uses only public facts checked on 2026-12-14. Using the brand's name, packaging or trademarks in a real campaign needs the brand owner's permission.",
+ "specs": [
+  [
+   "Hero product",
+   "The Ordinary Niacinamide 10% + Zinc 1% (1 fl oz / 30 mL)"
+  ],
+  [
+   "Length",
+   "15.0 seconds, 4 scenes (3 + 4 + 4 + 4 s)"
+  ],
+  [
+   "Master format",
+   "9:16 vertical, 1080 x 1920, 24 fps, US English. Optional later crops: 1:1 and 4:5"
+  ],
+  [
+   "Market",
+   "United States (Meta Reels, Stories, Feed)"
+  ],
+  [
+   "People",
+   "None on screen. Voice-over audio only (recorded or synthetic voice)"
+  ],
+  [
+   "Look",
+   "Photorealistic CGI product film: black obsidian studio, macro serum droplets, premium studio lighting"
+  ],
+  [
+   "Where it is made",
+   "Google Flow for the bottle-free shots (scenes 1 and 2) and the reveal; your editor for real product composite, text, sound"
+  ]
+ ],
+ "facts_used": [
+  [
+   "Product name with percentages",
+   "Niacinamide 10% + Zinc 1%",
+   "https://www.ulta.com/p/niacinamide-10-zinc-1-pimprod2007111?sku=2551167"
+  ],
+  [
+   "Size",
+   "1 fl oz / 30 mL",
+   "https://www.sephora.com/product/the-ordinary-deciem-niacinamide-10-zinc-1-P427417?skuId=2286367"
+  ],
+  [
+   "Tagline",
+   "Clinical Formulations with Integrity",
+   "https://deciem.com/about-us.html"
+  ],
+  [
+   "Percentages stated openly in the product name",
+   "Used as the whole story of the ad",
+   "https://www.ulta.com/p/niacinamide-10-zinc-1-pimprod2007111?sku=2551167"
+  ],
+  [
+   "US retail channels",
+   "Sephora, Ulta, Target, Walmart",
+   "https://www.ulta.com/brand/ordinary"
+  ]
+ ],
+ "facts_not_used": [
+  [
+   "Price ($6.00 listed on 2026-12-14)",
+   "Left out. Prices and promotions change. Add a price end card only after checking the live price on the day."
+  ],
+  [
+   "Vegan and cruelty-free",
+   "Left out. It comes from one retailer listing and the owner has not confirmed it."
+  ],
+  [
+   "Any skin benefit (blemishes, pores, tone, oil)",
+   "None is verified, so none appears anywhere in this ad."
+  ],
+  [
+   "Made in the brand's own lab",
+   "Left out for the same reason as vegan and cruelty-free."
+  ]
+ ],
+ "assumptions": [
+  [
+   "Bottle shape, material and colour",
+   "Not verified. Take it only from your reference images."
+  ],
+  [
+   "Dropper or cap type",
+   "Not verified. Take it only from your reference images."
+  ],
+  [
+   "Label layout, typeface and colours",
+   "Not verified. Never guess; copy from the real label."
+  ],
+  [
+   "Serum colour, clarity and thickness",
+   "Not verified. Film or photograph a real sample and match it. The prompts say 'clear, slightly viscous' only as a starting point."
+  ],
+  [
+   "Outer box",
+   "Not verified. This ad does not show a box."
+  ]
+ ],
+ "correction": "The earlier creative.json in this folder described an 'amber glass dropper bottle'. That was a generic placeholder I wrote, not a verified fact about the real packaging. This pack supersedes it: every prompt that shows the bottle points to your reference image instead of describing the pack.",
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Ten Percent",
+   "logline": "A single macro serum droplet falls toward the camera in a black studio, splashes into a still pool, and the camera rises to reveal the hero bottle.",
+   "hook": "0.0 s: a glowing macro droplet already in motion, falling at the viewer. No fade-in, no logo, no bottle.",
+   "visual": "Black obsidian surface, thin cool rim lights, two softbox reflections in every drop and ripple. Bottle appears only in the last 8 seconds.",
+   "story": "Ten percent. One percent. No mystery: the droplet stands in for the number you can read in the product name.",
+   "risk": "Low. The first 7 seconds contain no packaging, so the video model cannot get the pack wrong there.",
+   "scores": [
+    5,
+    5,
+    4,
+    5,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "B",
+   "name": "The Light Sweep",
+   "logline": "The bottle stands alone in darkness while one narrow strip of light sweeps across it, then a drop forms at the dropper tip.",
+   "hook": "0.0 s: pitch black, a thin line of light begins to move across a glass edge.",
+   "visual": "Bottle in near-darkness on a mirror-black plinth, specular highlights travelling along its edges, a macro drop at the end.",
+   "story": "Show the product itself from the first frame; the drop is the payoff.",
+   "risk": "Medium. The bottle is on screen from frame one, so any shape or label error is visible for the full 15 seconds. The opening is also quieter than a falling drop.",
+   "scores": [
+    3,
+    4,
+    4,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Through The Lens",
+   "logline": "The camera dives through a giant refracting serum droplet that acts as a lens, with an upside-down bottle inside it, then flips upright.",
+   "hook": "0.0 s: a drop the size of the frame, with a bright inverted world inside it.",
+   "visual": "Heavy refraction, inverted bottle seen inside the droplet, whip flip to upright hero shot.",
+   "story": "The drop is a lens on the label: look closer, read the percentages.",
+   "risk": "High. A readable, accurate label inside a refracting droplet is the hardest thing to get from a video model, and the flip needs a second consistent bottle render.",
+   "scores": [
+    5,
+    5,
+    4,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "criteria": [
+  "Hook in first 3 s",
+  "Macro droplets",
+  "Cinematic reveal",
+  "Branding safety",
+  "Producible in Flow",
+  "CTA clarity"
+ ],
+ "selection": {
+  "winner": "A: Ten Percent",
+  "note": "Scores are my own 1 to 5 judgements for planning. They are not data and not a prediction of results.",
+  "why": [
+   "The strongest hook is also the safest one. A macro droplet falling at the camera is arresting in under a second and contains no packaging, so there is no label to distort.",
+   "Packaging accuracy is confined to scenes 3 and 4 (8 seconds). Those are built from your real product reference, with a compositing fallback.",
+   "It dramatises the one verified difference: the percentages are in the product name. Ten percent, one percent, no mystery.",
+   "The structure is simple and cinematic: tension (drop), release (impact), reveal (bottle), call to action. It fits 15 seconds without crowding.",
+   "It is the easiest to rescue. If any Flow clip disappoints, you can replace it with another take of the same droplet or pool without re-planning the film."
+  ]
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The Drop (HOOK)",
+   "start": 0.0,
+   "end": 3.0,
+   "visual": "Pitch-black studio void. A single clear serum droplet is already falling toward the camera at 0.0 s, edge lit by thin rim lights, two softbox reflections inside it. It grows and settles into a near-perfect sphere that fills most of the frame by 2.8 s.",
+   "camera": "Extreme macro, 100 mm look. Slow push-in that eases faster as the drop approaches. Razor-thin depth of field on the droplet surface.",
+   "transition_out": "Hard cut at 3.0 s on the moment the sphere almost touches the surface (match cut into scene 2).",
+   "vo": [
+    [
+     "0.7-1.5",
+     "Ten percent."
+    ],
+    [
+     "1.7-2.5",
+     "One percent."
+    ]
+   ],
+   "sfx": [
+    [
+     "0.0",
+     "Low sub-bass swell begins"
+    ],
+    [
+     "0.8",
+     "Soft tick, synced to '10%' text"
+    ],
+    [
+     "1.8",
+     "Soft tick, synced to '+ 1%' text"
+    ],
+    [
+     "2.5-3.0",
+     "High, thin tension riser"
+    ]
+   ],
+   "text": [
+    [
+     "0.8-3.0",
+     "10%",
+     "Large, centred in the upper third"
+    ],
+    [
+     "1.8-3.0",
+     "+ 1%",
+     "Beside or below the 10%, smaller"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Impact",
+   "start": 3.0,
+   "end": 7.0,
+   "visual": "Slow-motion impact on a mirror-black glossy surface. A thin symmetrical crown splash rises, one tiny satellite droplet bounces and settles, concentric ripples spread and slowly calm into a perfectly still circular pool with strip-light reflections sliding across it.",
+   "camera": "Low, almost at surface level, macro. Locked off with a very slow orbit of about 10 degrees. Gentle focus pull from the near ripple to the far edge.",
+   "transition_out": "At 6.7 s the camera starts to tilt up through the pool's surface plane with an 8-frame motion-blur dissolve into scene 3.",
+   "vo": [
+    [
+     "3.4-4.4",
+     "No mystery."
+    ]
+   ],
+   "sfx": [
+    [
+     "3.0",
+     "Layered liquid impact thump plus wet splash"
+    ],
+    [
+     "3.1-3.6",
+     "Fine droplet scatter"
+    ],
+    [
+     "3.9",
+     "Single satellite 'plink'"
+    ],
+    [
+     "4.0-6.5",
+     "Soft ripple shimmer, fading"
+    ],
+    [
+     "6.5-7.0",
+     "Low whoosh rising into the reveal"
+    ]
+   ],
+   "text": [
+    [
+     "3.5-5.5",
+     "No mystery.",
+     "Lower third, small caps, white at 90 percent"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Reveal",
+   "start": 7.0,
+   "end": 11.0,
+   "visual": "The camera tilts up and pulls back from the pool to reveal the real hero bottle standing on the same obsidian surface. A narrow strip softbox sweeps left to right, running a specular highlight along the bottle's glass edges. The label becomes fully readable by about 9.5 s.",
+   "camera": "Smooth crane up with a gentle pull-back. 35 mm look easing to 50 mm. Ends at a slightly low hero angle. Almost no motion on the bottle itself.",
+   "transition_out": "Continuous. The shot flows straight into scene 4 with no cut.",
+   "vo": [
+    [
+     "7.3-9.9",
+     "Niacinamide ten percent plus zinc one percent."
+    ]
+   ],
+   "sfx": [
+    [
+     "7.0-7.4",
+     "Whoosh riser peaks"
+    ],
+    [
+     "7.4",
+     "Single resonant glass chime on the reveal"
+    ],
+    [
+     "8.0-9.5",
+     "Airy shimmer following the light sweep"
+    ],
+    [
+     "9.5-11.0",
+     "Music swells, warm and clean"
+    ]
+   ],
+   "text": [
+    [
+     "7.5-10.5",
+     "Niacinamide 10% + Zinc 1%",
+     "Lower third, clean sans-serif. Do not imitate the brand's typeface; the real label is already on the bottle"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Hero Shot And CTA",
+   "start": 11.0,
+   "end": 15.0,
+   "visual": "Final hero composition: bottle in the lower centre, top 40 percent left as clean dark gradient for text. One last small droplet falls into the pool beside the bottle at 11.2 s and a single ripple reaches the bottle base. A final glint travels down the glass edge.",
+   "camera": "Very slow push-in, about 3 percent scale over the shot. No other movement, so the text is easy to read.",
+   "transition_out": "Final frame holds for 0.5 s, then end. Fade the audio tail, not the picture.",
+   "vo": [
+    [
+     "11.2-13.0",
+     "Clinical formulations. With integrity."
+    ],
+    [
+     "13.4-14.3",
+     "Shop now."
+    ]
+   ],
+   "sfx": [
+    [
+     "11.0",
+     "Music resolves to a warm tonal chord"
+    ],
+    [
+     "11.2",
+     "Soft droplet plink"
+    ],
+    [
+     "13.4",
+     "Subtle button tick on the CTA"
+    ],
+    [
+     "14.2-15.0",
+     "Reverb tail fades to a final low note"
+    ]
+   ],
+   "text": [
+    [
+     "11.3-13.0",
+     "Clinical Formulations with Integrity",
+     "Upper third, centred, light weight"
+    ],
+    [
+     "13.0-15.0",
+     "SHOP NOW",
+     "CTA, centred, upper-middle, button-style outline"
+    ],
+    [
+     "13.3-15.0",
+     "Available at Sephora, Ulta, Target and Walmart",
+     "Small, under the CTA. Use only if the brand and retailers allow it"
+    ]
+   ]
+  }
+ ],
+ "flow": {
+  "settings": [
+   "Aspect ratio 9:16. Generate 3 to 4 takes of every scene and keep the best.",
+   "Check Flow's current options before you start. Use frames-to-video (first and last frame) if your version offers it, otherwise text-to-video with the first-frame image as the reference. Clip length options change, so if Flow only gives fixed-length clips, generate the full clip and trim to the planned range. Each scene was planned to sit inside the first 3 to 4 seconds of a clip.",
+   "Scenes 1 and 2 contain no bottle. Scenes 3 and 4 need your real product reference image attached (see Product Reference Requirements).",
+   "Generate in order. The final frame you choose for each scene becomes the first frame for the next one.",
+   "Never ask Flow for readable text. Words are added in the editor."
+  ],
+  "plans": [
+   [
+    "Plan A (preferred for scenes 3 and 4)",
+    "Give Flow your real product render or photo as the first frame, and write only camera and light motion into the prompt. Keep the product motion minimal."
+   ],
+   [
+    "Plan B (fallback if the label or bottle shape drifts)",
+    "Generate scenes 3 and 4 as bottle-free plates (empty obsidian surface and pool with the same light sweep), then place your real product cut-out on top in the editor and animate it with 2.5D camera keyframes. This keeps the packaging 100 percent accurate."
+   ]
+  ],
+  "scenes": [
+   {
+    "n": 1,
+    "len": "3.0 s",
+    "ref": "None. First frame K0, last frame K1.",
+    "prompt": "Photorealistic CGI macro product-commercial shot, vertical 9:16. In a pitch-black studio void, a single perfectly clear, slightly viscous serum droplet is already falling straight toward the camera from the very first frame. Thin cool-white rim lights draw a bright edge around its transparent surface, and two small rectangular softbox reflections are visible inside it. The droplet accelerates gently, stretches, then relaxes into a near-perfect sphere that grows until it fills most of the frame, with a glowing warm-white strip light refracted upside down inside it. Extreme macro on a 100 mm lens look, razor-sharp droplet surface, very shallow depth of field, clean deep-black background with no dust. Physically accurate refraction and surface tension, high contrast, premium luxury product film look, 24 fps.",
+    "camera": "Slow push-in that eases faster toward the end. Extreme macro.",
+    "lighting": "Two thin cool-white rim lights plus a warm-white strip light that appears in the refraction. Everything else black.",
+    "audio": "Silent clip. Sound is added in the edit.",
+    "avoid": "bottle, packaging, hands, people, text, logos, watermark, dust, bubbles, cloudy liquid, extra droplets, camera shake"
+   },
+   {
+    "n": 2,
+    "len": "4.0 s",
+    "ref": "None. First frame K1, last frame K2.",
+    "prompt": "Photorealistic CGI slow-motion macro, vertical 9:16. A clear serum droplet that is a perfect sphere touches a mirror-black glossy obsidian surface. A thin, symmetrical crown-shaped splash rises, one tiny satellite droplet bounces up and settles, and concentric ripples spread outward and slowly calm into a perfectly still, circular pool of clear serum. Two strip softbox reflections slide across the pool's surface as the ripples fade. The camera sits very low, almost at surface level, on a 100 mm macro look, and orbits about ten degrees very slowly while the focus gently pulls from the near ripple to the far edge of the pool. Deep black background, thin cool-white rim light with one warm accent, physically accurate fluid motion, premium commercial look, 24 fps rendered as high frame-rate slow motion.",
+    "camera": "Low macro, locked off, very slow 10 degree orbit, gentle focus pull.",
+    "lighting": "Cool-white rim light, warm accent, two strip softbox reflections on the liquid.",
+    "audio": "Silent clip. Impact and ripple sounds are added in the edit.",
+    "avoid": "bottle, packaging, hands, people, text, logos, watermark, foam, bubbles, cloudy or milky liquid, jittery splash, more than one droplet bouncing"
+   },
+   {
+    "n": 3,
+    "len": "4.0 s",
+    "ref": "Attach the real product reference image. First frame K2, last frame K3.",
+    "prompt": "Photorealistic CGI product reveal, vertical 9:16. Starting from the calm circular pool of clear serum on the black obsidian surface, the camera tilts up and pulls back in one smooth crane move to reveal the hero product [HERO BOTTLE: match the attached product reference image exactly] standing upright on the same glossy surface. Keep the bottle's shape, proportions, cap or dropper, colours, label layout and label text exactly as in the reference. Do not redesign, restyle, rotate, re-letter or add anything to the packaging. A narrow strip softbox sweeps slowly from left to right, travelling a soft specular highlight along the bottle's glass edges, then the bottle settles into premium studio lighting: soft key from the upper left, cool rim light from behind on both edges, subtle mirror reflection on the floor. Camera is a smooth crane-up with a gentle pull-back, a 35 mm look easing to 50 mm, finishing at a slightly low hero angle. Very little motion on the product itself. 24 fps, deep blacks, luxury commercial finish.",
+    "camera": "Crane up with a gentle pull-back, 35 mm easing to 50 mm, ending slightly low. Minimal product motion.",
+    "lighting": "Soft key upper left, cool rim light behind both edges, travelling strip-light highlight, subtle floor reflection.",
+    "audio": "Silent clip.",
+    "avoid": "redesigned bottle, different label, new logos, extra bottles, boxes, hands, people, readable invented text, warped or melting glass, color shifts, wobbling label"
+   },
+   {
+    "n": 4,
+    "len": "4.0 s",
+    "ref": "Attach the same real product reference image. First frame K3, last frame K4.",
+    "prompt": "Photorealistic CGI final hero shot, vertical 9:16. The same product [HERO BOTTLE: match the attached product reference image exactly] stands on the same black obsidian surface, locked in the lower centre of the frame, with the upper 40 percent of the frame a clean dark gradient left empty for text added later. At the start of the shot one small clear serum droplet falls from above into the pool beside the bottle, sending a single gentle ripple outward that reaches the bottle's base and fades. A final soft glint travels down the bottle's glass edge. The camera performs a very slow push-in of about three percent and nothing else moves. Premium studio lighting unchanged from the previous shot: soft key from the upper left, cool rim light from behind, subtle floor reflection. The packaging must stay exactly as in the reference image, with no changes to shape, colours or label. 24 fps, deep blacks, luxury commercial finish.",
+    "camera": "Very slow 3 percent push-in, otherwise locked.",
+    "lighting": "Same as scene 3, plus one soft glint down the glass edge.",
+    "audio": "Silent clip.",
+    "avoid": "packaging changes, label changes, generated text, logos, extra bottles, hands, people, camera shake, bottle wobble, colour shifts"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "K0",
+   "time": "0.0 s",
+   "role": "First frame of scene 1",
+   "ref": false,
+   "prompt": "Vertical 9:16 photorealistic macro CGI still. A single perfectly clear, slightly viscous serum droplet hangs high in a pitch-black studio void, small in the upper-centre of the frame, edge-lit by thin cool-white rim lights, with two tiny rectangular softbox reflections inside it. Deep blacks, razor-sharp droplet, shallow depth of field, premium luxury product-film look. No bottle, no text, no logos, no hands, no people."
+  },
+  {
+   "id": "K1",
+   "time": "3.0 s",
+   "role": "Last frame of scene 1 and first frame of scene 2",
+   "ref": false,
+   "prompt": "Vertical 9:16 photorealistic macro CGI still. A large, perfectly spherical clear serum droplet just about to touch a mirror-black glossy obsidian surface, filling the frame, with a warm-white strip light refracted upside down inside it and its mirror reflection waiting below. Cool-white rim lights, deep blacks, extreme macro, shallow depth of field. No bottle, no text, no logos, no hands, no people."
+  },
+  {
+   "id": "K2",
+   "time": "7.0 s",
+   "role": "Last frame of scene 2 and first frame of scene 3",
+   "ref": false,
+   "prompt": "Vertical 9:16 photorealistic macro CGI still. A perfectly still, circular pool of clear serum on a black obsidian surface, seen from a low angle, with two strip softbox reflections lying across the liquid and the faintest last ripple at the edge. Deep black background, cool-white rim light, premium studio look. The upper third of the frame is dark and empty. No bottle, no text, no logos, no hands, no people."
+  },
+  {
+   "id": "K3",
+   "time": "11.0 s",
+   "role": "Last frame of scene 3 and first frame of scene 4",
+   "ref": true,
+   "prompt": "Vertical 9:16 photorealistic CGI product still. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands upright on a black obsidian surface slightly right of the vertical centre, lit by a soft upper-left key, cool rim light behind on both edges and a subtle mirror reflection on the floor, with a calm pool of clear serum beside it. Slightly low hero angle, deep blacks, premium luxury look. Use the reference image as the only source for the bottle: do not redesign it and do not generate or alter any label text. One bottle only. No hands, no people."
+  },
+  {
+   "id": "K4",
+   "time": "15.0 s",
+   "role": "Last frame of scene 4 (end card)",
+   "ref": true,
+   "prompt": "Vertical 9:16 photorealistic CGI product still, end-card composition. The hero product [HERO BOTTLE: match the attached product reference image exactly] stands in the lower centre of the frame on the black obsidian surface, with a calm pool of clear serum beside it, the upper 40 percent of the frame a clean dark gradient left empty for text. Same lighting as the previous frame, a soft glint on the glass edge. Use the reference image as the only source for the bottle: no redesign, and do not generate or alter any label text. One bottle only. No hands, no people."
+  }
+ ],
+ "camera_table": [
+  [
+   "1",
+   "0.0-3.0",
+   "Push-in, easing faster",
+   "Extreme macro, 100 mm look",
+   "Match cut to impact (hard cut)"
+  ],
+  [
+   "2",
+   "3.0-7.0",
+   "Locked low angle, very slow 10 degree orbit, focus pull",
+   "Macro, 100 mm look",
+   "Tilt-up through the pool surface with an 8-frame motion-blur dissolve at 6.7-7.0 s"
+  ],
+  [
+   "3",
+   "7.0-11.0",
+   "Crane up with gentle pull-back, ending slightly low",
+   "35 mm easing to 50 mm",
+   "Continuous into scene 4"
+  ],
+  [
+   "4",
+   "11.0-15.0",
+   "Very slow 3 percent push-in, otherwise locked",
+   "50 mm look",
+   "Hold last frame 0.5 s; fade audio tail only"
+  ]
+ ],
+ "vo": {
+  "script": "Ten percent. One percent. No mystery. Niacinamide ten percent plus zinc one percent. Clinical formulations. With integrity. Shop now.",
+  "direction": "Calm, close-mic, confident, unhurried. A small smile in the voice, no hype and no hard sell. Plain US English, clear consonants. Leave a full breath between sentences so the sound effects can land.",
+  "cues": [
+   [
+    "0.7-1.5",
+    "Ten percent."
+   ],
+   [
+    "1.7-2.5",
+    "One percent."
+   ],
+   [
+    "3.4-4.4",
+    "No mystery."
+   ],
+   [
+    "7.3-9.9",
+    "Niacinamide ten percent plus zinc one percent."
+   ],
+   [
+    "11.2-13.0",
+    "Clinical formulations. With integrity."
+   ],
+   [
+    "13.4-14.3",
+    "Shop now."
+   ]
+  ],
+  "music": "Slow, premium, minimal electronic or ambient score with a deep sub-bass and no lyrics or recognisable melody. Quiet and tense in scenes 1 and 2, swelling at the reveal at 7.4 s, resolving warmly at 11.0 s. Use only royalty-free or properly licensed music. Duck it by about 6 dB under the voice-over."
+ },
+ "edit_steps": [
+  [
+   "Set up",
+   "New 9:16 project, 1080 x 1920, 24 fps, 15 seconds. Make tracks: V1 plates, V2 product composite (Plan B only), V3 text, A1 voice-over, A2 sound effects, A3 music."
+  ],
+  [
+   "Place the plates",
+   "V1: scene 1 at 0.0-3.0, scene 2 at 3.0-7.0, scene 3 at 7.0-11.0, scene 4 at 11.0-15.0. Trim each take to its range. Use the take with the smoothest motion."
+  ],
+  [
+   "Cut points",
+   "Hard cut at 3.0 s on the near-touch frame. At 6.7-7.0 s add the 8-frame motion-blur dissolve. No cut at 11.0 s."
+  ],
+  [
+   "Colour match",
+   "Match black level and highlight colour across all four plates. Keep blacks true, rim lights cool, key accent warm. Add a light film-grain layer across the whole timeline at a low level so the plates feel like one shoot."
+  ],
+  [
+   "Product check",
+   "Pause on 9.5 s, 11.0 s and 15.0 s. Compare the bottle to your reference photos side by side: shape, proportions, label text, colours. If anything has drifted, switch to Plan B for that scene."
+  ],
+  [
+   "Text",
+   "Add the on-screen text from the On-Screen Text table, keeping everything inside the central safe area of the frame. Check Meta's current Reels and Stories safe-zone guide before export. Every key line must be readable with the sound off."
+  ],
+  [
+   "Voice-over",
+   "Place the six voice-over lines at the times in the cue sheet. Trim breaths, add a touch of room reverb, and keep peaks around -3 dB."
+  ],
+  [
+   "Sound effects",
+   "Layer the sound-effect cues from the cue sheet. Build the impact at 3.0 s from three layers: low thump, wet splash, fine scatter."
+  ],
+  [
+   "Music",
+   "Lay the music under everything, ducked about 6 dB under the voice-over, swelling into 7.4 s and resolving at 11.0 s. Fade only the audio tail at 14.2-15.0 s."
+  ],
+  [
+   "Final pass",
+   "Watch once with sound, once muted, once on a phone at arm's length. Check the first 3 seconds first: is the hook clear before anything else happens?"
+  ],
+  [
+   "Export",
+   "H.264 MP4, 1080 x 1920, 24 fps, high bitrate, AAC audio. Normalise loudness to roughly -14 LUFS with peaks below -1 dB. Save a muted version and a captions file as well."
+  ]
+ ],
+ "text_table": [
+  [
+   "0.8-3.0",
+   "10%",
+   "Scene 1, upper third, large"
+  ],
+  [
+   "1.8-3.0",
+   "+ 1%",
+   "Scene 1, beside or below the 10%, smaller"
+  ],
+  [
+   "3.5-5.5",
+   "No mystery.",
+   "Scene 2, lower third, small caps"
+  ],
+  [
+   "7.5-10.5",
+   "Niacinamide 10% + Zinc 1%",
+   "Scene 3, lower third"
+  ],
+  [
+   "11.3-13.0",
+   "Clinical Formulations with Integrity",
+   "Scene 4, upper third, centred"
+  ],
+  [
+   "13.0-15.0",
+   "SHOP NOW",
+   "Scene 4, centred upper-middle, button-style outline"
+  ],
+  [
+   "13.3-15.0",
+   "Available at Sephora, Ulta, Target and Walmart",
+   "Scene 4, small, under the CTA. Only with the brand's and retailers' permission"
+  ]
+ ],
+ "ref_requirements": [
+  "Provided by you, from the real product. A photo you or the brand took, or an official render. I cannot get these from this environment.",
+  "Front view, straight on, with the label fully readable, on a plain white or light grey background.",
+  "Back, left and right views, and two three-quarter views (left and right).",
+  "Top-down view showing the cap or dropper top, and a view with the cap or dropper removed if it comes off.",
+  "A flat, undistorted close-up of the whole label at the highest resolution available, so every letter is readable.",
+  "A side shot with a ruler or a hand-sized object for scale (the verified size is 1 fl oz / 30 mL).",
+  "A clean cut-out on a transparent background (PNG) of the front view, for compositing (Plan B).",
+  "At least 2000 pixels on the long edge, sharp, no motion blur, no heavy retouching, no filters.",
+  "A photo including a grey card or colour chart, or a note of the exact label colours, so colours can be matched rather than guessed.",
+  "A real sample of the serum on a clear dish or glass, photographed or filmed under light, so its clarity and thickness can be matched.",
+  "Name each file clearly: front.jpg, back.jpg, left.jpg, right.jpg, three-quarter-left.jpg, label-flat.jpg, top.jpg, cutout-front.png, serum-sample.jpg.",
+  "Written permission to use the brand's name, packaging and trademarks. This is a speculative concept, so no rights have been checked."
+ ],
+ "checklist": [
+  [
+   "Prep",
+   "Product reference images collected (all items in Product Reference Requirements)"
+  ],
+  [
+   "Prep",
+   "Real serum sample photographed or filmed"
+  ],
+  [
+   "Prep",
+   "Permission to use brand name and packaging confirmed (or this stays a concept)"
+  ],
+  [
+   "Images",
+   "Keyframes K0 to K4 generated; K3 and K4 checked against the reference"
+  ],
+  [
+   "Flow",
+   "Scene 1 clip chosen (3 or 4 takes compared)"
+  ],
+  [
+   "Flow",
+   "Scene 2 clip chosen"
+  ],
+  [
+   "Flow",
+   "Scene 3 clip chosen, bottle matches reference (Plan A) or plate made for compositing (Plan B)"
+  ],
+  [
+   "Flow",
+   "Scene 4 clip chosen, same checks"
+  ],
+  [
+   "Edit",
+   "Timeline built, cuts and dissolve placed"
+  ],
+  [
+   "Edit",
+   "On-screen text added and inside the safe area"
+  ],
+  [
+   "Sound",
+   "Voice-over, sound effects and music placed and levelled"
+  ],
+  [
+   "QC",
+   "Bottle shape, proportions and label text checked frame by frame against references"
+  ],
+  [
+   "QC",
+   "No invented text, no extra bottles, no warped glass, no colour jumps between scenes"
+  ],
+  [
+   "QC",
+   "Read the whole ad against the facts table: nothing claims a benefit, price, vegan or cruelty-free status"
+  ],
+  [
+   "QC",
+   "First 3 seconds hold attention with the sound off"
+  ],
+  [
+   "Export",
+   "H.264 9:16 master and muted version exported"
+  ]
+ ]
+}
