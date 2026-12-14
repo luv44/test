@@ -1,0 +1,572 @@
+{
+ "brand": "The Ordinary",
+ "country": "US",
+ "today": "2026-12-14",
+ "summary": {
+  "analysed": 0,
+  "advertisers": 0,
+  "limit": 100,
+  "sources": [],
+  "synthetic": false,
+  "long_runners": 0,
+  "longest": null,
+  "weak_static": 0,
+  "unknown_run_length": 0,
+  "hooks": [],
+  "offers": [],
+  "benefits": [],
+  "stories": [],
+  "formats": [],
+  "ctas": [],
+  "patterns": {
+   "basis": "90+ days",
+   "long_n": 0,
+   "rest_n": 0,
+   "features": []
+  },
+  "gaps": [
+   "Too few ads to call anything a gap. Import more ads from more competitors first."
+  ],
+  "set_aside": {
+   "ended": 0,
+   "template_copy": 0,
+   "empty": 0,
+   "synthetic": 0,
+   "no_start_date_apify": 0,
+   "no_advertiser": 0,
+   "over_limit": 0
+  },
+  "set_aside_total": 0,
+  "set_aside_text": "Nothing was set aside.",
+  "dedupe_text": "Merged 0 true copies. Kept 0 ad(s) with the same words but a different image or video as separate creatives."
+ },
+ "ads": [],
+ "top20": [],
+ "competitors": [],
+ "competitors_meta": [
+  {
+   "name": "The Inkey List",
+   "website": "https://theinkeylist.com/",
+   "domain": "theinkeylist.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Most often named as the closest rival: single-ingredient, low-price skincare.",
+   "website_status": "verified",
+   "source": "https://theinkeylist.com/about",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=The+Inkey+List&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=The+Inkey+List&search_type=page&media_type=all"
+  },
+  {
+   "name": "Naturium",
+   "website": "https://naturium.com/",
+   "domain": "naturium.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Clinical-strength actives at accessible prices; owned by e.l.f. Beauty.",
+   "website_status": "verified",
+   "source": "https://naturium.com/pages/about-us",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Naturium&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Naturium&search_type=page&media_type=all"
+  },
+  {
+   "name": "CeraVe",
+   "website": "https://cerave.com/",
+   "domain": "cerave.com",
+   "facebook_page": "",
+   "kind": "adjacent",
+   "why": "Mass-market, dermatologist-led brand; barrier focus rather than single actives.",
+   "website_status": "verified",
+   "source": "https://www.cerave.com/why-cerave/developed-with-dermatologists",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=CeraVe&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=CeraVe&search_type=page&media_type=all"
+  },
+  {
+   "name": "COSRX",
+   "website": "https://cosrx.com/",
+   "domain": "cosrx.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Affordable K-beauty actives sold in the same US retailers.",
+   "website_status": "verified",
+   "source": "https://www.cosrx.com/pages/stores",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=COSRX&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=COSRX&search_type=page&media_type=all"
+  },
+  {
+   "name": "Paula's Choice",
+   "website": "https://paulaschoice.com/",
+   "domain": "paulaschoice.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Ingredient-transparent, research-led brand; higher price.",
+   "website_status": "assumed",
+   "source": "",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Paula%27s+Choice&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Paula%27s+Choice&search_type=page&media_type=all"
+  },
+  {
+   "name": "Good Molecules",
+   "website": "https://goodmolecules.com/",
+   "domain": "goodmolecules.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Affordable science-backed serums sold at Target and Ulta.",
+   "website_status": "assumed",
+   "source": "",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Good+Molecules&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Good+Molecules&search_type=page&media_type=all"
+  }
+ ],
+ "brief": {
+  "brand": "The Ordinary (test brand, not owned by the user)",
+  "site": "theordinary.com",
+  "country": "US",
+  "site_access": "blocked",
+  "fallback_used": true,
+  "facts": [
+   {
+    "field": "Parent / positioning",
+    "value": "A DECIEM brand built around science-led skincare that uses well-known active ingredients, with the products and prices described as open and honest.",
+    "status": "verified",
+    "source": "https://deciem.com/about-us.html",
+    "basis": ""
+   },
+   {
+    "field": "Tagline",
+    "value": "\"Clinical Formulations with Integrity\"",
+    "status": "verified",
+    "source": "https://deciem.com/about-us.html",
+    "basis": ""
+   },
+   {
+    "field": "Ingredient transparency",
+    "value": "Products state their ingredient percentages openly in the product name, for example Niacinamide 10% + Zinc 1%.",
+    "status": "verified",
+    "source": "https://www.ulta.com/p/niacinamide-10-zinc-1-pimprod2007111?sku=2551167",
+    "basis": ""
+   },
+   {
+    "field": "US price example",
+    "value": "Niacinamide 10% + Zinc 1% (1 fl oz / 30 mL) listed at $6.00 when checked on 2026-12-14. Promotions change.",
+    "status": "verified",
+    "source": "https://www.sephora.com/product/the-ordinary-deciem-niacinamide-10-zinc-1-P427417?skuId=2286367",
+    "basis": ""
+   },
+   {
+    "field": "Price band",
+    "value": "A lifestyle article describes the whole line as everything less than $15. May be dated.",
+    "status": "verified",
+    "source": "https://www.yahoo.com/lifestyle/serious-skin-care-line-where-195812855.html",
+    "basis": ""
+   },
+   {
+    "field": "US retail channels",
+    "value": "Sephora, Ulta, Target and Walmart list the brand in the US.",
+    "status": "verified",
+    "source": "https://www.ulta.com/brand/ordinary",
+    "basis": ""
+   },
+   {
+    "field": "Values (retailer listing)",
+    "value": "A Lyko retailer listing says the products are vegan, cruelty-free and made in the brand's own lab. The owner should confirm before any ad uses this.",
+    "status": "verified",
+    "source": "https://lyko.com/en/the-ordinary",
+    "basis": ""
+   },
+   {
+    "field": "Audience",
+    "value": "Adults who want to try individual active ingredients without paying luxury prices, from curious beginners to ingredient-aware enthusiasts.",
+    "status": "assumed",
+    "source": "",
+    "basis": "Inferred from the price band, the ingredient-in-the-name labelling and the category."
+   },
+   {
+    "field": "Product lines",
+    "value": "Single-ingredient serums, acids, retinoids, peptides and basics.",
+    "status": "assumed",
+    "source": "",
+    "basis": "Only the niacinamide serum was seen on a listing. The rest is category knowledge."
+   },
+   {
+    "field": "Tone",
+    "value": "Clinical, plain, minimal, a little dry-humoured.",
+    "status": "assumed",
+    "source": "",
+    "basis": "From the tagline and the plain product naming. The brand's own pages were not read."
+   },
+   {
+    "field": "Ad channels and spend",
+    "value": "Meta ad activity in the US, formats and spend are unknown.",
+    "status": "assumed",
+    "source": "",
+    "basis": "No ads have been imported yet."
+   }
+  ]
+ },
+ "creative": {
+  "brand": "The Ordinary",
+  "note": "TEST BRAND, not owned by the user. No competitor ads were imported, so this is NOT based on competitor ad evidence. It uses only the verified facts in brief.md and facts.txt (public retailer and DECIEM pages checked 2026-12-14). The owner must confirm every claim, especially the vegan and cruelty-free line.",
+  "hooks": [
+   {
+    "hook": "What is actually in your serum? Check the label.",
+    "pattern": "Question",
+    "why": "Opens on the one thing the brand does differently: a label that says what is inside."
+   },
+   {
+    "hook": "The label should tell you the percentage. This one does.",
+    "pattern": "Statement of difference",
+    "why": "Turns the verified ingredient-percentage naming into the whole hook."
+   },
+   {
+    "hook": "Ten percent. One percent. No mystery.",
+    "pattern": "Number as rhythm",
+    "why": "Mirrors the real product name without making a results claim."
+   },
+   {
+    "hook": "Ever wondered why a serum costs what it costs?",
+    "pattern": "Curiosity",
+    "why": "Brand describes itself as open about prices; invites the viewer to learn why."
+   },
+   {
+    "hook": "Your shelf does not need a chemistry degree.",
+    "pattern": "Humour / relief",
+    "why": "Lowers the barrier for beginners, fits the plain tone."
+   },
+   {
+    "hook": "Start with one active. Keep it simple.",
+    "pattern": "Direct instruction",
+    "why": "Supports a one-step-at-a-time routine without promising an outcome."
+   },
+   {
+    "hook": "Clinical formulations. With integrity.",
+    "pattern": "Brand line",
+    "why": "The verified tagline used as its own hook."
+   },
+   {
+    "hook": "Vegan and cruelty-free, without the fuss.",
+    "pattern": "Values",
+    "why": "Only if the owner confirms the retailer-listed values."
+   },
+   {
+    "hook": "Stop guessing. Read the percentages.",
+    "pattern": "Command",
+    "why": "Gives the viewer a small skill to use, not a promise."
+   },
+   {
+    "hook": "Good skincare should not feel like a secret.",
+    "pattern": "Belief statement",
+    "why": "Echoes the brand's stated aim of making skincare open and accessible."
+   }
+  ],
+  "angles": [
+   {
+    "name": "The Honest Label",
+    "big_idea": "Make the percentage on the label the hero: every claim the viewer needs is printed in the product name.",
+    "audience": "Ingredient-curious beginners",
+    "proof_needed": "Product labels and the ingredient list, shown as they are",
+    "example_line": "Read the label. The number is right there."
+   },
+   {
+    "name": "The Honest Price",
+    "big_idea": "Talk plainly about price: low prices, explained, with no fake discounts.",
+    "audience": "Shoppers wary of luxury mark-ups",
+    "proof_needed": "Current US retail prices checked on the day of the ad",
+    "example_line": "A serum should not need a second mortgage."
+   },
+   {
+    "name": "One Step At A Time",
+    "big_idea": "Position each product as a single clear step so a routine can be built slowly.",
+    "audience": "Overwhelmed first-time buyers",
+    "proof_needed": "The owner's own routine guidance",
+    "example_line": "Pick one active. Learn it. Then add the next."
+   },
+   {
+    "name": "Learn The Ingredient",
+    "big_idea": "A short educational series on one named ingredient per video, in plain words, with no outcome promises.",
+    "audience": "Curious readers of labels",
+    "proof_needed": "Ingredient information the owner or a cosmetic chemist can stand behind",
+    "example_line": "This is niacinamide, and this is what the label means."
+   },
+   {
+    "name": "Values Without Preaching",
+    "big_idea": "Mention vegan and cruelty-free calmly, as facts, once.",
+    "audience": "Values-led buyers",
+    "proof_needed": "Written confirmation or certification from the owner",
+    "example_line": "Vegan and cruelty-free. Mentioned, not shouted."
+   }
+  ],
+  "concepts": [
+   {
+    "title": "The Label Close-Up",
+    "logline": "A macro journey across a plain label that ends on a calm shelf: transparency as the whole story.",
+    "visual_style": "Warm neutral macro photography, amber glass, soft window light, slow movement",
+    "why_it_works": "Built on the one verified difference, percentages stated openly; every shot makes the label the hero.",
+    "scripts": {
+     "15s": [
+      {
+       "time": "0-5s",
+       "seconds": 5,
+       "visual": "Macro close-up of an amber dropper bottle label as the camera glides across it, the printed percentages sharp and readable",
+       "voiceover": "What is actually in your serum?",
+       "on_screen_text": "Check the label."
+      },
+      {
+       "time": "5-10s",
+       "seconds": 5,
+       "visual": "A single drop falls from the dropper in slow motion and catches the light",
+       "voiceover": "Ten percent. One percent. No mystery.",
+       "on_screen_text": ""
+      },
+      {
+       "time": "10-15s",
+       "seconds": 5,
+       "visual": "Pull back to the tidy shelf, bottle centred, soft morning glow",
+       "voiceover": "Clinical formulations. With integrity.",
+       "on_screen_text": "The Ordinary"
+      }
+     ],
+     "30s": [
+      {
+       "time": "0-6s",
+       "seconds": 6,
+       "visual": "Macro across the amber bottle label, numbers sharp",
+       "voiceover": "What is actually in your serum?",
+       "on_screen_text": "Check the label."
+      },
+      {
+       "time": "6-12s",
+       "seconds": 6,
+       "visual": "A hand-free table-top scene: three plain bottles lined up, the label of the middle one sliding into focus",
+       "voiceover": "Some labels hide the number. Some put it right in the name.",
+       "on_screen_text": ""
+      },
+      {
+       "time": "12-18s",
+       "seconds": 6,
+       "visual": "Slow motion drop from a dropper into a dish, backlit",
+       "voiceover": "Ten percent. One percent. No mystery.",
+       "on_screen_text": ""
+      },
+      {
+       "time": "18-24s",
+       "seconds": 6,
+       "visual": "Pan across a shelf with a single product in sharp focus and the rest softly blurred",
+       "voiceover": "One active. One step. Start simple.",
+       "on_screen_text": "Start simple"
+      },
+      {
+       "time": "24-30s",
+       "seconds": 6,
+       "visual": "Wide calm shot of the shelf at morning light",
+       "voiceover": "Clinical formulations. With integrity.",
+       "on_screen_text": "The Ordinary"
+      }
+     ]
+    },
+    "flow_prompts": {
+     "15s": [
+      {
+       "scene": 1,
+       "duration_s": 5,
+       "prompt": "A calm, minimalist bathroom shelf in a quiet morning, an amber glass dropper bottle with a plain white label as the only object in sharp focus, the camera glides slowly left to right across the label in a macro shot so the printed percentage numbers stay crisp, shallow depth of field, warm neutral palette of cream, amber and soft grey, calm focused mood, quiet room tone with a faint glass clink.",
+       "camera": "macro slider move, 100mm macro lens look",
+       "lighting": "soft window light from the left, gentle shadows",
+       "audio": "quiet room tone, faint glass clink",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 2,
+       "duration_s": 5,
+       "prompt": "Extreme close-up of a clear serum drop forming at the tip of a glass dropper and falling in slow motion into a small white dish, backlit so the droplet glows amber, background a smooth blurred cream wall, precise and calm, a single soft droplet sound, no text in frame.",
+       "camera": "static macro, 240fps slow motion look",
+       "lighting": "strong soft backlight, warm tone",
+       "audio": "single soft droplet sound, quiet",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 3,
+       "duration_s": 5,
+       "prompt": "A calm, minimalist bathroom shelf in a quiet morning, an amber glass dropper bottle with a plain white label as the only object in sharp focus, the camera slowly pulls back to reveal a clean white shelf under a window, steam-free air, a folded towel and a small plant at the edge, gentle morning haze, balanced composition with generous empty space at the top for editor-added text, serene and trustworthy mood.",
+       "camera": "slow dolly back, 35mm lens look",
+       "lighting": "soft diffused morning light",
+       "audio": "soft ambient tone rising slightly",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      }
+     ],
+     "30s": [
+      {
+       "scene": 1,
+       "duration_s": 6,
+       "prompt": "A calm, minimalist bathroom shelf in a quiet morning, an amber glass dropper bottle with a plain white label as the only object in sharp focus, a slow macro glide across the printed label so the percentage numbers stay crisp, shallow depth of field, warm neutral palette of cream and amber, calm and curious mood, faint glass clink in a quiet room.",
+       "camera": "macro slider move",
+       "lighting": "soft window light from the left",
+       "audio": "quiet room tone, faint glass clink",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 2,
+       "duration_s": 6,
+       "prompt": "Table-top scene on a pale stone surface: three plain unlabeled bottles in a row, the focus slowly racking from the blurred left bottle to the centre bottle whose white label comes into crisp focus, clean negative space, neutral palette, thoughtful tone, subtle ambient hum, no readable brand text and no logos.",
+       "camera": "static camera with a slow focus pull, 50mm lens look",
+       "lighting": "soft overcast daylight",
+       "audio": "quiet ambient hum",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 3,
+       "duration_s": 6,
+       "prompt": "Extreme close-up of a clear serum drop forming on a glass dropper and falling in slow motion into a small white dish, backlit so it glows amber, smooth cream background, precise and calm, a single soft droplet sound, no text in frame.",
+       "camera": "static macro slow motion",
+       "lighting": "strong soft backlight",
+       "audio": "single droplet sound",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 4,
+       "duration_s": 6,
+       "prompt": "A shelf in soft morning light, one bottle in sharp focus in the foreground while other items dissolve into gentle blur, camera drifts slowly to the right across the shelf, understated minimal styling with a ceramic dish and a small plant, reassuring simple mood, soft room tone.",
+       "camera": "slow lateral drift, 40mm lens look",
+       "lighting": "soft morning window light",
+       "audio": "soft room tone",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 5,
+       "duration_s": 6,
+       "prompt": "A calm, minimalist bathroom shelf in a quiet morning, an amber glass dropper bottle with a plain white label as the only object in sharp focus, the camera slowly pulls back to a wide, centred, symmetrical composition with generous empty space at the top for editor-added text, light dust floating in a sunbeam, serene, trustworthy and calm.",
+       "camera": "slow dolly back, 28mm lens look",
+       "lighting": "warm sunbeam with soft fill",
+       "audio": "gentle ambient rise, no music lyrics",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      }
+     ]
+    }
+   },
+   {
+    "title": "The Simple Shelf",
+    "logline": "One bottle, one tray, one calm morning: a routine that starts with a single step.",
+    "visual_style": "Minimal bathroom still life, pale stone, dawn light shifting to gold",
+    "why_it_works": "Targets the overwhelmed beginner with a one-step message and makes no outcome promise.",
+    "scripts": {
+     "15s": [
+      {
+       "time": "0-5s",
+       "seconds": 5,
+       "visual": "Dawn over an empty minimalist shelf, a hand-free reveal as a single bottle slides into frame on a ceramic tray",
+       "voiceover": "Your shelf does not need a chemistry degree.",
+       "on_screen_text": ""
+      },
+      {
+       "time": "5-10s",
+       "seconds": 5,
+       "visual": "Top-down shot, the bottle turning slowly on the tray so the label rotates into view",
+       "voiceover": "Start with one active. Keep it simple.",
+       "on_screen_text": "One active"
+      },
+      {
+       "time": "10-15s",
+       "seconds": 5,
+       "visual": "Side angle, morning light spreads across the shelf",
+       "voiceover": "Good skincare should not feel like a secret.",
+       "on_screen_text": "The Ordinary"
+      }
+     ]
+    },
+    "flow_prompts": {
+     "15s": [
+      {
+       "scene": 1,
+       "duration_s": 5,
+       "prompt": "A quiet bathroom shelf at dawn, pale blue light turning gold, an empty ceramic tray into which a single amber dropper bottle slides slowly from the left on an invisible track, soft focus background, minimalist neutral palette, peaceful and uncluttered mood, light room tone with a soft ceramic scrape.",
+       "camera": "locked-off camera, 50mm lens look",
+       "lighting": "dawn light, blue to gold",
+       "audio": "soft ceramic scrape, quiet room tone",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 2,
+       "duration_s": 5,
+       "prompt": "Top-down overhead shot of a cream ceramic tray with one amber dropper bottle turning slowly on a hidden turntable so the plain white label rotates into view, clean pale stone background, precise even lighting, calm and minimal, quiet mechanical hum.",
+       "camera": "overhead locked-off, 35mm lens look",
+       "lighting": "even soft overhead light",
+       "audio": "quiet turntable hum",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 3,
+       "duration_s": 5,
+       "prompt": "Side-angle view of the same shelf as morning light spreads slowly across the tray and bottle, dust motes drifting in the beam, shallow depth of field, soft warm palette, reassuring and open mood, gentle ambient tone, empty space above for editor-added text.",
+       "camera": "slow push-in, 50mm lens look",
+       "lighting": "warm morning light spreading across the frame",
+       "audio": "gentle ambient tone",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      }
+     ]
+    }
+   },
+   {
+    "title": "The Honest Bench",
+    "logline": "A clean lab bench and plain packaging answer the question of why it costs what it does.",
+    "visual_style": "Clean daylight laboratory-style bench, glass, white boxes, restrained palette",
+    "why_it_works": "Uses the brand's stated openness about products and prices; the lab imagery is generic until the owner confirms the made-in-our-lab line.",
+    "scripts": {
+     "15s": [
+      {
+       "time": "0-5s",
+       "seconds": 5,
+       "visual": "A glass beaker catches window light on a clean workbench, liquid swirling gently",
+       "voiceover": "Ever wondered why a serum costs what it costs?",
+       "on_screen_text": ""
+      },
+      {
+       "time": "5-10s",
+       "seconds": 5,
+       "visual": "Slow pan over plain glassware, a dropper and a stack of simple white boxes",
+       "voiceover": "Plain ingredients. Plain packaging. Honest price.",
+       "on_screen_text": "Honest price"
+      },
+      {
+       "time": "10-15s",
+       "seconds": 5,
+       "visual": "The amber bottle placed on a counter, light flare",
+       "voiceover": "Clinical formulations. With integrity.",
+       "on_screen_text": "The Ordinary"
+      }
+     ]
+    },
+    "flow_prompts": {
+     "15s": [
+      {
+       "scene": 1,
+       "duration_s": 5,
+       "prompt": "A clean laboratory-style workbench by a large window, a clear glass beaker catches the light as pale liquid swirls gently inside, background of soft blurred glassware and white tiles, cool daylight with a warm edge, curious and calm mood, soft clink and a faint liquid swirl sound, no people.",
+       "camera": "slow push-in on tripod, 85mm lens look",
+       "lighting": "cool window daylight with warm edge",
+       "audio": "soft clink, faint liquid swirl",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 2,
+       "duration_s": 5,
+       "prompt": "A slow lateral pan along a white worktop showing plain glassware, a glass dropper and a neat stack of simple unbranded white cardboard boxes, shallow depth of field, restrained neutral palette, understated and honest mood, quiet room tone, no readable text and no logos.",
+       "camera": "smooth lateral slider pan, 50mm lens look",
+       "lighting": "soft even daylight",
+       "audio": "quiet room tone",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      },
+      {
+       "scene": 3,
+       "duration_s": 5,
+       "prompt": "An amber glass dropper bottle with a plain white label is placed gently onto a pale counter, a soft lens flare sweeping across as light hits the glass, shallow depth of field, warm neutral palette, confident and quiet mood, soft thud and a gentle ambient rise, empty space above for editor-added text.",
+       "camera": "static camera with slight push-in, 50mm lens look",
+       "lighting": "warm flare across glass, soft fill",
+       "audio": "soft thud, gentle ambient rise",
+       "avoid": "text, logos, faces, brand names, hands with distorted fingers"
+      }
+     ]
+    }
+   }
+  ],
+  "warnings": []
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "The Inkey List",
+  "website": "theinkeylist.com",
+  "why": "Most often named as the closest rival: single-ingredient, low-price skincare.",
+  "kind": "direct",
+  "status": "verified",
+  "source": "https://theinkeylist.com/about"
+ },
+ {
+  "name": "Naturium",
+  "website": "naturium.com",
+  "why": "Clinical-strength actives at accessible prices; owned by e.l.f. Beauty.",
+  "kind": "direct",
+  "status": "verified",
+  "source": "https://naturium.com/pages/about-us"
+ },
+ {
+  "name": "CeraVe",
+  "website": "cerave.com",
+  "why": "Mass-market, dermatologist-led brand; barrier focus rather than single actives.",
+  "kind": "adjacent",
+  "status": "verified",
+  "source": "https://www.cerave.com/why-cerave/developed-with-dermatologists"
+ },
+ {
+  "name": "COSRX",
+  "website": "cosrx.com",
+  "why": "Affordable K-beauty actives sold in the same US retailers.",
+  "kind": "direct",
+  "status": "verified",
+  "source": "https://www.cosrx.com/pages/stores"
+ },
+ {
+  "name": "Paula's Choice",
+  "website": "paulaschoice.com",
+  "why": "Ingredient-transparent, research-led brand; higher price.",
+  "kind": "direct",
+  "status": "assumed",
+  "source": ""
+ },
+ {
+  "name": "Good Molecules",
+  "website": "goodmolecules.com",
+  "why": "Affordable science-backed serums sold at Target and Ulta.",
+  "kind": "direct",
+  "status": "assumed",
+  "source": ""
+ }
+]
