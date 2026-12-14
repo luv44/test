@@ -140,7 +140,7 @@ VIG = vignette()
 
 def product_frame(t):
     s, cy = cam(t)
-    f_light = 0.22 + 0.78 * ss((t - 4.9) / 1.6)           # the studio light comes up as the plate arrives
+    f_light = 0.25 + 0.75 * ss((t - 4.8) / 1.2)           # the studio light comes up as the plate arrives
     amb = plate(t, s, cy, f_light)
     # bottle geometry on screen
     hb = BOTTLE_H * s
@@ -151,8 +151,8 @@ def product_frame(t):
     X, Y = GX - bx, GY - by
     sh1 = np.exp(-((X / (0.70 * wb)) ** 2 + (Y / (0.030 * H * s)) ** 2) ** 1.15)
     sh2 = np.exp(-((X / (0.52 * wb)) ** 2 + ((Y - 2) / (0.008 * H * s)) ** 2) ** 1.4)
-    expo_rim = ss((t - 5.15) / 0.9)
-    expo_body = ss((t - 5.6) / 1.4)
+    expo_rim = ss((t - 5.0) / 0.7)
+    expo_body = ss((t - 5.2) / 1.0)
     vis = max(expo_rim, expo_body)
     amb = amb * (1 - (0.55 * sh1 + 0.40 * sh2) * vis)[..., None]
     img = np.asarray(Image.fromarray(np.clip(amb * 255, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
@@ -161,9 +161,9 @@ def product_frame(t):
         bh, bw = a.shape
         x0, y0 = int(round(bx - bw / 2)), int(round(by - bh))
         # reflection: the bottle mirrored in the floor, dimmer, softer, fading with distance
-        n = int(bh * 0.34)
+        n = int(bh * 0.30)
         rrgb, ra = rgb[::-1][:n], a[::-1][:n]
-        fade = (np.linspace(1, 0, n, dtype=np.float32) ** 1.6)[:, None]
+        fade = (np.linspace(1, 0, n, dtype=np.float32) ** 2.2)[:, None]
         soft = np.asarray(Image.fromarray(np.dstack([rrgb, ra]).astype(np.float32).clip(0, 1).__mul__(255).astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(3.2))).astype(np.float32) / 255
         mixd = np.linspace(0.15, 1.0, n, dtype=np.float32)[:, None, None]       # sharper near the base, softer farther away
         rr = (np.dstack([rrgb, ra]) * (1 - mixd) + soft * mixd)
@@ -316,6 +316,7 @@ def draw_cta(img, t, t_in=13.55, cy=1468):
     reg = img[y0:y0 + nh, x0:x0 + nw]
     xsn = np.linspace(0, 1, nw, dtype=np.float32)[None, :]
     shimmer = np.exp(-(((xsn - (-0.3 + 1.6 * ss((t - 14.1) / 0.9))) / 0.12) ** 2)) * 0.28 * (t > 14.1)
+    reg[:] = reg * (1 - 0.65 * pill[..., None] * p)      # dark glass behind the label so the floor reflection never shows through
     fill = pill * (0.10 + shimmer)
     reg[:] = reg * (1 - fill[..., None]) + fill[..., None] * 1.0
     a = np.clip(ring * 0.95 + label * 0.98, 0, 1) * p
@@ -336,7 +337,7 @@ TEXTS = [
     Text("Niacinamide.", "Regular", 50, 590, x=98, align="left", tracking=1.5, t_in=1.05, t_out=3.10, stagger=0.03),
     Text("1%", "Light", 190, 760, x=92, align="left", tracking=-3, t_in=1.70, t_out=3.10, stagger=0.06, fade=0.5, rise=26),
     Text("Zinc.", "Regular", 50, 876, x=98, align="left", tracking=1.5, t_in=2.05, t_out=3.10, stagger=0.04),
-    Text("NO MYSTERY.", "Medium", 40, 1290, tracking=15, t_in=3.45, t_out=4.75, stagger=0.045),
+    Text("NO MYSTERY.", "Medium", 40, 1490, tracking=15, t_in=3.45, t_out=4.75, stagger=0.045),
     Text("NIACINAMIDE 10% + ZINC 1%", "Medium", 34, 318, tracking=11, t_in=6.10, t_out=9.90, stagger=0.02, fade=0.55, rise=14),
     Text("CLINICAL FORMULATIONS", "Medium", 34, 300, tracking=11, t_in=10.25, t_out=99, stagger=0.028, fade=0.55, rise=14),
     Text("WITH INTEGRITY", "Medium", 34, 352, tracking=11, t_in=11.65, t_out=99, stagger=0.04, fade=0.55, rise=14),
