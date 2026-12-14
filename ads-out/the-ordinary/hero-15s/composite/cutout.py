@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""cutout.py: make a transparent PNG of the real product from YOUR photograph. Nothing is redrawn or generated.
+
+    python3 cutout.py --photo ref-front.jpg --out bottle-front.png
+    python3 cutout.py --photo ref-angled.jpg --out bottle-angled.png --tolerance 14
+    python3 cutout.py --photo ref-front.jpg --alpha mask.png --out bottle-front.png   # use a mask you made elsewhere
+
+Works when the photo has a plain, even white or light-grey background (the reference spec asks for that).
+It floods the background from the corners and keeps everything else. CLEAR GLASS is the hard case: glass shows the
+background through it, so an automatic cutout can leave a hollow or ragged bottle. If the result looks wrong, cut the
+photo out with a proper background remover (Photoshop, Affinity, Canva, remove.bg and similar), save a PNG with
+transparency, and pass it to composite.py directly (it needs no further step).
+The label, shape and cap come from your pixels. This script never changes them. Needs Python 3 with Pillow and numpy.
+"""
+import argparse, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--photo", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--alpha", help="optional mask (white = keep) made elsewhere")
+    ap.add_argument("--tolerance", type=int, default=18, help="background colour tolerance 0-60 (default 18)")
+    ap.add_argument("--feather", type=float, default=1.2, help="edge softening in pixels")
+    a = ap.parse_args()
+    img = Image.open(a.photo).convert("RGB")
+    w, h = img.size
+    if max(w, h) < 1500:
+        sys.exit(f"{a.photo} is {w}x{h}. Use the original photo (2000 px or more on the long edge).")
+    if a.alpha:
+        mask = Image.open(a.alpha).convert("L").resize(img.size)
+    else:
+        arr = np.asarray(img).astype(int)
+        corners = np.array([arr[:20, :20], arr[:20, -20:], arr[-20:, :20], arr[-20:, -20:]]).reshape(-1, 3)
+        bg = np.median(corners, axis=0)
+        spread = np.abs(corners - bg).max()
+        if spread > a.tolerance * 1.5:
+            sys.exit(f"The corners of the photo are not one even colour (spread {spread:.0f}). A plain background is needed for the automatic "
+                     "cutout. Re-take the photo on white, or cut it out in an editor and pass that PNG to composite.py.")
+        sentinel = (255, 0, 254)
+        work = img.copy()
+        for pt in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+            if work.getpixel(pt) != sentinel:
+                ImageDraw.floodfill(work, pt, sentinel, thresh=a.tolerance)
+        keep = (np.asarray(work).astype(int) != np.array(sentinel)).any(axis=2)
+        mask = Image.fromarray((keep * 255).astype("uint8"), "L")
+        mask = mask.filter(ImageFilter.MedianFilter(5))          # remove specks
+    if a.feather > 0:
+        mask = mask.filter(ImageFilter.GaussianBlur(a.feather))
+    out = img.convert("RGBA")
+    out.putalpha(mask)
+    bbox = mask.point(lambda v: 255 if v > 20 else 0).getbbox()
+    if not bbox:
+        sys.exit("Nothing was kept. Check the tolerance or supply --alpha.")
+    pad = 6
+    bbox = (max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(w, bbox[2] + pad), min(h, bbox[3] + pad))
+    out = out.crop(bbox)
+    kept = np.asarray(out.split()[3]).astype(float).mean() / 255
+    out.save(a.out)
+    print(f"Saved {a.out} ({out.width}x{out.height}). Opaque share of the box: {kept:.0%}.")
+    if kept < 0.55:
+        print("WARNING: much of the box is transparent. With a glass bottle that can mean the inside was cut away. "
+              "Open the PNG on a dark background and look closely; if it is hollow or ragged, use a proper background remover.")
+
+
+if __name__ == "__main__":
+    main()
