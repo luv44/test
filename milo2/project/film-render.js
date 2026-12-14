@@ -23,6 +23,7 @@ const save = (f, url) => fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'bas
   const [mode, ...a] = process.argv.slice(2); const port = 8200 + Math.floor(Math.random() * 700); const srv = serve(port);
   const { b, pg } = await open(port);
   if (mode === 'still') { fs.mkdirSync('stills', { recursive: true }); for (const t of a) save(path.join(root, 'stills', `t_${t}.jpg`), await pg.evaluate(t => window.renderFrame(t), +t)); }
+  if (mode === 'thumb') { save(path.join(root, 'thumb_raw.jpg'), await pg.evaluate('window.renderThumb(0)')); }
   if (mode === 'board') {
     fs.mkdirSync('board', { recursive: true }); const shots = await pg.evaluate('window.SHOTS');
     for (let i = 0; i < shots.length; i++) { const [t0, t1] = shots[i]; save(path.join(root, 'board', `shot_${String(i + 1).padStart(2, '0')}.jpg`), await pg.evaluate(t => window.renderFrame(t), (t0 + t1) / 2)); }
