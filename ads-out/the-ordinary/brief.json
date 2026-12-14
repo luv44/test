@@ -1,0 +1,86 @@
+{
+ "brand": "The Ordinary (test brand, not owned by the user)",
+ "site": "theordinary.com",
+ "country": "US",
+ "site_access": "blocked",
+ "fallback_used": true,
+ "facts": [
+  {
+   "field": "Parent / positioning",
+   "value": "A DECIEM brand built around science-led skincare that uses well-known active ingredients, with the products and prices described as open and honest.",
+   "status": "verified",
+   "source": "https://deciem.com/about-us.html",
+   "basis": ""
+  },
+  {
+   "field": "Tagline",
+   "value": "\"Clinical Formulations with Integrity\"",
+   "status": "verified",
+   "source": "https://deciem.com/about-us.html",
+   "basis": ""
+  },
+  {
+   "field": "Ingredient transparency",
+   "value": "Products state their ingredient percentages openly in the product name, for example Niacinamide 10% + Zinc 1%.",
+   "status": "verified",
+   "source": "https://www.ulta.com/p/niacinamide-10-zinc-1-pimprod2007111?sku=2551167",
+   "basis": ""
+  },
+  {
+   "field": "US price example",
+   "value": "Niacinamide 10% + Zinc 1% (1 fl oz / 30 mL) listed at $6.00 when checked on 2026-12-14. Promotions change.",
+   "status": "verified",
+   "source": "https://www.sephora.com/product/the-ordinary-deciem-niacinamide-10-zinc-1-P427417?skuId=2286367",
+   "basis": ""
+  },
+  {
+   "field": "Price band",
+   "value": "A lifestyle article describes the whole line as everything less than $15. May be dated.",
+   "status": "verified",
+   "source": "https://www.yahoo.com/lifestyle/serious-skin-care-line-where-195812855.html",
+   "basis": ""
+  },
+  {
+   "field": "US retail channels",
+   "value": "Sephora, Ulta, Target and Walmart list the brand in the US.",
+   "status": "verified",
+   "source": "https://www.ulta.com/brand/ordinary",
+   "basis": ""
+  },
+  {
+   "field": "Values (retailer listing)",
+   "value": "A Lyko retailer listing says the products are vegan, cruelty-free and made in the brand's own lab. The owner should confirm before any ad uses this.",
+   "status": "verified",
+   "source": "https://lyko.com/en/the-ordinary",
+   "basis": ""
+  },
+  {
+   "field": "Audience",
+   "value": "Adults who want to try individual active ingredients without paying luxury prices, from curious beginners to ingredient-aware enthusiasts.",
+   "status": "assumed",
+   "source": "",
+   "basis": "Inferred from the price band, the ingredient-in-the-name labelling and the category."
+  },
+  {
+   "field": "Product lines",
+   "value": "Single-ingredient serums, acids, retinoids, peptides and basics.",
+   "status": "assumed",
+   "source": "",
+   "basis": "Only the niacinamide serum was seen on a listing. The rest is category knowledge."
+  },
+  {
+   "field": "Tone",
+   "value": "Clinical, plain, minimal, a little dry-humoured.",
+   "status": "assumed",
+   "source": "",
+   "basis": "From the tagline and the plain product naming. The brand's own pages were not read."
+  },
+  {
+   "field": "Ad channels and spend",
+   "value": "Meta ad activity in the US, formats and spend are unknown.",
+   "status": "assumed",
+   "source": "",
+   "basis": "No ads have been imported yet."
+  }
+ ]
+}

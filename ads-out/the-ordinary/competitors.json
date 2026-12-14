@@ -1,0 +1,95 @@
+{
+ "country": "US",
+ "competitors": [
+  {
+   "name": "The Inkey List",
+   "website": "https://theinkeylist.com/",
+   "domain": "theinkeylist.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Most often named as the closest rival: single-ingredient, low-price skincare.",
+   "website_status": "verified",
+   "source": "https://theinkeylist.com/about",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=The+Inkey+List&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=The+Inkey+List&search_type=page&media_type=all"
+  },
+  {
+   "name": "Naturium",
+   "website": "https://naturium.com/",
+   "domain": "naturium.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Clinical-strength actives at accessible prices; owned by e.l.f. Beauty.",
+   "website_status": "verified",
+   "source": "https://naturium.com/pages/about-us",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Naturium&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Naturium&search_type=page&media_type=all"
+  },
+  {
+   "name": "CeraVe",
+   "website": "https://cerave.com/",
+   "domain": "cerave.com",
+   "facebook_page": "",
+   "kind": "adjacent",
+   "why": "Mass-market, dermatologist-led brand; barrier focus rather than single actives.",
+   "website_status": "verified",
+   "source": "https://www.cerave.com/why-cerave/developed-with-dermatologists",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=CeraVe&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=CeraVe&search_type=page&media_type=all"
+  },
+  {
+   "name": "COSRX",
+   "website": "https://cosrx.com/",
+   "domain": "cosrx.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Affordable K-beauty actives sold in the same US retailers.",
+   "website_status": "verified",
+   "source": "https://www.cosrx.com/pages/stores",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=COSRX&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=COSRX&search_type=page&media_type=all"
+  },
+  {
+   "name": "Paula's Choice",
+   "website": "https://paulaschoice.com/",
+   "domain": "paulaschoice.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Ingredient-transparent, research-led brand; higher price.",
+   "website_status": "assumed",
+   "source": "",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Paula%27s+Choice&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Paula%27s+Choice&search_type=page&media_type=all"
+  },
+  {
+   "name": "Good Molecules",
+   "website": "https://goodmolecules.com/",
+   "domain": "goodmolecules.com",
+   "facebook_page": "",
+   "kind": "direct",
+   "why": "Affordable science-backed serums sold at Target and Ulta.",
+   "website_status": "assumed",
+   "source": "",
+   "ad_library_brand_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Good+Molecules&search_type=keyword_unordered&media_type=all",
+   "ad_library_page_search": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Good+Molecules&search_type=page&media_type=all"
+  }
+ ],
+ "keywords": [
+  {
+   "keyword": "niacinamide serum",
+   "link": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=niacinamide+serum&search_type=keyword_unordered&media_type=all"
+  },
+  {
+   "keyword": "retinol serum",
+   "link": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=retinol+serum&search_type=keyword_unordered&media_type=all"
+  },
+  {
+   "keyword": "hyaluronic acid serum",
+   "link": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=hyaluronic+acid+serum&search_type=keyword_unordered&media_type=all"
+  },
+  {
+   "keyword": "vitamin c serum",
+   "link": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=vitamin+c+serum&search_type=keyword_unordered&media_type=all"
+  }
+ ]
+}
