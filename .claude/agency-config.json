@@ -1,0 +1,5 @@
+{
+  "_note": "Read by the agency skill (scripts/agency.py). Each task gets at most max_agents active agents plus one checker.",
+  "max_agents": 5,
+  "checker": "Reality Checker"
+}
