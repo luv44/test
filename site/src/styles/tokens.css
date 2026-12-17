@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Tokens. Re-skin a client by editing this file only (see docs/design-system.md)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Surface */
+  --ink: #0c0a08;          /* ground, never pure black */
+  --ink-2: #12100d;        /* alternate section ground */
+  --ink-3: #1a1713;        /* cards, controls */
+  --ink-a80: rgb(12 10 8 / 0.8);
+  --ink-a45: rgb(12 10 8 / 0.45);
+
+  /* Text */
+  --bone: #efe6d6;
+  --bone-muted: #afa89c;   /* 8.4:1 on ink */
+  --bone-faint: #948e84;   /* 6.1:1 on ink, for mono captions */
+
+  /* Accent: ember copper, the only hue */
+  --accent: #c9803f;       /* 6.25:1 on ink */
+  --accent-hover: #d99556;
+  --on-accent: #0c0a08;    /* 6.25:1 on accent */
+
+  /* Lines */
+  --line: rgb(239 230 214 / 0.12);        /* decorative hairline */
+  --line-strong: rgb(239 230 214 / 0.42); /* control borders, >= 3:1 */
+
+  /* Status */
+  --error: #ff9d8a;
+  --success: #8fc9a0;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --fs-hero: clamp(3.25rem, 1.2rem + 8vw, 7.5rem);   /* up to 120px */
+  --fs-h2: clamp(2.25rem, 1.2rem + 4.4vw, 4.75rem);
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --fs-h4: 0.75rem;
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.7vw, 1.625rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+  --track-label: 0.16em;
+  --track-display: -0.03em;
+  --lh-display: 0.95;
+  --lh-body: 1.65;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 9rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(5rem, 10vw, 10rem);
+  --wrap: 78rem;
+  --wrap-narrow: 46rem;
+
+  /* Radius */
+  --r-card: 24px;
+  --r-card-sm: 20px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 200ms;
+  --t-med: 600ms;
+  --t-slow: 800ms;
+
+  /* Layers */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-progress: 60;
+  --z-lightbox: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+
+  /* Layout metrics */
+  --header-h: 4.5rem;
+
+  /* Scroll vars written by JS (0..1) */
+  --scroll: 0;
+  --hero-p: 0;
+  --dish-p: 0;
+  --interior-p: 0;
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 4rem; }
+}

@@ -1,0 +1,24 @@
+{
+ "max": 3,
+ "round": 3,
+ "status": "unresolved",
+ "history": [
+  {
+   "round": 1,
+   "combined_version": 2
+  },
+  {
+   "round": 2,
+   "combined_version": 3
+  },
+  {
+   "round": 3,
+   "combined_version": 4
+  }
+ ],
+ "unresolved": [
+  "Deferred software-render state shows no poster (hero black); docs overstated poster-first claim (Designer/3D/Frontend)",
+  "Stale lines and hashes in docs/seo-performance.md (SEO)",
+  "test-results.md predates final build (coordinator rerun)"
+ ]
+}

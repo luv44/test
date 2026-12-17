@@ -1,0 +1,33 @@
+{
+  "name": "halden-and-rye-cinematic-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: cinematic 3D restaurant website for the fictional restaurant Halden & Rye.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "SITE_MODE=demo vite build",
+    "build:production": "SITE_MODE=production vite build",
+    "build:prod": "SITE_MODE=production vite build --outDir dist-prod --emptyOutDir",
+    "images": "node scripts/optimize-images.mjs",
+    "report": "node scripts/build-report.mjs dist",
+    "lighthouse": "node scripts/lighthouse.mjs --build --runs=3",
+    "zip": "node scripts/package-zip.mjs",
+    "capture": "node scripts/capture.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.31",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  }
+}

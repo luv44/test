@@ -1,0 +1,10 @@
+{
+ "version": 4,
+ "parts": {
+  "01-ui-designer.md": "ba6707876f4fe12cf34aa693418ef032ad6b93806c55c8efc352755ee4e172b6",
+  "02-frontend-developer.md": "f68701dc0cc65892d0bcd4f874c2be448b8431be52ae4ea6f06dd755d83f6638",
+  "03-senior-developer-3d.md": "2571a3931afe9c15c7e4acebcf1581100674b74f5b44a2b03e00edca98354765",
+  "04-seo-specialist.md": "dbf4f0ab47f1ddb121ba6a3590566048e6845f2218f391eadec261e5390cc990",
+  "05-test-automation-engineer.md": "08f587d9054e7061a1738eda7e480a2d64e5a1220ea97533eefaa282fa391b08"
+ }
+}

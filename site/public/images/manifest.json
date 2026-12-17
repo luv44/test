@@ -1,0 +1,574 @@
+{
+  "widths": [
+    480,
+    800,
+    1200,
+    1600
+  ],
+  "quality": {
+    "avif": 58,
+    "webp": 74
+  },
+  "images": [
+    {
+      "name": "bar",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 8992,
+      "file": "bar-480.avif"
+    },
+    {
+      "name": "bar",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 8732,
+      "file": "bar-480.webp"
+    },
+    {
+      "name": "bar",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 17938,
+      "file": "bar-800.avif"
+    },
+    {
+      "name": "bar",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 18192,
+      "file": "bar-800.webp"
+    },
+    {
+      "name": "bar",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 30091,
+      "file": "bar-1200.avif"
+    },
+    {
+      "name": "bar",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 32338,
+      "file": "bar-1200.webp"
+    },
+    {
+      "name": "bar",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 45541,
+      "file": "bar-1600.avif"
+    },
+    {
+      "name": "bar",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 50208,
+      "file": "bar-1600.webp"
+    },
+    {
+      "name": "dining",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 7805,
+      "file": "dining-480.avif"
+    },
+    {
+      "name": "dining",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 7094,
+      "file": "dining-480.webp"
+    },
+    {
+      "name": "dining",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 16262,
+      "file": "dining-800.avif"
+    },
+    {
+      "name": "dining",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 15490,
+      "file": "dining-800.webp"
+    },
+    {
+      "name": "dining",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 28517,
+      "file": "dining-1200.avif"
+    },
+    {
+      "name": "dining",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 28072,
+      "file": "dining-1200.webp"
+    },
+    {
+      "name": "dining",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 43119,
+      "file": "dining-1600.avif"
+    },
+    {
+      "name": "dining",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 43230,
+      "file": "dining-1600.webp"
+    },
+    {
+      "name": "hearth",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 9775,
+      "file": "hearth-480.avif"
+    },
+    {
+      "name": "hearth",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 8384,
+      "file": "hearth-480.webp"
+    },
+    {
+      "name": "hearth",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 21505,
+      "file": "hearth-800.avif"
+    },
+    {
+      "name": "hearth",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 19260,
+      "file": "hearth-800.webp"
+    },
+    {
+      "name": "hearth",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 35112,
+      "file": "hearth-1200.avif"
+    },
+    {
+      "name": "hearth",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 33178,
+      "file": "hearth-1200.webp"
+    },
+    {
+      "name": "hearth",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 48769,
+      "file": "hearth-1600.avif"
+    },
+    {
+      "name": "hearth",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 49598,
+      "file": "hearth-1600.webp"
+    },
+    {
+      "name": "hero-m",
+      "format": "avif",
+      "width": 480,
+      "height": 720,
+      "bytes": 7007,
+      "file": "hero-m-480.avif"
+    },
+    {
+      "name": "hero-m",
+      "format": "webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 7504,
+      "file": "hero-m-480.webp"
+    },
+    {
+      "name": "hero-m",
+      "format": "avif",
+      "width": 800,
+      "height": 1200,
+      "bytes": 12949,
+      "file": "hero-m-800.avif"
+    },
+    {
+      "name": "hero-m",
+      "format": "webp",
+      "width": 800,
+      "height": 1200,
+      "bytes": 14898,
+      "file": "hero-m-800.webp"
+    },
+    {
+      "name": "hero-m",
+      "format": "avif",
+      "width": 1200,
+      "height": 1800,
+      "bytes": 21035,
+      "file": "hero-m-1200.avif"
+    },
+    {
+      "name": "hero-m",
+      "format": "webp",
+      "width": 1200,
+      "height": 1800,
+      "bytes": 25456,
+      "file": "hero-m-1200.webp"
+    },
+    {
+      "name": "hero",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 4496,
+      "file": "hero-480.avif"
+    },
+    {
+      "name": "hero",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 4034,
+      "file": "hero-480.webp"
+    },
+    {
+      "name": "hero",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 8317,
+      "file": "hero-800.avif"
+    },
+    {
+      "name": "hero",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 8116,
+      "file": "hero-800.webp"
+    },
+    {
+      "name": "hero",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 13330,
+      "file": "hero-1200.avif"
+    },
+    {
+      "name": "hero",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 13888,
+      "file": "hero-1200.webp"
+    },
+    {
+      "name": "hero",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 18918,
+      "file": "hero-1600.avif"
+    },
+    {
+      "name": "hero",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 20512,
+      "file": "hero-1600.webp"
+    },
+    {
+      "name": "ribeye",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 5783,
+      "file": "ribeye-480.avif"
+    },
+    {
+      "name": "ribeye",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 5094,
+      "file": "ribeye-480.webp"
+    },
+    {
+      "name": "ribeye",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 10159,
+      "file": "ribeye-800.avif"
+    },
+    {
+      "name": "ribeye",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 10120,
+      "file": "ribeye-800.webp"
+    },
+    {
+      "name": "ribeye",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 16245,
+      "file": "ribeye-1200.avif"
+    },
+    {
+      "name": "ribeye",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 17058,
+      "file": "ribeye-1200.webp"
+    },
+    {
+      "name": "ribeye",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 23163,
+      "file": "ribeye-1600.avif"
+    },
+    {
+      "name": "ribeye",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 25574,
+      "file": "ribeye-1600.webp"
+    },
+    {
+      "name": "scallops",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 5471,
+      "file": "scallops-480.avif"
+    },
+    {
+      "name": "scallops",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 4730,
+      "file": "scallops-480.webp"
+    },
+    {
+      "name": "scallops",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 9526,
+      "file": "scallops-800.avif"
+    },
+    {
+      "name": "scallops",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 8980,
+      "file": "scallops-800.webp"
+    },
+    {
+      "name": "scallops",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 14978,
+      "file": "scallops-1200.avif"
+    },
+    {
+      "name": "scallops",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 14678,
+      "file": "scallops-1200.webp"
+    },
+    {
+      "name": "scallops",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 21516,
+      "file": "scallops-1600.avif"
+    },
+    {
+      "name": "scallops",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 22156,
+      "file": "scallops-1600.webp"
+    },
+    {
+      "name": "table",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 9986,
+      "file": "table-480.avif"
+    },
+    {
+      "name": "table",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 8936,
+      "file": "table-480.webp"
+    },
+    {
+      "name": "table",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 19973,
+      "file": "table-800.avif"
+    },
+    {
+      "name": "table",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 19220,
+      "file": "table-800.webp"
+    },
+    {
+      "name": "table",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 32895,
+      "file": "table-1200.avif"
+    },
+    {
+      "name": "table",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 32320,
+      "file": "table-1200.webp"
+    },
+    {
+      "name": "table",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 45505,
+      "file": "table-1600.avif"
+    },
+    {
+      "name": "table",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 47250,
+      "file": "table-1600.webp"
+    },
+    {
+      "name": "tart",
+      "format": "avif",
+      "width": 480,
+      "height": 300,
+      "bytes": 5624,
+      "file": "tart-480.avif"
+    },
+    {
+      "name": "tart",
+      "format": "webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 5580,
+      "file": "tart-480.webp"
+    },
+    {
+      "name": "tart",
+      "format": "avif",
+      "width": 800,
+      "height": 500,
+      "bytes": 10486,
+      "file": "tart-800.avif"
+    },
+    {
+      "name": "tart",
+      "format": "webp",
+      "width": 800,
+      "height": 500,
+      "bytes": 11022,
+      "file": "tart-800.webp"
+    },
+    {
+      "name": "tart",
+      "format": "avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 17648,
+      "file": "tart-1200.avif"
+    },
+    {
+      "name": "tart",
+      "format": "webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 19034,
+      "file": "tart-1200.webp"
+    },
+    {
+      "name": "tart",
+      "format": "avif",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 26386,
+      "file": "tart-1600.avif"
+    },
+    {
+      "name": "tart",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 28520,
+      "file": "tart-1600.webp"
+    }
+  ]
+}
