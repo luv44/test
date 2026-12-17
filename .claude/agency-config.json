@@ -1,5 +1,6 @@
 {
-  "_note": "Read by the agency skill (scripts/agency.py). Each task gets at most max_agents active agents plus one checker.",
+  "_note": "Read by the agency skill (scripts/agency.py). Each task gets at most max_agents specialists plus one checker, and at most max_review_rounds (never more than 3) review-and-correction rounds.",
   "max_agents": 5,
-  "checker": "Reality Checker"
+  "checker": "Reality Checker",
+  "max_review_rounds": 3
 }

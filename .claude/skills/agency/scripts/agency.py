@@ -46,6 +46,7 @@ MANIFEST = "installed.json"
 SETTINGS = "settings.json"
 SIZES = {"basic": 5, "full": 12}
 MAX_SIZE = 20
+MAX_REVIEW_ROUNDS = 3
 # Claude Code shows a note at startup when all agent descriptions together pass this many tokens
 # (https://code.claude.com/docs/en/sub-agents). About four characters make a token.
 DESC_TOKEN_NOTE = 15000
@@ -149,7 +150,8 @@ def project_agents_dir(start: Path | None = None) -> Path | None:
 
 
 def project_config(dest: Path) -> dict:
-    """Optional .claude/agency-config.json beside the project agents: {"max_agents": 5, "checker": "testing-reality-checker"}."""
+    """Optional .claude/agency-config.json beside the project agents:
+    {"max_agents": 5, "checker": "Reality Checker", "max_review_rounds": 3}."""
     try:
         return json.loads((dest.parent / "agency-config.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -182,6 +184,28 @@ def scan_agents(dest: Path) -> list[dict]:
         out.append({"file": p.name, "stem": p.name[:-3], "name": fields.get("name", ""),
                     "division": rel[0] if len(rel) > 1 else "", "description": fields.get("description", "")})
     return out
+
+
+def resolve_checker(agents: list[dict], dest: Path | None = None) -> dict | None:
+    """The checker agent. In a project, .claude/agency-config.json {"checker": ...} names it, by agent name
+    ("Reality Checker") or file name ("testing-reality-checker"). A configured checker that is not among the
+    available agents is an error, never a silent fallback. Without a setting, the library's Reality Checker."""
+    shown = str(project_config(dest).get("checker") or "").strip() if dest else ""
+    want = shown.lower()
+    if not want:
+        return next((a for a in agents if a["stem"] == CHECKER[0]), None)
+    for a in agents:
+        if want in (a["stem"].lower(), a["name"].lower()):
+            return a
+    raise Plain(f'The checker set in agency-config.json ("{shown}") is not one of the available agents, so I stopped '
+                "instead of using a different one. Fix the name there, or remove the setting to use the Reality Checker.")
+
+
+def review_limit(dest: Path | None = None) -> int:
+    """Review-and-correction rounds allowed per job: the project setting, never more than 3."""
+    cfg = project_config(dest) if dest else {}
+    n = cfg.get("max_review_rounds", MAX_REVIEW_ROUNDS)
+    return max(1, min(int(n), MAX_REVIEW_ROUNDS)) if isinstance(n, int) else MAX_REVIEW_ROUNDS
 
 
 def backup_dir(dest: Path) -> Path:
@@ -356,9 +380,13 @@ def cmd_check(args) -> int:
         print(f"Agents folder (project, persistent): {dest}")
         print(f"The Agency: {len(agents)} agents available from the project")
         print(f"Team size per job: {cfg.get('max_agents', SIZES['basic'])} plus one checker (project setting)")
+        chk = resolve_checker(agents, dest)
+        print(f"Checker: {chk['name']}" if chk else "Checker: not found among the agents")
+        print(f"Review rounds per job: up to {review_limit(dest)}")
         tokens = desc_tokens(dest)
         say({"ok": True, "dest": str(dest), "project": True, "installed": len(agents), "others": 0,
-             "tier": "project", "size": cfg.get("max_agents", SIZES["basic"]), "bash": bool(shutil.which("bash")),
+             "tier": "project", "size": cfg.get("max_agents", SIZES["basic"]), "checker": chk["name"] if chk else None,
+             "review_rounds": review_limit(dest), "bash": bool(shutil.which("bash")),
              "desc_tokens": tokens, "setup_file": (STATE / "setup.md").is_file(), "installed_at": None, "divisions": None})
         return 0
     man = load_json(STATE / MANIFEST, {})
@@ -528,19 +556,21 @@ def cmd_team(args) -> int:
         if isinstance(cap, int) and cap >= 1:
             size = min(size, cap)
     by_stem = {a["stem"]: a for a in agents}
+    checker = resolve_checker(agents, dest if is_project else None)
+    checker_stem = checker["stem"] if checker else CHECKER[0]
     kind = job_kind(args.job)
     team, used = [], set()
     for stem, why in JOBS.get(kind, []):
         if len(team) >= size:
             break
-        if stem in by_stem:
+        if stem in by_stem and stem != checker_stem:
             team.append({**by_stem[stem], "why": why})
             used.add(stem)
     if len(team) < size:  # fill from the job's own words, business divisions first
         words = [w for w in re.findall(r"[a-z0-9]+", args.job.lower()) if w not in STOP and len(w) > 2]
         scored = []
         for a in agents:
-            if a["stem"] in used or a["stem"] == CHECKER[0]:
+            if a["stem"] in used or a["stem"] == checker_stem:
                 continue
             name, desc = a["name"].lower(), a["description"].lower()
             hits = sum(3 * (w in name) + desc.count(w) for w in words)
@@ -549,7 +579,6 @@ def cmd_team(args) -> int:
         for _, _, a in sorted(scored, key=lambda t: (-t[0], t[1]))[: size - len(team)]:
             team.append({**a, "why": "matches the words of the job"})
             used.add(a["stem"])
-    checker = by_stem.get(CHECKER[0])
     print(f"Job: {args.job} ({kind}). Team of {len(team)}:")
     for i, a in enumerate(team, 1):
         print(f"  {i}. {a['name']} ({a['division']}): {a['why']}")
@@ -787,6 +816,12 @@ def board_html(job: dict) -> str:
         if fixes:
             out.append("<ul>" + "".join(f"<li>{e(f)}</li>" for f in fixes) + "</ul>")
         out.append("</div>")
+    rd = job.get("_rounds")
+    if isinstance(rd, dict):
+        out.append(f"<h2>Review Status</h2><div class=\"check\"><p>{e(rd.get('status'))}: {e(rd.get('round'))} of {e(rd.get('max'))} review rounds used.</p>")
+        if rd.get("unresolved"):
+            out.append("<p>Still unresolved, not claimed as done:</p><ul>" + "".join(f"<li>{e(u)}</li>" for u in rd["unresolved"]) + "</ul>")
+        out.append("</div>")
     out.append("<footer>")
     nums = [n for n in job.get("numbers_used", []) if text_of(n).strip()]
     out.append(f"<p>Your numbers: {e('; '.join(nums))}</p>" if nums else "<p>Your numbers: none connected, so every figure is an estimate.</p>")
@@ -829,6 +864,11 @@ def board_md(job: dict) -> str:
     if isinstance(chk, dict) and chk.get("verdict"):
         out += [f"## Checked By {t(chk.get('agent') or 'The Checker')}", "", t(chk.get("verdict")), ""]
         out += [f"- {t(f)}" for f in chk.get("fixes", []) if t(f).strip()] + [""]
+    rd = job.get("_rounds")
+    if isinstance(rd, dict):
+        out += ["## Review Status", "", f"{t(rd.get('status'))}: {t(rd.get('round'))} of {t(rd.get('max'))} review rounds used.", ""]
+        if rd.get("unresolved"):
+            out += ["Still unresolved, not claimed as done:"] + [f"- {t(u)}" for u in rd["unresolved"]] + [""]
     srcs = [s for s in job.get("sources", []) if isinstance(s, dict)]
     if srcs:
         out += ["## Read For This Plan", ""] + [f"- {t(s.get('title'))}: {t(s.get('url'))}" for s in srcs] + [""]
@@ -836,9 +876,94 @@ def board_md(job: dict) -> str:
     return "\n".join(out)
 
 
+ROUNDS = "rounds.json"
+COMBINED_MD, COMBINED_JSON = "combined.md", "combined.json"
+
+
+def part_hashes(folder: Path) -> dict:
+    return {p.name: sha(p.read_bytes()) for p in sorted((folder / "parts").glob("*.md"))}
+
+
+def cmd_combine(args) -> int:
+    """Write combined.md: every part, in order, as one versioned file. Reviewers read this, never old summaries."""
+    folder = Path(args.folder).expanduser()
+    hashes = part_hashes(folder)
+    if not hashes:
+        raise Plain(f"There are no parts in {folder / 'parts'} yet. Save each specialist's part there first.")
+    dest = project_agents_dir()
+    limit = project_config(dest).get("max_agents", MAX_SIZE) if dest else MAX_SIZE
+    if len(hashes) > limit:
+        raise Plain(f"There are {len(hashes)} parts but this project allows {limit} specialists per job. "
+                    "Keep checker reports in a reviews folder, not in parts, and drop extra parts.")
+    version = int(load_json(folder / COMBINED_JSON, {}).get("version", 0)) + 1
+    body = [f"# Combined results, version {version}", "",
+            "This is the latest combined text of every part. Review this file, not earlier summaries.", ""]
+    for name in hashes:
+        body += [f"## {name}", "", (folder / "parts" / name).read_text(encoding="utf-8").strip(), ""]
+    (folder / COMBINED_MD).write_text("\n".join(body), encoding="utf-8", newline="\n")
+    save_json(folder / COMBINED_JSON, {"version": version, "parts": hashes})
+    print(f"Combined version {version}: {len(hashes)} parts in {(folder / COMBINED_MD).resolve()}")
+    say({"ok": True, "version": version, "parts": len(hashes), "file": str((folder / COMBINED_MD).resolve())})
+    return 0
+
+
+def cmd_rounds(args) -> int:
+    """Keeps count of review-and-correction rounds, at most three, and refuses to call an open problem solved."""
+    folder = Path(args.folder).expanduser()
+    limit = review_limit(project_agents_dir())
+    st = load_json(folder / ROUNDS, {"max": limit, "round": 0, "status": "open", "history": [], "unresolved": []})
+    st["max"] = limit
+    comb = load_json(folder / COMBINED_JSON, {})
+    fresh = bool(comb) and comb.get("parts") == part_hashes(folder)
+
+    def finish(msg: str) -> int:
+        save_json(folder / ROUNDS, st)
+        print(msg)
+        say({"ok": True, "status": st["status"], "round": st["round"], "max": st["max"], "unresolved": st["unresolved"]})
+        return 0
+
+    if args.action == "status":
+        return finish(f"Status {st['status']}: {st['round']} of {st['max']} review rounds used."
+                      + (f" Unresolved: {'; '.join(st['unresolved'])}" if st["unresolved"] else ""))
+    if args.action == "start":
+        if st["status"] in ("passed", "unresolved"):
+            raise Plain(f"This job is already closed as {st['status']}. Start a new job folder for a new run.")
+        if st["round"] >= st["max"]:
+            raise Plain(f"The limit of {st['max']} review rounds is used up. Close the job and report what is unresolved.")
+        if not comb:
+            raise Plain("Run combine first, so the checker reviews the latest combined results.")
+        if not fresh:
+            raise Plain("A part changed since the last combine, so the checker would read old text. Run combine again, then start.")
+        st["round"] += 1
+        st["history"].append({"round": st["round"], "combined_version": comb["version"]})
+        return finish(f"Round {st['round']} of {st['max']} started on combined version {comb['version']}.")
+    # close
+    if st["round"] < 1:
+        raise Plain("No review round has started. Run start first.")
+    if st["status"] in ("passed", "unresolved"):
+        raise Plain(f"This job is already closed as {st['status']}.")
+    items = [i.strip() for i in (args.unresolved or []) if i.strip()]
+    if args.verdict == "pass":
+        if items:
+            raise Plain("You listed unresolved items and also said pass. A pass means nothing is left open.")
+        if not fresh or comb.get("version") != st["history"][-1]["combined_version"]:
+            raise Plain("The parts changed after this round began, so the pass would not cover the latest text. Combine and review again.")
+        st["status"], st["unresolved"] = "passed", []
+        return finish(f"Passed in round {st['round']} of {st['max']}, on combined version {comb['version']}.")
+    if not items:
+        raise Plain("Name what is still open with --unresolved, or the checker's findings cannot be tracked.")
+    st["unresolved"] = items
+    if st["round"] >= st["max"]:
+        st["status"] = "unresolved"
+        return finish(f"Round limit reached with {len(items)} unresolved. Report them; do not call this done.")
+    st["status"] = "open"
+    return finish(f"Round {st['round']} done, {st['max'] - st['round']} left. Send each finding to its owner, then combine again.")
+
+
 def cmd_board(args) -> int:
     folder = Path(args.folder).expanduser()
     job = load_job(folder)
+    job["_rounds"] = load_json(folder / ROUNDS, None)
     (folder / "plan.html").write_text(board_html(job), encoding="utf-8", newline="\n")
     (folder / "plan.md").write_text(board_md(job), encoding="utf-8", newline="\n")
     print(f"Plan page: {(folder / 'plan.html').resolve()}")
@@ -899,10 +1024,17 @@ def main() -> int:
     p.add_argument("--file", required=True)
     p.add_argument("--out", required=True)
     sub.add_parser("board").add_argument("folder")
+    sub.add_parser("combine").add_argument("folder")
+    p = sub.add_parser("rounds")
+    p.add_argument("action", choices=["status", "start", "close"])
+    p.add_argument("folder")
+    p.add_argument("--verdict", choices=["pass", "needs-work"])
+    p.add_argument("--unresolved", action="append")
     args = ap.parse_args()
     try:
         return {"check": cmd_check, "install": cmd_install, "roster": cmd_roster, "tier": cmd_tier, "team": cmd_team,
-                "numbers": cmd_numbers, "board": cmd_board, "remove": cmd_remove}[args.cmd](args)
+                "numbers": cmd_numbers, "board": cmd_board, "remove": cmd_remove,
+                "combine": cmd_combine, "rounds": cmd_rounds}[args.cmd](args)
     except Plain as e:
         print(str(e))
         say({"ok": False, "error": str(e)})

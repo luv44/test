@@ -111,9 +111,17 @@ Research and write only. Do not run commands, edit files, send, post, publish or
 
 Save each reply as `parts/<two-digit order>-<agent file name>` with Write as it comes back. If one fails or comes back empty, start it once more on its own; if it fails again, say so and carry on without it.
 
-**5. Round two: they read each other's work.** Send each agent, again all at once, its own part plus the summary paragraph of every other part, and ask: "Here is what the rest of the team made. Change your part where it should fit theirs, and say in one line what you changed and why." Save the new version over the old one, and keep that one line.
+**5. Round two: they read the latest combined results.** Run `<python> -I <scripts>/agency.py combine "<the job folder>"`. It writes `combined.md`, one versioned file with every part in it. Send each agent, again all at once, only the path of `combined.md` and its version number, never old summaries or text you retyped, and ask: "Read combined.md version N. Change your part where it should fit the others, and say in one line what you changed and why." Save each new version over its file in `parts/` (parts only, at most five; the checker's reports go in `reviews/`). Keep the one-line changes.
 
-**6. The check.** Send the checker every part and the brief, and ask for a verdict in two lines and the fixes that matter, each naming whose part it is. Send each fix to that agent once, save the change, and note anything left open.
+**6. Resolve conflicts, then the controlled check.** The limit is **three review rounds in all**, counted by the script, and the checker is the one named in `.claude/agency-config.json` (`check` shows it). Repeat until it passes or the rounds run out:
+
+1. **Combine and start.** `combine`, then `<python> -I <scripts>/agency.py rounds start "<the job folder>"`. It refuses if a part changed since the last combine, so the checker never reads old text.
+2. **Conflicts first.** Before the checker sees it, list every place two parts disagree (a budget line, a number, a definition, a date) in `decisions.md`: the conflict, the one answer chosen, and whose part it changes. Decide only what the parts and the owner's brief support. A conflict that needs the owner's money, facts or yes is not decided by you: write it down as open.
+3. **The checker.** Send the checker `combined.md` (version N) and `decisions.md`. Ask for a verdict in two lines and the fixes that matter, each naming whose part it is. Save the reply as `reviews/round-N.md`.
+4. **Close the round.** If nothing is open, `rounds close "<the job folder>" --verdict pass`. Otherwise `rounds close "<the job folder>" --verdict needs-work --unresolved "<finding>"`, once per open finding.
+5. **Correct.** Send each finding only to the specialist whose part it names, with the checker's words and the decision from `decisions.md`, and ask for a corrected part. Save it over that part. Then go back to 1 for the next round.
+
+On a pass, say so. When the third round closes with findings still open, the job is closed as `unresolved`: do not run a fourth round and do not call it done. Put the open findings in `job.json` under `approvals` (what the owner must decide) and tell the owner in plain words what is still open. The plan page shows the review status either way.
 
 **7. The plan page.** Write `job.json` in the job folder in the layout below, then run:
 
@@ -121,7 +129,7 @@ Save each reply as `parts/<two-digit order>-<agent file name>` with Write as it 
 <python> -I <scripts>/agency.py board "<the job folder>"
 ```
 
-It writes `plan.html` and `plan.md`. Open the page for them: `start "" "<plan.html>"` on Windows, `open "<plan.html>"` on a Mac. Then say in chat, in at most five lines: the goal, the three moves that matter most this week, and what needs their yes.
+It writes `plan.html` and `plan.md`, including the review status and anything still unresolved. Open the page for them: `start "" "<plan.html>"` on Windows, `open "<plan.html>"` on a Mac. Then say in chat, in at most five lines: the goal, the three moves that matter most this week, and what needs their yes.
 
 ```json
 {"business": {"name": "", "website": "", "one_line": ""},
@@ -132,7 +140,7 @@ It writes `plan.html` and `plan.md`. Open the page for them: `start "" "<plan.ht
  "parts": [{"agent": "<agent name>", "division": "", "title": "", "summary": "", "deliverables": [""],
             "changed_after_review": "", "file": "parts/01-<file>.md"}],
  "approvals": [{"what": "", "who": "<agent name>", "cost": "$0"}],
- "checker": {"agent": "Reality Checker", "verdict": "", "fixes": [""]},
+ "checker": {"agent": "<the checker's name>", "verdict": "", "fixes": [""]},
  "sources": [{"title": "", "url": "https://"}]}
 ```
 
