@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en-US" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Halden &amp; Rye — Wood-Fire American Table (Demo)</title>
+  <meta name="description" content="Halden &amp; Rye is a fictional demo restaurant: a wood-fire American table. A cinematic 3D website concept." />
+  <meta name="robots" content="noindex, nofollow" />
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loader (custom, tied to real progress) -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <svg class="loader__mark" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+        <path class="loader__flame" d="M32 6c3 9 14 15 14 29a14 14 0 0 1-28 0c0-7 4-10 6-15 2 4 4 5 6 5-2-6-1-12 2-19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+      <p class="loader__name">Halden <em>&amp;</em> Rye</p>
+      <p class="loader__count" aria-hidden="true"><span id="loader-pct">0</span>%</p>
+      <p class="sr-only" id="loader-status">Loading the experience</p>
+    </div>
+  </div>
+  <div class="curtain" id="curtain" aria-hidden="true"></div>
+
+  <!-- Persistent WebGL stage + non-WebGL fallback -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="scene-fallback" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="Halden &amp; Rye — back to top">Halden <em>&amp;</em> Rye</a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="#story" data-nav>Story</a></li>
+        <li><a href="#signature" data-nav>Signature</a></li>
+        <li><a href="#menu" data-nav>Menu</a></li>
+        <li><a href="#interior" data-nav>Room</a></li>
+        <li><a href="#chef" data-nav>Chef</a></li>
+        <li><a href="#gallery" data-nav>Gallery</a></li>
+        <li><a href="#visit" data-nav>Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small header-cta" href="#reserve" data-nav>Reserve</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__label sr-only">Menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <main id="main">
+    <!-- 1 · HERO -->
+    <section class="hero" id="top" data-stage="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="eyebrow reveal">Modern American · Wood-fire · Est. fictional 2019</p>
+        <h1 class="hero__title" id="hero-title"><span class="line"><span class="line__in">Fire, salt</span></span> <span class="line"><span class="line__in">&amp; <em>patience</em>.</span></span></h1>
+        <p class="hero__lede reveal">A twelve-seat counter and a forty-seat room, built around one oak-fired hearth. Dinner, Tuesday through Sunday.</p>
+        <div class="hero__actions reveal">
+          <a class="btn" href="#reserve" data-nav>Reserve a table</a>
+          <a class="btn btn--ghost" href="#signature" data-nav>See the signature dishes</a>
+        </div>
+      </div>
+      <div class="hero__meta" aria-hidden="true">
+        <span class="mono hint-3d" id="hero-hint">Drag the plate · scroll to enter</span>
+        <span class="scroll-cue"></span>
+      </div>
+      <p class="demo-flag mono">Fictional demo restaurant — all content is placeholder</p>
+    </section>
+
+    <!-- 2 · ABOUT / STORY -->
+    <section class="story" id="story" data-stage="story" aria-labelledby="story-title">
+      <div class="wrap story__grid">
+        <div class="story__head">
+          <p class="eyebrow reveal">About Halden &amp; Rye</p>
+          <h2 class="h2 reveal" id="story-title">One hearth. <em>Everything</em> passes through it.</h2>
+        </div>
+        <div class="story__body">
+          <p class="lead reveal">We cook the way American kitchens did before gas: over seasoned oak and apple wood, on a hearth we built by hand and tend from first light.</p>
+          <p class="reveal">The menu is short and moves with the farms we buy from. Beef is dry-aged in-house for forty-five days. Fish arrives whole. Bread is baked in the coals each afternoon.</p>
+          <ul class="facts" aria-label="Restaurant facts (fictional demo data)">
+            <li class="reveal"><span class="facts__n">45</span><span class="facts__l">day dry-age on every steak</span></li>
+            <li class="reveal"><span class="facts__n">1</span><span class="facts__l">oak-fired hearth, no gas line</span></li>
+            <li class="reveal"><span class="facts__n">52</span><span class="facts__l">seats, counter &amp; room</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · SIGNATURE DISHES (3D showcase, scroll-driven) -->
+    <section class="signature" id="signature" data-stage="dishes" aria-labelledby="sig-title">
+      <div class="signature__pin">
+        <div class="wrap signature__layout">
+          <header class="signature__head">
+            <p class="eyebrow">Signature dishes</p>
+            <h2 class="h2" id="sig-title">Three plates we <em>never</em> take off.</h2>
+          </header>
+          <div class="signature__copy">
+            <div class="dish-tabs" role="tablist" aria-label="Signature dishes">
+              <button class="dish-tab" role="tab" id="dish-tab-0" aria-selected="true" aria-controls="dish-0" data-dish-tab="0"><span class="mono">01</span> Ribeye</button>
+              <button class="dish-tab" role="tab" id="dish-tab-1" aria-selected="false" aria-controls="dish-1" data-dish-tab="1" tabindex="-1"><span class="mono">02</span> Scallops</button>
+              <button class="dish-tab" role="tab" id="dish-tab-2" aria-selected="false" aria-controls="dish-2" data-dish-tab="2" tabindex="-1"><span class="mono">03</span> Apple tart</button>
+            </div>
+            <div class="dish" id="dish-0" role="tabpanel" aria-labelledby="dish-tab-0" data-dish="0">
+              <h3 class="h3">Forty-five-day <em>ribeye</em></h3>
+              <p>Dry-aged in-house, seared over oak embers, finished with rosemary butter and flaked sea salt. Cut for two to share.</p>
+              <p class="dish__meta"><span class="price">$84</span><span class="tag" title="Gluten-free">GF</span><span class="mono">Serves 2</span></p>
+            </div>
+            <div class="dish" id="dish-1" role="tabpanel" aria-labelledby="dish-tab-1" data-dish="1" hidden>
+              <h3 class="h3">Hearth-seared <em>scallops</em></h3>
+              <p>Three diver scallops, browned in cultured butter, on cauliflower cream with brown-butter crumbs and chive oil.</p>
+              <p class="dish__meta"><span class="price">$29</span><span class="tag" title="Gluten-free">GF</span></p>
+            </div>
+            <div class="dish" id="dish-2" role="tabpanel" aria-labelledby="dish-tab-2" data-dish="2" hidden>
+              <h3 class="h3">Cast-iron <em>apple tart</em></h3>
+              <p>Orchard apples shingled over rye pastry, baked in the coals, glazed with burnt honey and served with cultured-cream ice cream.</p>
+              <p class="dish__meta"><span class="price">$16</span><span class="tag" title="Vegetarian">V</span></p>
+            </div>
+            <div class="dish-nav">
+              <button class="icon-btn" type="button" data-dish-prev aria-label="Previous dish"><span aria-hidden="true">←</span></button>
+              <p class="mono dish-count" aria-live="polite"><span id="dish-index">01</span> / 03</p>
+              <button class="icon-btn" type="button" data-dish-next aria-label="Next dish"><span aria-hidden="true">→</span></button>
+            </div>
+            <p class="hint hint-3d mono">Drag or swipe the plate to turn it</p>
+          </div>
+        </div>
+        <ul class="ingredients mono" aria-label="Ingredients floating in the scene">
+          <li>Oak-smoked sea salt</li><li>Rosemary</li><li>Cultured butter</li><li>Orchard apples</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · MENU (interactive) -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">The menu</p>
+          <h2 class="h2 reveal" id="menu-title">Dinner, <em>seasonally</em> short.</h2>
+          <p class="note reveal">Sample menu and prices for demonstration only. Please tell us about allergies before ordering.</p>
+        </header>
+        <div class="menu__filters" role="group" aria-label="Filter the menu">
+          <div class="chips" role="radiogroup" aria-label="Category">
+            <button class="chip" type="button" role="radio" aria-checked="true" data-filter="all">All</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="starters">Starters</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="mains">Mains</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="fire">From the fire</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="sides">Sides</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="desserts">Desserts</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-filter="drinks">Cocktails</button>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="filter-gf" /><span>Gluten-free</span></label>
+            <label class="toggle"><input type="checkbox" id="filter-v" /><span>Vegetarian</span></label>
+          </div>
+        </div>
+        <p class="menu__status mono" id="menu-status" role="status" aria-live="polite">Showing all 24 dishes</p>
+        <ul class="menu__list" id="menu-list">
+          <li class="item" data-cat="starters" data-tags=""><div class="item__row"><h3 class="item__name">Coal-baked sourdough</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$9</span></div><p class="item__desc">Cultured butter, smoked sea salt.</p></li>
+          <li class="item" data-cat="starters" data-tags="gf v"><div class="item__row"><h3 class="item__name">Ember-roasted beets</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$16</span></div><p class="item__desc">Whipped goat cheese, pistachio, aged balsamic. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+          <li class="item" data-cat="starters" data-tags="gf"><div class="item__row"><h3 class="item__name">Hearth-seared scallops</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$29</span></div><p class="item__desc">Cauliflower cream, brown-butter crumbs, chive oil. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="starters" data-tags="gf"><div class="item__row"><h3 class="item__name">Beef tartare</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$22</span></div><p class="item__desc">Smoked yolk, pickled shallot, rye crisp. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="starters" data-tags="v"><div class="item__row"><h3 class="item__name">Burnt-onion soup</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$15</span></div><p class="item__desc">Gruyère toast, thyme. <span class="tag">V</span></p></li>
+          <li class="item" data-cat="mains" data-tags="gf"><div class="item__row"><h3 class="item__name">Whole roasted trout</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$38</span></div><p class="item__desc">Fennel, lemon, hazelnut brown butter. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="mains" data-tags=""><div class="item__row"><h3 class="item__name">Oak-fired half chicken</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$34</span></div><p class="item__desc">Pan juices, charred lemon, parsley salad.</p></li>
+          <li class="item" data-cat="mains" data-tags="v"><div class="item__row"><h3 class="item__name">Wild mushroom &amp; rye risotto</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$31</span></div><p class="item__desc">Aged parmesan, tarragon. <span class="tag">V</span></p></li>
+          <li class="item" data-cat="mains" data-tags="gf"><div class="item__row"><h3 class="item__name">Bone-in pork chop</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$42</span></div><p class="item__desc">Apple mostarda, braised greens. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="fire" data-tags="gf"><div class="item__row"><h3 class="item__name">Forty-five-day ribeye <span class="mono">(for two)</span></h3><span class="item__dots" aria-hidden="true"></span><span class="price">$84</span></div><p class="item__desc">Rosemary butter, flaked salt. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="fire" data-tags="gf"><div class="item__row"><h3 class="item__name">New York strip, 12 oz</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$58</span></div><p class="item__desc">Bone-marrow jus. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="fire" data-tags="gf"><div class="item__row"><h3 class="item__name">Filet, 8 oz</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$64</span></div><p class="item__desc">Peppercorn, shallot confit. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="fire" data-tags="gf"><div class="item__row"><h3 class="item__name">Wood-grilled lamb rack</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$56</span></div><p class="item__desc">Mint salsa verde. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="sides" data-tags="gf v"><div class="item__row"><h3 class="item__name">Hearth potatoes</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$11</span></div><p class="item__desc">Crushed, rendered tallow salt. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="sides" data-tags="gf v"><div class="item__row"><h3 class="item__name">Charred broccolini</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$12</span></div><p class="item__desc">Chili, lemon. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+          <li class="item" data-cat="sides" data-tags="v"><div class="item__row"><h3 class="item__name">Creamed corn &amp; cornbread</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$12</span></div><p class="item__desc">Honey butter. <span class="tag">V</span></p></li>
+          <li class="item" data-cat="sides" data-tags="gf v"><div class="item__row"><h3 class="item__name">Little gem salad</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$13</span></div><p class="item__desc">Buttermilk herb dressing. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+          <li class="item" data-cat="desserts" data-tags="v"><div class="item__row"><h3 class="item__name">Cast-iron apple tart</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$16</span></div><p class="item__desc">Burnt honey, cultured-cream ice cream. <span class="tag">V</span></p></li>
+          <li class="item" data-cat="desserts" data-tags="gf v"><div class="item__row"><h3 class="item__name">Smoked chocolate pot de crème</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$15</span></div><p class="item__desc">Sea salt, olive oil. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+          <li class="item" data-cat="desserts" data-tags="gf v"><div class="item__row"><h3 class="item__name">Buttermilk panna cotta</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$14</span></div><p class="item__desc">Roasted stone fruit. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+          <li class="item" data-cat="drinks" data-tags="gf v"><div class="item__row"><h3 class="item__name">Smoked Old Fashioned</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$19</span></div><p class="item__desc">Rye, demerara, oak smoke, orange. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="drinks" data-tags="gf v"><div class="item__row"><h3 class="item__name">Orchard Sour</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$18</span></div><p class="item__desc">Apple brandy, lemon, egg white. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="drinks" data-tags="gf v"><div class="item__row"><h3 class="item__name">Rye &amp; Ginger</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$16</span></div><p class="item__desc">Rye whiskey, ginger, lime. <span class="tag">GF</span></p></li>
+          <li class="item" data-cat="drinks" data-tags="gf v"><div class="item__row"><h3 class="item__name">Hearth tonic (zero-proof)</h3><span class="item__dots" aria-hidden="true"></span><span class="price">$12</span></div><p class="item__desc">Charred citrus, rosemary. <span class="tag">GF</span> <span class="tag">V</span></p></li>
+        </ul>
+        <p class="menu__empty" id="menu-empty" hidden>Nothing matches those filters. Try clearing one.</p>
+        <p class="note">Menu and prices are fictional and change nightly. An 20% service charge is added for parties of six or more (demo policy).</p>
+      </div>
+    </section>
+
+    <!-- 5 · INTERIOR (scroll-driven 3D dolly through the room) -->
+    <section class="interior" id="interior" data-stage="interior" aria-labelledby="interior-title">
+      <div class="interior__pin">
+        <header class="interior__head wrap">
+          <p class="eyebrow">The room</p>
+          <h2 class="h2" id="interior-title">Forty seats, <em>one</em> fire.</h2>
+        </header>
+        <ol class="beats">
+          <li class="beat" data-beat="0"><p class="mono beat__n">01 · The hearth</p><p class="beat__t">Oak and apple wood burn from four in the afternoon. The room is warmed, and lit, by the cooking.</p></li>
+          <li class="beat" data-beat="1"><p class="mono beat__n">02 · The dining room</p><p class="beat__t">Walnut tables, linen, and brass pendants set low so every plate catches light.</p></li>
+          <li class="beat" data-beat="2"><p class="mono beat__n">03 · The counter</p><p class="beat__t">Twelve seats facing the cooks. Watch the fire work, or just watch the room.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6 · CHEF -->
+    <section class="chef" id="chef" aria-labelledby="chef-title">
+      <div class="wrap chef__grid">
+        <figure class="chef__portrait reveal">
+          <picture><source type="image/avif" srcset="/images/hearth-480.avif 480w, /images/hearth-800.avif 800w, /images/hearth-1200.avif 1200w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/hearth-480.webp 480w, /images/hearth-800.webp 800w, /images/hearth-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 92vw" /><img class="chef__img" src="/images/hearth-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Placeholder image: the wood-fire hearth rendered in 3D; replace with a portrait of the chef" /></picture>
+          <figcaption class="mono">Placeholder portrait — replace with client photography</figcaption>
+        </figure>
+        <div class="chef__copy">
+          <p class="eyebrow reveal">The chef</p>
+          <h2 class="h2 reveal" id="chef-title">Marguerite <em>Vale</em></h2>
+          <p class="lead reveal">Fictional chef-owner. Raised on a Hudson Valley orchard, trained in kitchens that cooked on live fire, and convinced that restraint is the hardest technique.</p>
+          <blockquote class="quote reveal"><p>“If the fire is right, the plate needs very little else.”</p><footer class="mono">Marguerite Vale — sample quote for demonstration</footer></blockquote>
+          <p class="reveal">Sample biography written for this demo. Swap in the real chef's story, training and press when this template is adapted for a client.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · GALLERY -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">Gallery</p>
+          <h2 class="h2 reveal" id="gallery-title">Rendered in <em>real</em> 3D.</h2>
+          <p class="note reveal">Every frame is captured from this site's own WebGL scene. Not photography of a real restaurant.</p>
+        </header>
+        <ul class="gallery__grid" id="gallery-grid">
+          <li class="g g--wide"><button class="g__btn" type="button" data-gallery="0"><picture><source type="image/avif" srcset="/images/dining-480.avif 480w, /images/dining-800.avif 800w, /images/dining-1200.avif 1200w, /images/dining-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/dining-480.webp 480w, /images/dining-800.webp 800w, /images/dining-1200.webp 1200w, /images/dining-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/dining-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The dining room: walnut tables under low brass pendant lights" /></picture></button></li>
+          <li class="g"><button class="g__btn" type="button" data-gallery="1"><picture><source type="image/avif" srcset="/images/ribeye-480.avif 480w, /images/ribeye-800.avif 800w, /images/ribeye-1200.avif 1200w, /images/ribeye-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/ribeye-480.webp 480w, /images/ribeye-800.webp 800w, /images/ribeye-1200.webp 1200w, /images/ribeye-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/ribeye-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The dry-aged ribeye on a dark plate with rosemary" /></picture></button></li>
+          <li class="g"><button class="g__btn" type="button" data-gallery="2"><picture><source type="image/avif" srcset="/images/scallops-480.avif 480w, /images/scallops-800.avif 800w, /images/scallops-1200.avif 1200w, /images/scallops-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/scallops-480.webp 480w, /images/scallops-800.webp 800w, /images/scallops-1200.webp 1200w, /images/scallops-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/scallops-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Three seared scallops on cauliflower cream" /></picture></button></li>
+          <li class="g"><button class="g__btn" type="button" data-gallery="3"><picture><source type="image/avif" srcset="/images/hearth-480.avif 480w, /images/hearth-800.avif 800w, /images/hearth-1200.avif 1200w, /images/hearth-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/hearth-480.webp 480w, /images/hearth-800.webp 800w, /images/hearth-1200.webp 1200w, /images/hearth-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/hearth-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The oak-fired hearth glowing in the open kitchen" /></picture></button></li>
+          <li class="g g--wide"><button class="g__btn" type="button" data-gallery="4"><picture><source type="image/avif" srcset="/images/bar-480.avif 480w, /images/bar-800.avif 800w, /images/bar-1200.avif 1200w, /images/bar-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/bar-480.webp 480w, /images/bar-800.webp 800w, /images/bar-1200.webp 1200w, /images/bar-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/bar-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The twelve-seat counter facing the kitchen" /></picture></button></li>
+          <li class="g"><button class="g__btn" type="button" data-gallery="5"><picture><source type="image/avif" srcset="/images/tart-480.avif 480w, /images/tart-800.avif 800w, /images/tart-1200.avif 1200w, /images/tart-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/tart-480.webp 480w, /images/tart-800.webp 800w, /images/tart-1200.webp 1200w, /images/tart-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/tart-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The cast-iron apple tart with a scoop of ice cream" /></picture></button></li>
+          <li class="g"><button class="g__btn" type="button" data-gallery="6"><picture><source type="image/avif" srcset="/images/table-480.avif 480w, /images/table-800.avif 800w, /images/table-1200.avif 1200w, /images/table-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><source type="image/webp" srcset="/images/table-480.webp 480w, /images/table-800.webp 800w, /images/table-1200.webp 1200w, /images/table-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" /><img src="/images/table-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="A set table with linen, glassware and a candle" /></picture></button></li>
+        </ul>
+      </div>
+    </section>
+    <dialog class="lightbox" id="lightbox" aria-label="Gallery image viewer">
+      <button class="lightbox__close icon-btn" type="button" data-lb-close aria-label="Close viewer">✕</button>
+      <button class="lightbox__prev icon-btn" type="button" data-lb-prev aria-label="Previous image">←</button>
+      <figure class="lightbox__fig"><img id="lightbox-img" alt="" /><figcaption class="mono" id="lightbox-cap"></figcaption></figure>
+      <button class="lightbox__next icon-btn" type="button" data-lb-next aria-label="Next image">→</button>
+    </dialog>
+
+    <!-- 8 · RESERVATIONS (demo form) -->
+    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="wrap reserve__grid">
+        <div class="reserve__intro">
+          <p class="eyebrow reveal">Reservations</p>
+          <h2 class="h2 reveal" id="reserve-title">Hold a <em>table</em>.</h2>
+          <p class="reveal">Tell us when and how many. For parties above ten, or private dining, call the restaurant.</p>
+          <p class="demo-banner reveal" role="note"><strong>Demo form.</strong> This interface validates input but is not connected to any booking system. Nothing is sent or stored.</p>
+          <p class="reveal"><a class="link" href="tel:+12125550147">Call (212) 555-0147</a> <span class="mono">· fictional number</span></p>
+        </div>
+        <form class="form" id="reserve-form" novalidate aria-describedby="reserve-demo">
+          <p class="sr-only" id="reserve-demo">Demo form. Not connected to a booking service.</p>
+          <div class="field"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required autocomplete="off" /><p class="error" id="r-date-err" role="alert"></p></div>
+          <div class="field"><label for="r-time">Time</label>
+            <select id="r-time" name="time" required><option value="">Select a time</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select><p class="error" id="r-time-err" role="alert"></p></div>
+          <div class="field"><label for="r-size">Party size</label><select id="r-size" name="size" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><p class="error" id="r-size-err" role="alert"></p></div>
+          <div class="field"><label for="r-name">Full name</label><input id="r-name" name="name" type="text" required autocomplete="name" /><p class="error" id="r-name-err" role="alert"></p></div>
+          <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" required autocomplete="email" inputmode="email" /><p class="error" id="r-email-err" role="alert"></p></div>
+          <div class="field"><label for="r-phone">Phone <span class="opt">(optional)</span></label><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /><p class="error" id="r-phone-err" role="alert"></p></div>
+          <div class="field field--full"><label for="r-notes">Occasion or allergies <span class="opt">(optional)</span></label><textarea id="r-notes" name="notes" rows="3" maxlength="300"></textarea></div>
+          <div class="field field--full"><button class="btn" type="submit">Request this table (demo)</button></div>
+          <p class="form__result" id="reserve-result" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9 · TESTIMONIALS (clearly sample copy) -->
+    <section class="voices" id="voices" aria-labelledby="voices-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">Guest notes</p>
+          <h2 class="h2 reveal" id="voices-title">What guests <em>might</em> say.</h2>
+          <p class="note reveal"><strong>Sample copy.</strong> These are fictional placeholders written for the demo, not real reviews or real people.</p>
+        </header>
+        <ul class="voices__list">
+          <li class="voice reveal"><span class="voice__flag mono">Sample</span><blockquote><p>“Sample testimonial: the sort of line about the ribeye a real guest might leave.”</p></blockquote><p class="mono">— Fictional guest A.</p></li>
+          <li class="voice reveal"><span class="voice__flag mono">Sample</span><blockquote><p>“Sample testimonial: a note on the room, the fire and the pacing of the evening.”</p></blockquote><p class="mono">— Fictional guest B.</p></li>
+          <li class="voice reveal"><span class="voice__flag mono">Sample</span><blockquote><p>“Sample testimonial: a line about service and the cocktail list goes here.”</p></blockquote><p class="mono">— Fictional guest C.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10 · VISIT: hours, location, contact -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit__grid">
+        <div class="visit__col">
+          <p class="eyebrow reveal">Visit</p>
+          <h2 class="h2 reveal" id="visit-title">Find the <em>fire</em>.</h2>
+          <h3 class="h4 reveal">Opening hours</h3>
+          <table class="hours reveal">
+            <caption class="sr-only">Opening hours (fictional demo)</caption>
+            <tbody>
+              <tr><th scope="row">Monday</th><td>Closed</td></tr>
+              <tr><th scope="row">Tuesday – Thursday</th><td>5:00 PM – 10:00 PM</td></tr>
+              <tr><th scope="row">Friday – Saturday</th><td>5:00 PM – 11:00 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>4:00 PM – 9:00 PM</td></tr>
+            </tbody>
+          </table>
+          <p class="mono reveal" id="open-status" aria-live="polite"></p>
+          <h3 class="h4 reveal">Find us</h3>
+          <address class="reveal">
+            Halden &amp; Rye (fictional)<br />
+            100 Example Street<br />
+            Sampletown, NY 10000<br />
+            <span class="mono">Placeholder address</span>
+          </address>
+          <p class="reveal"><a class="link" href="tel:+12125550147">(212) 555-0147</a> · <a class="link" href="mailto:hello@haldenandrye.example">hello@haldenandrye.example</a></p>
+          <ul class="social reveal" aria-label="Social media (demo links)">
+            <li><a href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">Instagram<span class="sr-only"> (demo link, opens in a new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank">Facebook<span class="sr-only"> (demo link, opens in a new tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/" rel="noopener noreferrer" target="_blank">TikTok<span class="sr-only"> (demo link, opens in a new tab)</span></a></li>
+            <li><a href="https://www.google.com/maps" rel="noopener noreferrer" target="_blank">Maps<span class="sr-only"> (demo link, opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div class="visit__col">
+          <h3 class="h4 reveal">Send a message</h3>
+          <p class="demo-banner reveal" role="note"><strong>Demo form.</strong> Not connected to email or any messaging service. Nothing is sent or stored.</p>
+          <form class="form form--stack" id="contact-form" novalidate>
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" required autocomplete="name" /><p class="error" id="c-name-err" role="alert"></p></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email" inputmode="email" /><p class="error" id="c-email-err" role="alert"></p></div>
+            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" required minlength="10" maxlength="1000"></textarea><p class="error" id="c-msg-err" role="alert"></p></div>
+            <div class="field"><button class="btn" type="submit">Send (demo)</button></div>
+            <p class="form__result" id="contact-result" role="status" aria-live="polite" tabindex="-1"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="brand brand--footer">Halden <em>&amp;</em> Rye</p>
+        <p class="mono">Fictional demonstration restaurant. Concept website by your agency name here.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#menu" data-nav>Menu</a></li>
+          <li><a href="#reserve" data-nav>Reserve</a></li>
+          <li><a href="#visit" data-nav>Visit</a></li>
+          <li><a href="/legal.html#privacy">Privacy</a></li>
+          <li><a href="/legal.html#terms">Terms</a></li>
+          <li><a href="/legal.html#accessibility">Accessibility</a></li>
+        </ul>
+      </nav>
+      <p class="footer__motion"><button class="btn btn--small btn--ghost" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></p>
+      <p class="footer__legal mono">© 2026 Halden &amp; Rye (fictional). All names, prices, reviews and details are placeholders for demonstration. Please advise your server of any food allergies; consuming raw or undercooked foods may increase risk of foodborne illness (sample notice).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

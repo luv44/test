@@ -1,0 +1,2184 @@
+{
+ "date": "2026-12-17T12:08:07.651Z",
+ "base": "http://127.0.0.1:33637",
+ "env": {
+  "chromium": "158.0.8127.88",
+  "node": "v22.23.5",
+  "os": "Linux 6.18.44-fc-v2771 x64",
+  "cpus": "4x Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "mem": "17 GB",
+  "webgl": "SwiftShader (software) via ANGLE",
+  "gl_args": [
+   "--use-gl=angle",
+   "--use-angle=swiftshader",
+   "--enable-unsafe-swiftshader",
+   "--ignore-gpu-blocklist"
+  ]
+ },
+ "durationMs": 843713,
+ "runState": "COMPLETE",
+ "suitesCompleted": [
+  "3d",
+  "links",
+  "interactions",
+  "layouts",
+  "console",
+  "a11y",
+  "perf"
+ ],
+ "suitesNotRun": [],
+ "totals": {
+  "pass": 233,
+  "fail": 8,
+  "warn": 4,
+  "skip": 1,
+  "info": 1
+ },
+ "bySuite": {
+  "3d": {
+   "pass": 17,
+   "fail": 3,
+   "warn": 0,
+   "skip": 1,
+   "info": 1
+  },
+  "links": {
+   "pass": 55,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "info": 0
+  },
+  "layouts": {
+   "pass": 30,
+   "fail": 2,
+   "warn": 3,
+   "skip": 0,
+   "info": 0
+  },
+  "interactions": {
+   "pass": 45,
+   "fail": 2,
+   "warn": 0,
+   "skip": 0,
+   "info": 0
+  },
+  "console": {
+   "pass": 42,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "info": 0
+  },
+  "a11y": {
+   "pass": 33,
+   "fail": 1,
+   "warn": 0,
+   "skip": 0,
+   "info": 0
+  },
+  "perf": {
+   "pass": 11,
+   "fail": 0,
+   "warn": 1,
+   "skip": 0,
+   "info": 0
+  }
+ },
+ "allowListedConsolePatterns": [
+  {
+   "pattern": "GPU stall due to ReadPixels",
+   "why": "SwiftShader/ANGLE performance hint, harmless",
+   "seen": 4
+  },
+  {
+   "pattern": "Automatic fallback to software WebGL has been deprecated",
+   "why": "Chromium notice because tests force SwiftShader",
+   "seen": 0
+  },
+  {
+   "pattern": "GL Driver Message .*(Performance|Stall)",
+   "why": "ANGLE driver performance message under SwiftShader",
+   "seen": 0
+  },
+  {
+   "pattern": "\\[\\.WebGL-[0-9a-fx]+\\].*GL_CLOSE_PATH_NV",
+   "why": "SwiftShader driver message",
+   "seen": 0
+  }
+ ],
+ "results": [
+  {
+   "suite": "3d",
+   "name": "page loads; html.has-webgl set; canvas#scene exists with size",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D",
+   "url": "http://127.0.0.1:33637/?debug=1"
+  },
+  {
+   "suite": "links",
+   "name": "/: has links",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "debug hook window.__haldenDebug (optional)",
+   "status": "info",
+   "detail": "{\"info\":{\"calls\":28,\"tris\":5376},\"tier\":\"low\",\"fps\":57.00294924351904,\"dpr\":0.6,\"stage\":\"hero\",\"renderer\":{}}"
+  },
+  {
+   "suite": "links",
+   "name": "/: #main",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #top",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #story",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #signature",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #menu",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #interior",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #chef",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #gallery",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #visit",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: #reserve",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: tel:+12125550147",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: mailto:hello@haldenandrye.example",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: https://www.instagram.com/",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: https://www.facebook.com/",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: https://www.tiktok.com/",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: https://www.google.com/maps",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: /legal.html#privacy",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: /legal.html#terms",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/: /legal.html#accessibility",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: has links",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: #main",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: /",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: mailto:hello@haldenandrye.example",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: /legal.html#privacy",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: /legal.html#terms",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/legal.html: /legal.html#accessibility",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: has links",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: #main",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: /",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: /legal.html#privacy",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: /legal.html#terms",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "links",
+   "name": "/404.html: /legal.html#accessibility",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"hero\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=15.9 colours=67",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-hero.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"dishes-start\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=16.2 colours=77",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-dishes-start.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"dishes-mid\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=12.2 colours=56",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-dishes-mid.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"interior-start\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=23.0 colours=102",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-interior-start.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"interior-mid\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=23.1 colours=94",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-interior-mid.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas renders non-blank at \"interior-end\" (DOM hidden, canvas only)",
+   "status": "pass",
+   "detail": "sd=21.4 colours=84",
+   "owner": "3D",
+   "shot": "docs/screenshots/3d/canvas-interior-end.png",
+   "viewport": "1440x900"
+  },
+  {
+   "suite": "3d",
+   "name": "scroll checkpoints render different scenes (hero vs dishes vs interior)",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "3d",
+   "name": "dish selection changes the render (tab 0 -> 1 -> 2)",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "3d",
+   "name": "pointer drag rotates the dish (render changes), page does not scroll sideways",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: [data-nav] links exist and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #story lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #signature lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #menu lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #interior lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #chef lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #gallery lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #visit lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "desktop 1440: click #reserve lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "3d",
+   "name": "touch drag on canvas region rotates dish without hijacking vertical page scroll (mobile)",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D",
+   "viewport": "390x844"
+  },
+  {
+   "suite": "3d",
+   "name": "no WebGL errors / console errors during 3D session",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "3d",
+   "name": "canvas pauses when no stage section is visible (menu section: draw calls / rAF idle)",
+   "status": "skip",
+   "detail": "no frame counter in debug hook; cannot verify pause",
+   "owner": "3D"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: [data-nav] links exist and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #story lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #signature lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #menu lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #interior lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #chef lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #gallery lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #visit lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "links",
+   "name": "mobile 390: click #reserve lands on section + active state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "3d",
+   "name": "?tier=low renders and uses fewer draw calls / lower tier",
+   "status": "fail",
+   "detail": "tier=low draw calls (28) not fewer than high (28)",
+   "owner": "3D"
+  },
+  {
+   "suite": "3d",
+   "name": "no-WebGL: html.no-webgl set, fallback visible, loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "no-WebGL: fallback image(s) actually paint (screenshot has content, poster requests succeed)",
+   "status": "fail",
+   "detail": "page looks flat (sd 4.2, colours 19)",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "no-WebGL: whole page usable (nav click, dish tabs, menu filter, form)",
+   "status": "fail",
+   "detail": "dish tabs broken without WebGL",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "no-WebGL: no console errors or page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "no-WebGL: signature dishes still visually represented (poster/imagery in #signature)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "footer legal link #privacy lands on matching section",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "3d",
+   "name": "WebGL context loss does not blank the page (and restore works)",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "3d",
+   "name": "context loss: no uncaught exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "3D"
+  },
+  {
+   "suite": "links",
+   "name": "footer legal link #terms lands on matching section",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440: 11 checkpoint screenshots captured (docs/screenshots/desktop/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "links",
+   "name": "footer legal link #accessibility lands on matching section",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440: tap/click targets >= 44px (24px hard floor, WCAG 2.2 AA 2.5.8)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "links",
+   "name": "legal.html brand link returns home",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1920: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1920"
+  },
+  {
+   "suite": "interactions",
+   "name": "loader completes and body.is-loading removed",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "loader shows real progress (#loader-pct reaches 100 or loader exposes completion)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "page is not scroll-locked after loading",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1920: 6 checkpoint screenshots captured (docs/screenshots/desktop/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1920: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1920"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1920: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1920"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1920: tap/click targets >= 44px (24px hard floor, WCAG 2.2 AA 2.5.8)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1920"
+  },
+  {
+   "suite": "interactions",
+   "name": "dish tabs: click selects tab, shows panel, updates counter",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "t820: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "tablet-820"
+  },
+  {
+   "suite": "interactions",
+   "name": "dish tabs: ArrowRight/ArrowLeft/Home/End roving focus",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "dish prev/next buttons (wrap-around)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "scroll-driven dish switching (signature section progress 15% / 50% / 85%)",
+   "status": "fail",
+   "detail": "expected 0 at start and 2 at end, got 2,1,2",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "t820: 6 checkpoint screenshots captured (docs/screenshots/tablet/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"starters\": count matches data-cat (5), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"mains\": count matches data-cat (4), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "t820: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "tablet-820"
+  },
+  {
+   "suite": "layouts",
+   "name": "t820: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "tablet-820"
+  },
+  {
+   "suite": "layouts",
+   "name": "t820: tap/click targets >= 44px (24px hard floor, WCAG 2.2 AA 2.5.8)",
+   "status": "warn",
+   "detail": "1 touch targets 24-43px (below the 44px guidance): a. \"Visit\" 40x44",
+   "owner": "Designer",
+   "viewport": "tablet-820"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"fire\": count matches data-cat (4), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"sides\": count matches data-cat (4), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"desserts\": count matches data-cat (3), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"drinks\": count matches data-cat (4), status text, aria-checked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu filter \"all\" restores every item",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu GF toggle shows only GF; V toggle only V; both = intersection",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu combined category + dietary filter, and empty state",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "menu chips: arrow-key navigation within radiogroup",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "gallery lightbox: opens (modal dialog), shows image with alt",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "gallery lightbox: next/prev buttons, arrow keys, wrap-around",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "gallery lightbox: Tab stays inside dialog (focus trap)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "gallery lightbox: Escape closes and focus returns to opener",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "gallery lightbox: close button + backdrop click close it",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: empty submit flags every required field with message + aria-invalid",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: past date rejected",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: Monday (closed) rejected",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: bad email rejected",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: bad phone rejected, optional empty accepted",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: errors clear when corrected (live revalidation)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: success path shows DEMO notice, sends NO network request, does not navigate",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "reservation: result region is focusable status (announced)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "contact: empty submit flags name/email/message",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "contact: bad email and too-short message rejected",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "contact: success shows DEMO notice, sends NO network request",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "demo forms are clearly labelled demo (banner + submit label)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "click-to-call and email links are real tel:/mailto: with fictional data",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "t1024: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "tablet-1024"
+  },
+  {
+   "suite": "layouts",
+   "name": "t1024: 6 checkpoint screenshots captured (docs/screenshots/tablet/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "t1024: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "tablet-1024"
+  },
+  {
+   "suite": "layouts",
+   "name": "t1024: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "tablet-1024"
+  },
+  {
+   "suite": "layouts",
+   "name": "t1024: tap/click targets >= 44px (24px hard floor, WCAG 2.2 AA 2.5.8)",
+   "status": "warn",
+   "detail": "3 touch targets 24-43px (below the 44px guidance): a. \"Chef\" 40x44 ; a. \"Visit\" 40x44 ; a. \"Visit\" 40x44",
+   "owner": "Designer",
+   "viewport": "tablet-1024"
+  },
+  {
+   "suite": "interactions",
+   "name": "open-status text: Monday evening -> Closed",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "interactions",
+   "name": "open-status text: Wednesday 7pm -> Open",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390: 11 checkpoint screenshots captured (docs/screenshots/mobile/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390: tap/click targets >= 44px (24px hard floor, WCAG 2.2 AA 2.5.8)",
+   "status": "warn",
+   "detail": "1 touch targets 24-43px (below the 44px guidance): a. \"Visit\" 40x44",
+   "owner": "Designer",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "interactions",
+   "name": "open-status text: Wednesday 3am -> Closed",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440-reduced: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440-reduced: 6 checkpoint screenshots captured (docs/screenshots/reduced/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440-reduced: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "layouts",
+   "name": "d1440-reduced: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "interactions",
+   "name": "reduced-motion toggle button exists, toggles html.reduced-motion, persists on reload",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390-reduced: page loads and loader completes",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390-reduced: 6 checkpoint screenshots captured (docs/screenshots/reduced/)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390-reduced: no stuck/identical neighbouring checkpoints, none blank",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "layouts",
+   "name": "m390-reduced: header does not cover content at top, hero h1 inside viewport",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: closed by default, nav links not focusable/visible",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: toggle opens (aria-expanded, links visible, focus moves in)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: Tab stays trapped in menu + toggle while open",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: Escape closes and returns focus to toggle",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: choosing a link closes the menu and scrolls",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "interactions",
+   "name": "mobile nav: no horizontal page scroll while open; body scroll locked",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "200% zoom (1280x900 CSS @ 640x450): no horizontal scroll, nav reachable, text not clipped",
+   "status": "fail",
+   "detail": "clipped text containers: H2.h2, P.sr-only",
+   "owner": "Designer",
+   "viewport": "200% zoom (1280x900 CSS @ 640x450)"
+  },
+  {
+   "suite": "interactions",
+   "name": "keyboard-only: Tab through entire page, no traps, every focus stop visible and indicated",
+   "status": "fail",
+   "detail": "1 focus problems, e.g. no visible focus indicator: INPUT#r-date.:",
+   "owner": "Designer"
+  },
+  {
+   "suite": "interactions",
+   "name": "keyboard-only: Enter/Space operate custom controls (chips, toggle, gallery, tabs)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "layouts",
+   "name": "400% reflow (1280 CSS @ 320x256): no horizontal scroll, nav reachable, text not clipped",
+   "status": "fail",
+   "detail": "clipped text containers: H2.h2, P.sr-only",
+   "owner": "Designer",
+   "viewport": "400% reflow (1280 CSS @ 320x256)"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: all <img> have alt, width/height, lazy where below fold",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "console",
+   "name": "/ @desktop: fonts and images respond with correct mime (no HTML served for asset URLs)",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: all <img> have alt, width/height, lazy where below fold",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "console",
+   "name": "/ @mobile: fonts and images respond with correct mime (no HTML served for asset URLs)",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @desktop: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @desktop: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @desktop: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @desktop: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @desktop: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @mobile: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @mobile: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @mobile: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @mobile: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/legal.html @mobile: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @desktop: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @desktop: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @desktop: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @desktop: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @desktop: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @mobile: zero console errors/warnings and page exceptions",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @mobile: zero failed requests",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @mobile: every response < 400 (no 404 assets) except the 404 page itself",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @mobile: zero requests to external origins",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "console",
+   "name": "/404.html @mobile: no broken <img> (naturalWidth>0 after scrolling)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 320px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "320px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 360px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "360px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 390px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "390px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 768px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "768px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 1024px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "1024px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 1280px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "1280px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 1440px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "1440px"
+  },
+  {
+   "suite": "console",
+   "name": "no horizontal overflow at 1920px",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "1920px"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: desktop 1440 (initial)",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: desktop 1440 with lightbox open",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: desktop 1440 with both forms in error state",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: tablet 820 (initial)",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: mobile 390 (initial)",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: mobile 390 with nav open",
+   "status": "pass",
+   "detail": "0 violations; 1 incomplete (manual review): color-contrast",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: narrow 320 (initial)",
+   "status": "pass",
+   "detail": "0 violations; 2 incomplete (manual review): color-contrast, label-content-name-mismatch",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: /legal.html",
+   "status": "pass",
+   "detail": "0 violations; 0 incomplete (manual review): ",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "axe WCAG 2.2 A/AA: /404.html",
+   "status": "pass",
+   "detail": "0 violations; 0 incomplete (manual review): ",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "/: lang, single h1, heading order, landmarks",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/"
+  },
+  {
+   "suite": "a11y",
+   "name": "/legal.html: lang, single h1, heading order, landmarks",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/legal.html"
+  },
+  {
+   "suite": "a11y",
+   "name": "/404.html: lang, single h1, heading order, landmarks",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend",
+   "url": "http://127.0.0.1:33637/404.html"
+  },
+  {
+   "suite": "a11y",
+   "name": "skip link: first Tab focuses it, visible, Enter moves to #main",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "every form control has an accessible name (label/aria-label), required/aria wiring",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "aria-live regions exist (menu status, form results, open status, dish counter, loader)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "tab/tabpanel wiring (aria-controls, aria-labelledby, one selected, roving tabindex, hidden panels)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "dialog semantics: lightbox is <dialog> with accessible name, closed => not exposed",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "aria-current=\"true\" follows scroll (scrollspy) on exactly one nav link",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "toggle controls expose state (nav toggle aria-expanded, chips aria-checked, tabs aria-selected)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "decorative layers are hidden from AT (canvas, fallback, loader mark, curtain)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "no positive tabindex; no autoplaying media; html not zoom-locked (user-scalable)",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "a11y",
+   "name": "text over canvas: pixel-sampled contrast >= 4.5 (3 large) at stage checkpoints [desktop]",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "desktop-1440"
+  },
+  {
+   "suite": "a11y",
+   "name": "text over canvas: pixel-sampled contrast >= 4.5 (3 large) at stage checkpoints [mobile]",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer",
+   "viewport": "mobile-390 (iPhone 14)"
+  },
+  {
+   "suite": "a11y",
+   "name": "computed colour pairs on opaque sections (text vs ancestor background) >= 4.5:1",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "placeholder/optional/error/status text colours also meet 4.5:1 (forms)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "reduced motion: html.reduced-motion set, loader completes quickly",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "reduced motion: no long/infinite CSS or WAAPI animations running",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "reduced motion: Lenis smooth scroll not active (no html.lenis-smooth/lenis), native wheel scroll works",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "reduced motion: all .reveal visible without scrolling; hero text visible; transitions instant",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "reduced motion: pinned stages remain legible (static poses, content reachable)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "no-JS: content visible and readable (loader not blocking, reveals shown, menu/forms present)",
+   "status": "fail",
+   "detail": "1 elements invisible without JS: P.mono",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "no-JS: navigation anchors and tel/mailto still work; forms not misleading",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "a11y",
+   "name": "no-JS: nav toggle button not shown as a dead control",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer"
+  },
+  {
+   "suite": "a11y",
+   "name": "no-JS mobile: primary navigation still reachable (links visible or noscript list)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Designer"
+  },
+  {
+   "suite": "perf",
+   "name": "initial JS <= 180 KB gz (excluding lazy three chunk)",
+   "status": "pass",
+   "detail": "77.9 KB gz across 4 files; three chunk(s): assets/three-DcpsDYsW.js 143KB",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "three.js is a separate lazy chunk (not in the entry bundle)",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[desktop 1440] loader completes; metrics collected (FCP 120 ms, LCP 120 ms, load 168 ms)",
+   "status": "pass",
+   "detail": "LCP 120ms CLS 0.001 longtasks 18 (3686ms) requests 12 total 413.3KB js 222.2KB",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[desktop 1440] CLS < 0.05 (load + full scroll)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "perf",
+   "name": "[desktop 1440] initial transfer before WebGL chunk <= 600 KB",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[desktop 1440] long tasks (>50ms) during load+scroll under SwiftShader (indicative)",
+   "status": "pass",
+   "detail": "18 (3686 ms)",
+   "owner": "3D"
+  },
+  {
+   "suite": "perf",
+   "name": "[desktop 1440] LCP <= 2500 ms (indicative, software GL, no throttle on network)",
+   "status": "pass",
+   "detail": "120 ms",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[mobile 390 (CPU 4x slowdown)] loader completes; metrics collected (FCP 696 ms, LCP 696 ms, load 652 ms)",
+   "status": "pass",
+   "detail": "LCP 696ms CLS 0 longtasks 50 (8288ms) requests 12 total 406.5KB js 222.2KB",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[mobile 390 (CPU 4x slowdown)] CLS < 0.05 (load + full scroll)",
+   "status": "pass",
+   "detail": "",
+   "owner": "Frontend"
+  },
+  {
+   "suite": "perf",
+   "name": "[mobile 390 (CPU 4x slowdown)] initial transfer before WebGL chunk <= 600 KB",
+   "status": "pass",
+   "detail": "",
+   "owner": "SEO"
+  },
+  {
+   "suite": "perf",
+   "name": "[mobile 390 (CPU 4x slowdown)] long tasks (>50ms) during load+scroll under SwiftShader (indicative)",
+   "status": "warn",
+   "detail": "50 long tasks totalling 8288 ms (software GL inflates this; real-GPU not measurable here)",
+   "owner": "3D"
+  },
+  {
+   "suite": "perf",
+   "name": "[mobile 390 (CPU 4x slowdown)] LCP <= 2500 ms (indicative, software GL, no throttle on network)",
+   "status": "pass",
+   "detail": "696 ms",
+   "owner": "SEO"
+  }
+ ],
+ "manualFindings": [],
+ "perf": {
+  "jsFiles": [
+   {
+    "f": "assets/gsap-BXaUqMKW.js",
+    "gz": 43971,
+    "raw": 113271
+   },
+   {
+    "f": "assets/lenis-CMXTC-P9.js",
+    "gz": 6195,
+    "raw": 22153
+   },
+   {
+    "f": "assets/main-DVbhqEwj.js",
+    "gz": 8259,
+    "raw": 22240
+   },
+   {
+    "f": "assets/scene-DJf-6awI.js",
+    "gz": 21371,
+    "raw": 54106
+   },
+   {
+    "f": "assets/three-DcpsDYsW.js",
+    "gz": 146710,
+    "raw": 589498
+   }
+  ],
+  "dist": {
+   "files": 97,
+   "totalBytes": 2615606
+  },
+  "initialJsGz": 79796,
+  "desktop 1440": {
+   "ttfb": 2,
+   "dcl": 166.59999999962747,
+   "load": 168,
+   "fcp": 120,
+   "lcp": 120,
+   "cls": 0.001,
+   "shifts": [
+    0,
+    0,
+    0.001
+   ],
+   "longTasksDuringLoadAndScroll": 18,
+   "longTaskTotalMs": 3686,
+   "requests": 12,
+   "totalKB": 413.3,
+   "beforeWebglKB": 269.8,
+   "jsKB": 222.2,
+   "threeKB": 143.5,
+   "imagesKB": 44.4,
+   "fontsKB": 127.8,
+   "heaviest": [
+    "/assets/three-DcpsDYsW.js 143KB",
+    "/assets/inter-latin-wght-normal-B-_oQOMI.woff2 47KB",
+    "/assets/fraunces-latin-wght-italic-CgrjoJOe.woff2 45KB",
+    "/assets/gsap-BXaUqMKW.js 43KB",
+    "/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2 36KB"
+   ],
+   "jsHeapMB": 11
+  },
+  "mobile 390 (CPU 4x slowdown)": {
+   "ttfb": 1.5,
+   "dcl": 640.2000000001863,
+   "load": 652.1000000005588,
+   "fcp": 696,
+   "lcp": 696,
+   "cls": 0,
+   "shifts": [
+    0,
+    0
+   ],
+   "longTasksDuringLoadAndScroll": 50,
+   "longTaskTotalMs": 8288,
+   "requests": 12,
+   "totalKB": 406.5,
+   "beforeWebglKB": 263,
+   "jsKB": 222.2,
+   "threeKB": 143.5,
+   "imagesKB": 37.6,
+   "fontsKB": 127.8,
+   "heaviest": [
+    "/assets/three-DcpsDYsW.js 143KB",
+    "/assets/inter-latin-wght-normal-B-_oQOMI.woff2 47KB",
+    "/assets/fraunces-latin-wght-italic-CgrjoJOe.woff2 45KB",
+    "/assets/gsap-BXaUqMKW.js 43KB",
+    "/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2 36KB"
+   ],
+   "jsHeapMB": 14
+  }
+ },
+ "axe": [
+  {
+   "label": "desktop 1440 (initial)",
+   "violations": 0,
+   "incomplete": "color-contrast(27), label-content-name-mismatch(2)"
+  },
+  {
+   "label": "desktop 1440 with lightbox open",
+   "violations": 0,
+   "incomplete": "color-contrast(3), label-content-name-mismatch(3)"
+  },
+  {
+   "label": "desktop 1440 with both forms in error state",
+   "violations": 0,
+   "incomplete": "color-contrast(16), label-content-name-mismatch(2)"
+  },
+  {
+   "label": "tablet 820 (initial)",
+   "violations": 0,
+   "incomplete": "color-contrast(20), label-content-name-mismatch(2)"
+  },
+  {
+   "label": "mobile 390 (initial)",
+   "violations": 0,
+   "incomplete": "color-contrast(23), label-content-name-mismatch(2)"
+  },
+  {
+   "label": "mobile 390 with nav open",
+   "violations": 0,
+   "incomplete": "color-contrast(9)"
+  },
+  {
+   "label": "narrow 320 (initial)",
+   "violations": 0,
+   "incomplete": "color-contrast(23), label-content-name-mismatch(2)"
+  },
+  {
+   "label": "/legal.html",
+   "violations": 0,
+   "incomplete": ""
+  },
+  {
+   "label": "/404.html",
+   "violations": 0,
+   "incomplete": ""
+  }
+ ],
+ "screenshots": {
+  "d1440": [
+   "desktop/00-d1440-top.png",
+   "desktop/01-d1440-signature.png",
+   "desktop/02-d1440-signature.png",
+   "desktop/03-d1440-signature.png",
+   "desktop/04-d1440-menu.png",
+   "desktop/05-d1440-interior.png",
+   "desktop/06-d1440-interior.png",
+   "desktop/07-d1440-chef.png",
+   "desktop/08-d1440-reserve.png",
+   "desktop/09-d1440-voices.png",
+   "desktop/10-d1440-visit.png"
+  ],
+  "d1920": [
+   "desktop/00-d1920-top.png",
+   "desktop/02-d1920-signature.png",
+   "desktop/04-d1920-menu.png",
+   "desktop/06-d1920-interior.png",
+   "desktop/08-d1920-gallery.png",
+   "desktop/10-d1920-visit.png"
+  ],
+  "t820": [
+   "tablet/00-t820-top.png",
+   "tablet/02-t820-signature.png",
+   "tablet/04-t820-menu.png",
+   "tablet/06-t820-interior.png",
+   "tablet/08-t820-reserve.png",
+   "tablet/10-t820-visit.png"
+  ],
+  "t1024": [
+   "tablet/00-t1024-top.png",
+   "tablet/02-t1024-signature.png",
+   "tablet/04-t1024-menu.png",
+   "tablet/06-t1024-interior.png",
+   "tablet/08-t1024-reserve.png",
+   "tablet/10-t1024-x.png"
+  ],
+  "m390": [
+   "mobile/00-m390-top.png",
+   "mobile/01-m390-signature.png",
+   "mobile/02-m390-signature.png",
+   "mobile/03-m390-menu.png",
+   "mobile/04-m390-menu.png",
+   "mobile/05-m390-interior.png",
+   "mobile/06-m390-chef.png",
+   "mobile/07-m390-gallery.png",
+   "mobile/08-m390-reserve.png",
+   "mobile/09-m390-visit.png",
+   "mobile/10-m390-x.png"
+  ],
+  "d1440-reduced": [
+   "reduced/00-d1440-reduced-top.png",
+   "reduced/02-d1440-reduced-signature.png",
+   "reduced/04-d1440-reduced-menu.png",
+   "reduced/06-d1440-reduced-interior.png",
+   "reduced/08-d1440-reduced-reserve.png",
+   "reduced/10-d1440-reduced-visit.png"
+  ],
+  "m390-reduced": [
+   "reduced/00-m390-reduced-top.png",
+   "reduced/02-m390-reduced-signature.png",
+   "reduced/04-m390-reduced-menu.png",
+   "reduced/06-m390-reduced-chef.png",
+   "reduced/08-m390-reduced-reserve.png",
+   "reduced/10-m390-reduced-x.png"
+  ]
+ }
+}
