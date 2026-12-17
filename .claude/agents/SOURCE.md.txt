@@ -1,0 +1,3 @@
+Source: https://github.com/msitarzewski/agency-agents
+Commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+License: MIT (see LICENSE-agency-agents.txt). Files copied unmodified.
