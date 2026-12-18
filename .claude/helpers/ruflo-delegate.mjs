@@ -91,7 +91,7 @@ try {
         const grp = ts.slice(i, i + cap), ctype = grp[0].claudeType || 'general-purpose', prev = ses.agents[tier + ':' + ctype];
         const reuse = prev && prev.uses < POLICY.batching.max_reuses_per_agent ? prev.claudeAgentId || null : null;
         let ra = null; if (ECON.register_swarm) { const sp = await rc.call('agent_spawn', { agentType: grp[0].type || 'coder', swarmId: ses.swarmId, model: tier, task: grp.map(x => x.task).join(' | ').slice(0, 300) }); ra = sp.agentId; }
-        batches.push({ tier, claudeType: ctype, reuseClaudeAgent: reuse, ...(ra ? { rufloAgent: ra } : {}), tasks: grp.map(x => ({ id: x.id, score: x.score, why: x.why })) });
+        batches.push({ tier, claudeType: ctype, ...(POLICY.effort?.[tier] ? { effort: POLICY.effort[tier] } : {}), reuseClaudeAgent: reuse, ...(ra ? { rufloAgent: ra } : {}), tasks: grp.map(x => ({ id: x.id, score: x.score, why: x.why })) });
       }
     }
     saveSes(ses); console.log(JSON.stringify({ batches, agents: batches.filter(b => b.tier !== 'direct').length, direct: direct.length, ruflo_calls: calls, cache_hits: hits }));
