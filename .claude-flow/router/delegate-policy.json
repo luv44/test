@@ -1,0 +1,9 @@
+{
+  "_note": "Ruflo complexity score -> executor. direct = current session, no subagent. Opus is rare; escalation is the safety net.",
+  "thresholds": { "direct_below": 0.20, "haiku_below": 0.25, "opus_from": 0.60 },
+  "learning": { "min_observations": 4, "bump_up_below_mean": 0.35, "bump_down_above_mean": 0.80 },
+  "batching": { "max_tasks_per_agent": 4, "max_reuses_per_agent": 4 },
+  "effort": { "haiku": "low", "sonnet": "medium", "opus": "high" },
+  "economy": { "register_swarm": false, "memory_on_success": false, "route_cache_hours": 24 },
+  "ruflo": "ruflo@3.88.0"
+}
