@@ -1,0 +1,7 @@
+# Ruflo runtime state: local only (may contain task text / memory). Never commit.
+.swarm/
+.claude-flow/*
+!.claude-flow/router/
+.claude-flow/router/*
+!.claude-flow/router/delegate-policy.json
+!.claude-flow/router/learning-seed.json
