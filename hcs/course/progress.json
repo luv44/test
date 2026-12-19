@@ -1,0 +1,352 @@
+{
+ "c01": {
+  "volume": "V01",
+  "written": true,
+  "answers": true,
+  "words": 2991,
+  "verification": "Checked by grep against sources/text/constitution.txt (official text 'As on 1st May, 2024', amendments up to 106th Act 2023): Preamble wording and the 42nd-Amendment footnote (Socialist, Secular, integrity); date 26 Nov 1949 in Preamble; Art 394 (commencement, 26 Jan 1950) and Art 395 (repeals); Arts 12, 13, 14, 15(4)-(6), 16, 17, 18, 19(1) (sub-clause (f) omitted by 44th Amdt, w.e.f. 20-6-1979), 20, 21, 21A (86th Amdt 2002, w.e.f. 1-4-2010), 22, 23, 24, 25, 29, 30, 31A, 31B, 31C, 32 (five writs), 36-51 incl. 39A, 43A, 48A (42nd Amdt 1976), 45 (substituted by 86th), 51A (11 duties; (k) added by 86th Amdt), 300A (44th Amdt), 368 (clauses 1-5, special majority, ratification by half the States, footnote that cl (4)/(5) were declared invalid in Minerva Mills 1980); list of 12 Schedules; Parts list; 52nd Amdt (Tenth Schedule, 1985), 61st (voting age 18), 73rd/74th, 97th, 101st, 103rd (10% EWS), 104th, 105th, 106th amendments as shown in footnotes. UNVERIFIED model knowledge (marked with the warning sign where uncertain): Constituent Assembly dates, committee names and chairs, sources borrowed from other countries, case names and years other than Minerva Mills, the classification of DPSPs, and historical background. No current-affairs claims."
+ },
+ "c02": {
+  "volume": "V01",
+  "written": true,
+  "answers": true,
+  "words": 2872,
+  "verification": "Checked by grep against sources/text/constitution.txt (official text 'As on 1st May, 2024', amendments up to 106th Act 2023): Art 1, 3 (and 4(2)), 169(3); Arts 245, 246, 246A (101st Amdt), 248, 249 (2/3 of Council of States present and voting, 1 year), 250 (six months after Emergency), 252, 253, 254, 256, 257, 262, 263, 268, 269A, 270, 275, 279A (GST Council, three-fourths weighted votes), 280 (Finance Commission: Chairman + four members, every fifth year), 282, 293, 301, 355, 356 (two months / six months / three years), 371A, 371J; Part IX: Arts 243, 243A, 243B(1)-(2) (20 lakh), 243C, 243D (reservation, one-third women, offices of Chairpersons), 243E (5 years, election within 6 months), 243G, 243I (State Finance Commission every fifth year), 243K (State Election Commission); Part IXA: Arts 243Q (three types), 243R, 243S (ward committees, 3 lakh), 243T, 243U, 243ZD, 243ZE (metropolitan area 10 lakh); Part IXB (97th Amdt); counts of entries in the Eleventh (29) and Twelfth (18) Schedules; effective dates of 73rd (24-4-1993) and 74th (1-6-1993) Amendments from footnotes. UNVERIFIED model knowledge (marked with the warning sign where uncertain): Sarkaria/Punchhi commissions, Zonal Councils, Inter-State Council founding year, PESA, Haryana Panchayati Raj law details, court cases, committee names (Balwant Rai Mehta, Ashok Mehta), the number of Union/State/Concurrent List entries (not counted), all history. No current-affairs/latest-figure claims; check current figures yourself."
+ },
+ "c03": {
+  "volume": "V01",
+  "written": true,
+  "answers": true,
+  "words": 2992,
+  "verification": "Checked by grep against sources/text/constitution.txt (official text as on 1 May 2024, amendments up to 106th Act 2023): Arts 79-85, 87, 89, 93, 94, 99-105, 107-118, 120, 122, 123; State: Arts 164(1A), 168-174, 197, 198, 200, 202, 212, 213, 75(1A); Tenth Schedule paras 1-8 incl. footnote on Kihoto Hollohon (para 7 invalid); numbers (530+20, 238+12, ages 25/30, 14 days, 1/10 quorum, 6 weeks, 15%/12, 3+1 months) and amendment dates read from footnotes. UNVERIFIED model knowledge (marked with the warning sign where uncertain): parliamentary committees and procedures not in the Constitution (Question Hour, cut motions, sessions), Haryana Vidhan Sabha size, any case other than Kihoto Hollohon. No current-affairs claims."
+ },
+ "c04": {
+  "volume": "V01",
+  "written": true,
+  "answers": true,
+  "words": 2997,
+  "verification": "Checked by grep against sources/text/constitution.txt (official text as on 1 May 2024, amendments up to 106th Act 2023): Arts 50, 52-56, 58, 61, 62, 63-67, 71, 72, 74 (42nd/44th Amdt from footnotes), 75, 76, 77(3), 78; 124 (33 judges per 2019 Act footnote; age 65; qualifications; removal), 124A and the footnote that NJAC was struck down on 16-10-2015, 129, 131-137, 141-143; 153-158, 161, 163-165, 200, 213; 214, 217 (age 62), 226, 227, 233, 235; 312, 323A, 323B; Emergency Arts 352, 355, 356, 360. UNVERIFIED model knowledge (marked with the warning sign where uncertain): ministries/departments structure, categories of ministers, pressure-group typology, Collegium and case names, tribunal/Lok Adalat/Consumer/Gram Nyayalaya Acts, Haryana institutions. No current-affairs claims."
+ },
+ "c05": {
+  "volume": "V01",
+  "written": true,
+  "answers": true,
+  "words": 2838,
+  "verification": "Checked by grep against sources/text/constitution.txt (official text as on 1 May 2024, amendments up to 106th Act 2023): Arts 71, 76, 82, 148-151, 165, 243I, 243K, 279A, 280, 315-320, 323, 324 (CEC removal like SC judge; other ECs only on CEC recommendation), 326 (age 18, 61st Amdt), 327-329, 338, 338A, 338B (102nd Amdt), 340, 342A, 344, 350B; 89th Amdt footnote (2003). NOT in the Constitution, hence UNVERIFIED model knowledge (marked with the warning sign where uncertain): Representation of the People Acts 1950/1951 (all provisions, sections, cases), statutory bodies and their Acts, NITI Aayog, CAG term by statute, Haryana bodies, all comparative-constitution content. No current-affairs claims; appointment-law details change, so check current law."
+ },
+ "c06": {
+  "volume": "V02",
+  "written": true,
+  "answers": true,
+  "words": 2670,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking"
+ },
+ "c07": {
+  "volume": "V02",
+  "written": true,
+  "answers": true,
+  "words": 2311,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking"
+ },
+ "c08": {
+  "volume": "V02",
+  "written": true,
+  "answers": true,
+  "words": 2096,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking"
+ },
+ "c09": {
+  "volume": "V02",
+  "written": true,
+  "answers": true,
+  "words": 2172,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Article 3 and Article 343 titles grep-checked against sources/text/constitution.txt"
+ },
+ "c10": {
+  "volume": "V02",
+  "written": true,
+  "answers": true,
+  "words": 2041,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking"
+ },
+ "c11": {
+  "volume": "V03",
+  "written": true,
+  "answers": true,
+  "words": 2261,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking"
+ },
+ "c12": {
+  "volume": "V03",
+  "written": true,
+  "answers": true,
+  "words": 2669,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Constitutional article numbers (17, 25, 44, 46, preamble word Secular) grep-checked against sources/text/constitution.txt; other constitutional/amendment details not individually checked"
+ },
+ "c13": {
+  "volume": "V04",
+  "written": true,
+  "answers": true,
+  "words": 4166,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. No statistics used; only concepts and well-known definitions."
+ },
+ "c14": {
+  "volume": "V04",
+  "written": true,
+  "answers": true,
+  "words": 3537,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. No production/reserve statistics used."
+ },
+ "c15": {
+  "volume": "V04",
+  "written": true,
+  "answers": true,
+  "words": 2995,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. No census/production figures used; all numbers must be taken from latest official sources (check current figure)."
+ },
+ "c16": {
+  "volume": "V05",
+  "written": true,
+  "answers": true,
+  "words": 3089,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Numerical examples are made-up illustrations and were checked by running Python (see course notes). No current statistics used: check current figure."
+ },
+ "c17": {
+  "volume": "V05",
+  "written": true,
+  "answers": true,
+  "words": 3390,
+  "verification": "Constitution Articles 110, 112, 113, 114, 115, 117, 202, 246A, 265, 266, 267, 279A, 280 checked by grep in sources/text/constitution.txt (presence/headings and Art 112/114/266/280 opening text read). Economics concepts: UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Numerical examples checked by running Python. No current figures: check current figure."
+ },
+ "c18": {
+  "volume": "V05",
+  "written": true,
+  "answers": true,
+  "words": 3333,
+  "verification": "Constitution: Art 300A, 31-series not relied upon; Seventh Schedule List II entries 14 (Agriculture) and 18 (Land) seen in sources/text/constitution.txt; Ninth Schedule present. Economics/agri-policy concepts: UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Numerical examples checked by running Python. No current figures/scheme details: check current figure."
+ },
+ "c19": {
+  "volume": "V05",
+  "written": true,
+  "answers": true,
+  "words": 3183,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Numerical examples checked by running Python. No current figures/scheme details/targets: check current figure. Constitutional links (Art 246A, Seventh Schedule) only mentioned lightly."
+ },
+ "c20": {
+  "volume": "V06",
+  "written": true,
+  "answers": true,
+  "words": 3616,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Numerical examples (Ohm's law, speed, density, pH, temperature conversion) were recomputed with Python."
+ },
+ "c21": {
+  "volume": "V06",
+  "written": true,
+  "answers": true,
+  "words": 3120,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Only stable concepts and long-settled facts used; recent missions, schemes and figures deliberately left out or marked 'check current status'. Numeric illustration (compound growth in storage/bit arithmetic) recomputed in Python."
+ },
+ "c22": {
+  "volume": "V06",
+  "written": true,
+  "answers": true,
+  "words": 3171,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Constitutional article numbers and Act years are from model knowledge only (not grep-verified here). Numeric illustrations (10% energy rule, decibel scale, pH 5.6) recomputed in Python. No recent statistics used; 'check current figure'."
+ },
+ "c23": {
+  "volume": "V06",
+  "written": true,
+  "answers": true,
+  "words": 3242,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Act/year/agency details are from model knowledge only. Numeric illustration (earthquake magnitude scale: 10x amplitude, ~31.6x energy per unit) recomputed in Python. No recent casualty/loss figures used."
+ },
+ "c24": {
+  "volume": "V06",
+  "written": true,
+  "answers": true,
+  "words": 3573,
+  "verification": "UNVERIFIED - model knowledge, NCERT/standard text not accessible; items marked ⚠ need checking. Legal Act names/years and force mandates are from model knowledge only. Numeric illustrations (password combinations, structuring arithmetic) recomputed in Python. No recent incident figures, casualty counts or operation names used; 'check current status'."
+ },
+ "c25": {
+  "volume": "V07",
+  "written": true,
+  "answers": true,
+  "words": 3523,
+  "verification": "Constitutional articles cited (15, 16, 21A, 39, 41, 45, 46, 47, 51A(k), 243G, 338, 338A, 340) checked by grep against sources/text/constitution.txt. All other content (acts, schemes, institutions, frameworks) is UNVERIFIED - model knowledge, standard texts not accessible; items marked ⚠ need checking. Scheme names/budgets deliberately kept minimal; 'check current status' wherever facts change."
+ },
+ "c26": {
+  "volume": "V07",
+  "written": true,
+  "answers": true,
+  "words": 3505,
+  "verification": "Constitutional articles cited (21, 21A, 39, 41, 45, 47, 51A(k)) checked by grep against sources/text/constitution.txt. All other content UNVERIFIED - model knowledge, standard texts not accessible; items marked ⚠ need checking. No current statistics are given: check current figure on official sources."
+ },
+ "c27": {
+  "volume": "V07",
+  "written": true,
+  "answers": true,
+  "words": 2847,
+  "verification": "Constitutional articles cited (19(1)(a), 309, 310, 311, 312, 315, 320, 323, 243G) checked by grep against sources/text/constitution.txt. All other content (RTI Act, Lokpal, whistleblower law, e-governance, Citizen's Charter, reform ideas) UNVERIFIED - model knowledge, standard texts not accessible; items marked ⚠ need checking. Programme names/targets: check current status."
+ },
+ "c28": {
+  "volume": "V07",
+  "written": true,
+  "answers": true,
+  "words": 3074,
+  "verification": "Constitutional articles cited (Art 51, Art 253, Art 73, Art 246 not cited) checked by grep against sources/text/constitution.txt (51, 253, 73). All other content (treaties, groupings, institutions, diaspora framework) UNVERIFIED - model knowledge, standard texts not accessible; items marked ⚠ need checking. Membership lists, summits, current disputes and statistics: check current status."
+ },
+ "c29": {
+  "volume": "V08",
+  "written": true,
+  "answers": true,
+  "words": 3053,
+  "verification": "UNVERIFIED - model knowledge, standard texts not accessible. Concepts are widely established textbook ideas (ABC model of attitude, Katz functions, cognitive dissonance, Kohlberg-type stage ideas); items marked ⚠ need checking. No quotations are given; leader contributions are stated only at well-known, general level. No PYQs."
+ },
+ "c30": {
+  "volume": "V08",
+  "written": true,
+  "answers": true,
+  "words": 2990,
+  "verification": "UNVERIFIED - model knowledge, standard texts not accessible. Thinkers' ideas are given only at the widely known, textbook level (e.g. Kant's categorical imperative, Mill's utilitarianism, Rawls's veil of ignorance, Aristotle's virtue/mean, Goleman's EI components); no quotations; dates/titles of works and finer attributions marked ⚠ need checking and kept out of MCQs. No PYQs."
+ },
+ "c31": {
+  "volume": "V08",
+  "written": true,
+  "answers": true,
+  "words": 2964,
+  "verification": "Constitutional articles cited (19(1)(a), 148, 149, 151, 266, 311) checked by grep against sources/text/constitution.txt. RTI Act, Prevention of Corruption Act, Lokpal, Whistle Blowers Act, conduct rules, Nolan principles etc. are UNVERIFIED - model knowledge, standard texts not accessible; section numbers/years/amendments marked ⚠ need checking and kept out of MCQs. No quotations; no PYQs."
+ },
+ "c32": {
+  "volume": "V08",
+  "written": true,
+  "answers": true,
+  "words": 3985,
+  "verification": "UNVERIFIED - model knowledge, standard texts not accessible. All five case studies below are GENERATED hypotheticals created for practice: they are NOT PYQs, NOT real events and involve no real persons or places. Any law named (e.g. conduct rules, RTI, Prevention of Corruption Act, Disaster Management Act, IPC/CrPC-type provisions) is referred to generically; ⚠ check section numbers and current names before quoting. No PYQs."
+ },
+ "c33": {
+  "volume": "V09",
+  "written": true,
+  "answers": true,
+  "words": 3636,
+  "verification": "UNVERIFIED - model knowledge; official Haryana sources not accessible. Only broad, well-known facts are stated (formation 1 Nov 1966, Chandigarh, major historical sites, general culture). Items marked ⚠ need checking. All numbers/schemes deliberately left for the student's fill-in checklist."
+ },
+ "c34": {
+  "volume": "V09",
+  "written": true,
+  "answers": true,
+  "words": 3312,
+  "verification": "UNVERIFIED - model knowledge; official Haryana sources not accessible. Only broad geography and general economic character are stated. All numbers (districts, population, GSDP, literacy, budgets, schemes) are intentionally left blank for the student to fill from official sources. Items marked ⚠ need checking."
+ },
+ "c35": {
+  "volume": "V09",
+  "written": true,
+  "answers": true,
+  "words": 2720,
+  "verification": "UNVERIFIED - model knowledge; official Haryana sources not accessible. Article numbers 231, 243-I, 262, 312, 315 were grep-checked against sources/text/constitution.txt (titles match); other article/part numbers should still be cross-checked; Haryana-specific laws, schemes, institutions and figures are NOT stated and are left as a fill-in checklist. Items marked ⚠ need checking."
+ },
+ "c36": {
+  "volume": "V10",
+  "written": true,
+  "answers": true,
+  "words": 2227,
+  "verification": "Arithmetic verified by Python execution in this session; method content is model knowledge"
+ },
+ "c37": {
+  "volume": "V10",
+  "written": true,
+  "answers": true,
+  "words": 2056,
+  "verification": "Arithmetic verified by Python execution in this session; method content is model knowledge"
+ },
+ "c38": {
+  "volume": "V10",
+  "written": true,
+  "answers": true,
+  "words": 2197,
+  "verification": "Arithmetic verified by Python execution in this session; method content is model knowledge"
+ },
+ "c39": {
+  "volume": "V10",
+  "written": true,
+  "answers": true,
+  "words": 2250,
+  "verification": "Arithmetic verified by Python execution in this session; method content is model knowledge"
+ },
+ "c40": {
+  "volume": "V11",
+  "written": true,
+  "answers": true,
+  "words": 2570,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c41": {
+  "volume": "V11",
+  "written": true,
+  "answers": true,
+  "words": 2660,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c42": {
+  "volume": "V11",
+  "written": true,
+  "answers": true,
+  "words": 2255,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c43": {
+  "volume": "V12",
+  "written": true,
+  "answers": true,
+  "words": 3760,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c44": {
+  "volume": "V12",
+  "written": true,
+  "answers": true,
+  "words": 4026,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c45": {
+  "volume": "V12",
+  "written": true,
+  "answers": true,
+  "words": 1990,
+  "verification": "UNVERIFIED - model knowledge; standard grammar texts not accessible; items double-checked internally"
+ },
+ "c46": {
+  "volume": "V13",
+  "written": true,
+  "answers": true,
+  "words": 2672,
+  "verification": "UNVERIFIED - model knowledge; official Haryana sources not accessible. This chapter teaches a METHOD and static background lists only. It makes NO claims about recent events: the author's knowledge may be outdated. Items marked ⚠ need checking."
+ },
+ "c47": {
+  "volume": "V13",
+  "written": true,
+  "answers": true,
+  "words": 3035,
+  "verification": "UNVERIFIED - model knowledge; official Haryana sources not accessible. Interview format, board composition and rules must be confirmed from the official HPSC advertisement/rules. The 75-mark figure is taken from the verified syllabus item. The profile template is generic; no personal details are invented. Items marked ⚠ need checking."
+ },
+ "p01": {
+  "volume": "V14",
+  "written": false,
+  "answers": false,
+  "words": 0,
+  "verification": ""
+ },
+ "p02": {
+  "volume": "V14",
+  "written": false,
+  "answers": false,
+  "words": 0,
+  "verification": ""
+ },
+ "p03": {
+  "volume": "V14",
+  "written": false,
+  "answers": false,
+  "words": 0,
+  "verification": ""
+ }
+}

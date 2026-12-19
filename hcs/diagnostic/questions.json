@@ -1,0 +1,22 @@
+[
+{"id":"D01","t":"Polity","s":"GS","q":"Who was the Chairman of the Drafting Committee of the Constituent Assembly?","o":["Rajendra Prasad","B. R. Ambedkar","J. L. Nehru","Sardar Patel"],"a":1},
+{"id":"D02","t":"Polity","s":"GS","q":"Fundamental Duties were added to the Constitution by which Amendment?","o":["24th","42nd","44th","73rd"],"a":1},
+{"id":"D03","t":"Polity","s":"GS","q":"Article 21 deals with:","o":["Right to equality","Freedom of speech","Protection of life and personal liberty","Right to education"],"a":2},
+{"id":"D04","t":"Polity","s":"GS","q":"The writ meaning 'to have the body' is:","o":["Mandamus","Certiorari","Quo Warranto","Habeas Corpus"],"a":3},
+{"id":"D05","t":"Polity","s":"GS","q":"The Finance Commission is provided for under Article:","o":["112","148","266","280"],"a":3},
+{"id":"D06","t":"History","s":"GS","q":"The Battle of Plassey was fought in:","o":["1757","1764","1857","1699"],"a":0},
+{"id":"D07","t":"History","s":"GS","q":"The Quit India Movement began in:","o":["1930","1942","1920","1946"],"a":1},
+{"id":"D08","t":"History","s":"GS","q":"The First Battle of Panipat (1526) was fought between Babur and:","o":["Hemu","Ibrahim Lodi","Akbar","Sher Shah"],"a":1},
+{"id":"D09","t":"Geography","s":"GS","q":"Highest peak of Peninsular India is:","o":["Anamudi","Doddabetta","Mahendragiri","Dhupgarh"],"a":0},
+{"id":"D10","t":"Geography","s":"GS","q":"The Tropic of Cancer passes through how many Indian states?","o":["6","8","10","12"],"a":1},
+{"id":"D11","t":"Economy","s":"GS","q":"The Reserve Bank of India was established in:","o":["1935","1947","1949","1969"],"a":0},
+{"id":"D12","t":"Science","s":"GS","q":"Deficiency of which vitamin causes scurvy?","o":["A","B12","C","D"],"a":2},
+{"id":"D13","t":"Haryana GK","s":"GS","q":"Haryana was formed as a separate state on:","o":["15 Aug 1947","1 Nov 1966","26 Jan 1950","1 Nov 1956"],"a":1},
+{"id":"D14","t":"Haryana GK","s":"GS","q":"The Indus Valley site Rakhigarhi is in which district of Haryana?","o":["Hisar","Rohtak","Ambala","Sirsa"],"a":0},
+{"id":"D15","t":"Haryana GK","s":"GS","q":"Surajkund International Crafts Mela is held in:","o":["Faridabad","Karnal","Panipat","Rewari"],"a":0},
+{"id":"D16","t":"CSAT Maths","s":"CSAT","q":"12 workers finish a job in 15 days. How many days will 20 workers take?","o":["7","9","10","12"],"a":1},
+{"id":"D17","t":"CSAT Maths","s":"CSAT","q":"Average of 5 numbers is 24. When one is removed the average of the rest is 22. The removed number is:","o":["30","32","34","36"],"a":1},
+{"id":"D18","t":"CSAT Reasoning","s":"CSAT","q":"Series: 2, 6, 12, 20, 30, ?","o":["40","42","44","48"],"a":1},
+{"id":"D19","t":"CSAT Maths","s":"CSAT","q":"A price of 800 is increased by 25% and then reduced by 20%. Final price is:","o":["760","800","840","1000"],"a":1},
+{"id":"D20","t":"CSAT Reasoning","s":"CSAT","q":"All cats are animals. Some animals are black. Conclusion: Some cats are black.","o":["Definitely follows","Definitely does not follow","Cannot be determined from the statements","Follows only partly"],"a":2}
+]

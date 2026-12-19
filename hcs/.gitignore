@@ -1,0 +1,4 @@
+course/build/
+sources/text/
+sources/manifest.json
+__pycache__/
