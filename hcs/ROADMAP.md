@@ -1,5 +1,5 @@
 # Personalised roadmap v1 (adaptive; mastery before speed). Based on the official syllabus (7 Jan 2026) and Mains scheme (29 Dec 2025).
-Budget: ~14 h weekdays + 8 h weekend = ~22 h/week. No fixed finish dates: a phase ends only when its mastery gate passes. Exam dates/eligibility pending the advertisement.
+Budget: 2 h x 5 weekdays + 4 h x 2 weekend days = 18 h/week. No fixed finish dates: a phase ends only when its mastery gate passes. Exam dates/eligibility pending the advertisement.
 **What the official scheme implies (facts):** Mains = 6 essay-type papers; English and Hindi are language papers needing >=33% each, plus >=45% aggregate to reach the interview; interview 75; total 675. So writing quality in BOTH languages and GS answer-writing decide selection. Prelims syllabus: GS (incl. general mental ability and Haryana) + CSAT.
 **Your profile (planning assumptions, not guarantees):** Quant/CSAT at Class X level should be a strength (verify by diagnostic); the likely gaps are Hindi writing in Devnagri, English essay/precis, and humanities depth (history, culture, polity detail, ethics) plus Haryana-specific content.
 ## Phases (gate = unseen-question accuracy and writing review, not days)

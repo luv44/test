@@ -1,11 +1,11 @@
 # Day 1 — Bharat ka Samvidhan (Polity ki neev) + Mains writing start
-> Status: **UNVERIFIED** (see VERIFICATION.md)
+> Status: **PARTLY VERIFIED** — Constitution-text claims checked 2026-12-19 (see VERIFICATION.md); history/people claims not yet.
 > Generated teaching notes (not an official source). Verify any fact you plan to quote in Mains against the Constitution text / Laxmikanth before use.
 Time: weekday 2 hrs = 40 min learn · 30 min diagnostic (dashboard → Test) · 30 min mistakes review · 20 min mains answer.
 
 ## 1. Samvidhan ban kaise? (easy Hinglish)
 - Constituent Assembly ne Constitution banaya (1946–49). **Drafting Committee ke Chairman: Dr. B. R. Ambedkar.**
-- Constitution **26 Nov 1949** ko adopt hua, **26 Jan 1950** ko lagu hua (isi liye Republic Day).
+- Constitution **26 Nov 1949** ko adopt hua (Preamble ka text), **26 Jan 1950** ko lagu hua (Art. 394). Nuance: Art. 394 ke mutabik kuch articles (jaise 5–9, 60, 324, 366, 367, 379, 380, 388, 391–393) turant, yaani 26 Nov 1949 se, lagu ho gaye the.
 - **Yaad rakhne ki trick:** "26-26" → 26 Nov adopt, 26 Jan lagu.
 
 ## 2. Preamble — 5 keywords
