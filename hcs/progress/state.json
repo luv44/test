@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-19",
  "phase": "Foundational provisional study (Days 1-2); official data pending manual download",
- "day": 4,
+ "day": 5,
  "diagnostic": "not taken",
  "prelims_readiness": "unknown - no authentic data",
  "csat_readiness": "unknown",
@@ -15,5 +15,6 @@
  "holdout": "none yet",
  "review_round_3": "RESERVED for end-to-end independent verification on real HPSC data (leakage, scoring, teaching accuracy, prediction method)",
  "official_documents_received": 0,
- "software_development": "frozen except critical defects"
+ "software_development": "frozen except critical defects",
+ "notes": "Secondary info only (see sources/SOURCES.md). Official HPSC fetch: 503/reset. New 7 Jan 2026 syllabus notification is top priority."
 }

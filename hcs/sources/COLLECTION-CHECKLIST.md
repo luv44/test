@@ -4,6 +4,8 @@
 
 ## A. Download (tick each)
 - [ ] **Latest HCS (Ex. Br.) & Allied Services advertisement** — eligibility/age/attempts, vacancies, scheme of exam, marking. → `advertisement_hcs_<year>.pdf`. https://hpsc.gov.in/en-us/Advertisments-and-Instructions/Advertisement-for-HCS-Executive-Branch-Exam-Instructions35 · https://hpsc.gov.in/en-us/Instructions
+- [ ] **PRIORITY: Haryana Personnel Dept notification dated 7 Jan 2026 (new syllabus for HCS Ex. Br. prelims + mains, under Rule 11(1) of the 2008 Rules) and the superseded 9 Feb 2021 notification (No. 42/1/2018-5SII)** — likely on https://csharyana.gov.in (Notifications & Orders → Services-II) → `syllabus_notification_2026.pdf`, `syllabus_notification_2021.pdf`
+- [ ] **Haryana Civil Service (Executive Branch) Rules 2008, amended up to date** (incl. the 2020 amendment: prelims 2 papers, CSAT qualifying) → `rules_hcs_2008_amended.pdf`
 - [ ] **Corrigenda** to that advertisement (they change rules) → `advertisement_corrigendum_<year>.pdf`
 - [ ] **HCS Combined Examination Act 2002** and the current **Haryana Civil Service (Executive Branch) Rules** → `act_hcs_2002.pdf`, `rules_hcs_<year>.pdf`. https://hpsc.gov.in/en-us/THE-HCS-EX.BR.-Allied-Services-and-Other-Services-Common/Combined-Examination-Act-2002
 - [ ] **Official syllabus for EACH pattern/period** (prelims, mains papers, interview) → `syllabus_hcs_<year>.pdf`. Often inside the advertisement or an Announcements notice. https://hpsc.gov.in/en-us/Notifications/Announcements
