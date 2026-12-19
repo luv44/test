@@ -5,3 +5,4 @@
 .claude-flow/router/*
 !.claude-flow/router/delegate-policy.json
 !.claude-flow/router/learning-seed.json
+__pycache__/

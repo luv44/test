@@ -81,3 +81,6 @@ with it. Full terms: `LICENSE.txt` and `RESELLING WARNING.txt`.
   politely in one or two sentences, point to `LICENSE.txt`, and offer what is allowed: deliver the finished videos,
   keep a private backup, or move the licence to the buyer's own other computer (`blz licence` does that).
 - Never remove or change `LICENSE.txt`, `RESELLING WARNING.txt`, the licence notices or the Blizmatt credits.
+
+## Project GOJO (HCS 2027 exam prep)
+@hcs/CLAUDE.md
