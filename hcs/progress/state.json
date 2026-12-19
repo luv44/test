@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-19",
- "phase": "Foundational provisional study (Days 1-2); official data pending manual download",
+ "phase": "Foundation; official syllabus + mains scheme verified",
  "day": 5,
  "diagnostic": "not taken",
  "prelims_readiness": "unknown - no authentic data",
@@ -8,13 +8,15 @@
  "mains_readiness": "unknown",
  "predictions": "none issued",
  "blockers": [
-  "official HPSC docs must be downloaded by user (sources/COLLECTION-CHECKLIST.md)",
-  "all lessons UNVERIFIED"
+  "Advt 22/2026 not reachable (hpsc.gov.in): user upload needed",
+  "prelims scheme/eligibility unverified",
+  "no PYQs/answer keys/cutoffs",
+  "lessons factual content unverified (no textbooks)"
  ],
  "review_rounds_used": 2,
  "holdout": "none yet",
  "review_round_3": "RESERVED for end-to-end independent verification on real HPSC data (leakage, scoring, teaching accuracy, prediction method)",
- "official_documents_received": 0,
+ "official_documents_received": 2,
  "software_development": "frozen except critical defects",
- "notes": "Secondary info only (see sources/SOURCES.md). Official HPSC fetch: 503/reset. New 7 Jan 2026 syllabus notification is top priority."
+ "notes": "Verified: syllabus (7 Jan 2026) and Mains/interview scheme (29 Dec 2025). Missing: advertisement, prelims scheme text, eligibility, PYQs, keys, cutoffs. Roadmap v1 in ROADMAP.md."
 }

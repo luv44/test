@@ -19,3 +19,11 @@ Web-search snippets (search tool US-only; pages not opened; coaching/news sites 
 | Past General prelims cutoffs quoted (2021: 68.50; 2019: 130.31) | coaching sites | NOT usable: unverified, different patterns. 2025 official category cutoff: not found; "safe score" figures on sites are estimates, not data. A cutoff table seen belonged to Himachal (HPPSC), not Haryana: rejected. |
 | Government archive pointer: csharyana.gov.in (Haryana Personnel/Services) hosts the Rules and notifications | govt domain | add to checklist; may also be reachable only from India |
 **Consequence for analysis (important, honest):** exam patterns/syllabus changed (pre-2020 vs 2020 amendment vs 2026 syllabus). Compatible same-pattern years may be far fewer than 8, so backtesting will likely be REFUSED ("insufficient evidence"); you would get syllabus coverage + descriptive frequency only. We will know after the official papers and notifications are in.
+
+## Update 2026-12-19 (user-supplied official links) — OFFICIAL, RECEIVED
+| Document | Status | Evidence |
+|---|---|---|
+| Syllabus notification (Haryana Personnel Dept, Gazette 7 Jan 2026, No. 42/1/2018-5SII) | **RECEIVED + READ** | sources/official/syllabus_notification_15732.pdf, from csharyana.gov.in (host allowed by you; downloaded with curl) — 5 pages, text-extractable, English |
+| HCS (Ex. Br.) Amendment Rules 2025 (Gazette 29 Dec 2025) | **RECEIVED + READ** | sources/official/rules_amendment_15713.pdf — 4 pages; English part read (Hindi part uses a legacy font, not needed) |
+| Advertisement 22/2026 (hpsc.gov.in/Portals/0/Advt_22_2026_HCS_Ex_Br_30_01_2026_1.pdf) | **NOT RECEIVED** | curl: connection reset; WebFetch: HTTP 503. Please upload the PDF |
+Still needed: the Rules 2008 item I (prelims scheme) or the advertisement text for prelims marks/duration/negative marking/CSAT qualifying; eligibility, age, attempts; PYQs, answer keys, cutoffs. Note: origin recorded = the URLs you gave, downloaded by me over HTTPS from the csharyana.gov.in domain; Gazette content is internally consistent (dates, notification numbers).

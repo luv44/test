@@ -15,7 +15,7 @@ H = Path(__file__).resolve().parent.parent
 OFF, TXT, MAN = H/'sources/official', H/'sources/text', H/'sources/manifest.json'
 # status RECORDED = hash+URL logged; origin is NOT proven
 PAPERS, VER, HOLD = H/'sources/PAPERS.csv', H/'sources/papers_verified.json', H/'sources/holdout.json'
-OFFICIAL = ('hpsc.gov.in', 'haryana.gov.in')
+OFFICIAL = ('hpsc.gov.in', 'haryana.gov.in', 'csharyana.gov.in')
 CATS = [('answer-key', r'answer|\bkey\b'), ('cutoff', r'cut.?off|\bmarks?\b|result|merit'), ('csat', r'csat|paper.?ii|aptitude'),
         ('syllabus', r'syllabus|scheme'), ('advertisement', r'advert|notification|advt|corrigendum|\brules?\b|\bact\b'),
         ('mains', r'mains|main.?exam'), ('prelims-gs', r'prelim|general.?stud|\bgs\b|pyq|question')]

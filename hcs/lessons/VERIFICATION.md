@@ -9,3 +9,13 @@ A lesson is **VERIFIED** only after each factual claim is matched to (a) the off
 | day05 | UNVERIFIED | Not reviewed; NCERT match pending. |
 | diagnostic/questions.json | UNVERIFIED | Answers agent-reviewed (round 1), not source-verified. Generated, not PYQs. |
 | syllabus/syllabus.json | UNVERIFIED | Skeleton from model knowledge; replace from official syllabus. |
+
+## Scope check against official syllabus (Gazette 7 Jan 2026) — done 2026-12-19 (scope only; factual accuracy still needs textbook/primary-text check)
+| Lesson | Syllabus match | Priority note |
+|---|---|---|
+| day01 Polity/Constitution/Art.21/writs | In scope: Prelims Polity; Mains GS-II (Constitution, significant provisions) | high |
+| day02 Fundamental Rights; CSAT %/ratio | In scope: GS-II; CSAT basic numeracy (Class X) | high |
+| day03 Geography; CSAT reasoning | In scope: Prelims Geography (emphasis India); GS-I; CSAT logical reasoning | high |
+| day04 Economy basics; CSAT speed-time-distance | In scope: Prelims Economy; GS-III budgeting/economy; CSAT numeracy | high |
+| day05 Ancient India; CSAT % change | Prelims 'History of India' is broad; Mains GS-I stresses MODERN history (mid-18th c. onward) and culture (art, architecture, literature ancient-modern). Ancient history = lower priority; keep to culture/prelims basics | medium |
+Result: all 5 lessons are inside the official syllabus. Statuses remain UNVERIFIED for factual content until matched to the Constitution text / NCERT / standard texts.
