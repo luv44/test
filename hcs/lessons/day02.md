@@ -1,4 +1,5 @@
 # Day 2 — Fundamental Rights ka map + CSAT: Percentage & Ratio
+> Status: **UNVERIFIED** (see VERIFICATION.md)
 > PROVISIONAL foundational study (official syllabus not yet verified). Generated notes, not an official source. Verify exact article texts before Mains use.
 Time: weekday 2h = 35 min FR · 35 min CSAT · 20 min revision of Day-1 mistakes · 20 min mains answer.
 

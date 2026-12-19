@@ -1,4 +1,5 @@
 # Day 1 — Bharat ka Samvidhan (Polity ki neev) + Mains writing start
+> Status: **UNVERIFIED** (see VERIFICATION.md)
 > Generated teaching notes (not an official source). Verify any fact you plan to quote in Mains against the Constitution text / Laxmikanth before use.
 Time: weekday 2 hrs = 40 min learn · 30 min diagnostic (dashboard → Test) · 30 min mistakes review · 20 min mains answer.
 
