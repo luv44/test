@@ -1,0 +1,484 @@
+{
+ "volumes": [
+  {
+   "id": "V01",
+   "title": "Indian Polity & Constitution",
+   "chapters": [
+    {
+     "id": "c01",
+     "title": "Constitution: Making, Preamble, Features, FR, DPSP, Duties, Amendments, Basic Structure",
+     "items": [
+      5,
+      38
+     ]
+    },
+    {
+     "id": "c02",
+     "title": "Union & States, Federalism, Centre-State Relations, Finance, Panchayati Raj & Municipalities",
+     "items": [
+      5,
+      39
+     ]
+    },
+    {
+     "id": "c03",
+     "title": "Parliament & State Legislatures: Structure, Functioning, Powers, Privileges",
+     "items": [
+      42
+     ]
+    },
+    {
+     "id": "c04",
+     "title": "Executive, Judiciary, Separation of Powers & Dispute Redressal",
+     "items": [
+      40,
+      43
+     ]
+    },
+    {
+     "id": "c05",
+     "title": "Constitutional Posts & Bodies, Statutory/Regulatory Bodies, RPA, Comparative Constitutions",
+     "items": [
+      41,
+      44,
+      45,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "title": "Indian History & Culture",
+   "chapters": [
+    {
+     "id": "c06",
+     "title": "Ancient & Medieval India Essentials",
+     "items": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "c07",
+     "title": "Modern India 1750-1947: Resurgence and Rise of Nationalism",
+     "items": [
+      2,
+      26
+     ]
+    },
+    {
+     "id": "c08",
+     "title": "Freedom Struggle: Phases and Contributors",
+     "items": [
+      2,
+      27
+     ]
+    },
+    {
+     "id": "c09",
+     "title": "Post-Independence Consolidation and Reorganisation",
+     "items": [
+      28
+     ]
+    },
+    {
+     "id": "c10",
+     "title": "Indian Culture: Art, Architecture, Literature",
+     "items": [
+      4,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V03",
+   "title": "World History & Indian Society",
+   "chapters": [
+    {
+     "id": "c11",
+     "title": "World History from the 18th Century",
+     "items": [
+      29
+     ]
+    },
+    {
+     "id": "c12",
+     "title": "Indian Society: Diversity, Women, Population, Poverty, Urbanisation, Globalisation, Social Empowerment, Communalism, Regionalism, Secularism",
+     "items": [
+      30,
+      31,
+      32,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V04",
+   "title": "Geography",
+   "chapters": [
+    {
+     "id": "c13",
+     "title": "World Physical Geography and Geophysical Phenomena",
+     "items": [
+      3,
+      34,
+      36
+     ]
+    },
+    {
+     "id": "c14",
+     "title": "Indian Physical Geography, Resources and Location of Industries",
+     "items": [
+      3,
+      35
+     ]
+    },
+    {
+     "id": "c15",
+     "title": "Indian Social and Economic Geography, Agriculture",
+     "items": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V05",
+   "title": "Economy & Agriculture",
+   "chapters": [
+    {
+     "id": "c16",
+     "title": "Basic Economy: Planning, Growth, Inclusive Growth, Employment",
+     "items": [
+      6,
+      59,
+      60
+     ]
+    },
+    {
+     "id": "c17",
+     "title": "Budgeting, Public Finance, Money, Banking and Taxation",
+     "items": [
+      6,
+      61
+     ]
+    },
+    {
+     "id": "c18",
+     "title": "Agriculture: Crops, Irrigation, Marketing, Subsidies/MSP/PDS, Food Processing, Land Reforms",
+     "items": [
+      62,
+      63,
+      64,
+      65
+     ]
+    },
+    {
+     "id": "c19",
+     "title": "Liberalisation, Industry, Infrastructure and Investment Models",
+     "items": [
+      66,
+      67,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V06",
+   "title": "Science, Technology, Environment & Security",
+   "chapters": [
+    {
+     "id": "c20",
+     "title": "General Science Essentials (Physics, Chemistry, Biology)",
+     "items": [
+      0
+     ]
+    },
+    {
+     "id": "c21",
+     "title": "Science & Technology: Developments, Indigenisation, IT, Space, Robotics, Nano, Bio, IPR",
+     "items": [
+      69,
+      70,
+      71
+     ]
+    },
+    {
+     "id": "c22",
+     "title": "Environment, Ecology, Conservation, Pollution and EIA",
+     "items": [
+      72
+     ]
+    },
+    {
+     "id": "c23",
+     "title": "Disaster and Disaster Management",
+     "items": [
+      73
+     ]
+    },
+    {
+     "id": "c24",
+     "title": "Internal Security: Extremism, External Actors, Cyber, Borders, Forces",
+     "items": [
+      74,
+      75,
+      76,
+      77,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V07",
+   "title": "Governance, Social Sector & International Relations",
+   "chapters": [
+    {
+     "id": "c25",
+     "title": "Development Policies, NGOs/SHGs and Welfare Schemes",
+     "items": [
+      47,
+      48,
+      49
+     ]
+    },
+    {
+     "id": "c26",
+     "title": "Health, Education, Human Resources, Poverty and Hunger",
+     "items": [
+      50,
+      51
+     ]
+    },
+    {
+     "id": "c27",
+     "title": "Governance, E-Governance, Citizens Charters and Role of Civil Services",
+     "items": [
+      52,
+      53
+     ]
+    },
+    {
+     "id": "c28",
+     "title": "India and Neighbours, Groupings, International Institutions, Diaspora",
+     "items": [
+      54,
+      55,
+      56,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V08",
+   "title": "Ethics, Integrity & Aptitude (GS-IV)",
+   "chapters": [
+    {
+     "id": "c29",
+     "title": "Ethics and Human Interface, Human Values, Attitude",
+     "items": [
+      80,
+      81,
+      82
+     ]
+    },
+    {
+     "id": "c30",
+     "title": "Aptitude, Foundational Values, Emotional Intelligence, Moral Thinkers",
+     "items": [
+      83,
+      84,
+      85
+     ]
+    },
+    {
+     "id": "c31",
+     "title": "Public Service Values, Probity in Governance, RTI",
+     "items": [
+      86,
+      87
+     ]
+    },
+    {
+     "id": "c32",
+     "title": "Case Studies: Method and Solved Examples",
+     "items": [
+      88
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V09",
+   "title": "Haryana",
+   "chapters": [
+    {
+     "id": "c33",
+     "title": "Haryana: History, Culture, Language and Society",
+     "items": [
+      8,
+      37
+     ]
+    },
+    {
+     "id": "c34",
+     "title": "Haryana: Geography, Economy, People and Administration",
+     "items": [
+      8,
+      37,
+      79
+     ]
+    },
+    {
+     "id": "c35",
+     "title": "Haryana: Governance and Development Issues (GS-II)",
+     "items": [
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V10",
+   "title": "CSAT, Reasoning & Decision Making",
+   "chapters": [
+    {
+     "id": "c36",
+     "title": "Basic Numeracy (Class X Level)",
+     "items": [
+      13
+     ]
+    },
+    {
+     "id": "c37",
+     "title": "Data Interpretation and Data Sufficiency",
+     "items": [
+      14
+     ]
+    },
+    {
+     "id": "c38",
+     "title": "Logical Reasoning, Analytical Ability and General Mental Ability",
+     "items": [
+      7,
+      10,
+      12
+     ]
+    },
+    {
+     "id": "c39",
+     "title": "Comprehension, Decision Making, Interpersonal Skills and Communication",
+     "items": [
+      9,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V11",
+   "title": "English (Mains Paper I)",
+   "chapters": [
+    {
+     "id": "c40",
+     "title": "Precis Writing and Comprehension",
+     "items": [
+      15,
+      16
+     ]
+    },
+    {
+     "id": "c41",
+     "title": "Usage, Vocabulary, Grammar and Composition",
+     "items": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "c42",
+     "title": "English Essay Writing",
+     "items": [
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V12",
+   "title": "Hindi (Mains Paper II) - हिंदी",
+   "chapters": [
+    {
+     "id": "c43",
+     "title": "अनुवाद, पत्र-लेखन और संक्षेपण",
+     "items": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "c44",
+     "title": "गद्यांश-पद्यांश व्याख्या, मुहावरे और वाक्य-शुद्धि",
+     "items": [
+      22,
+      23
+     ]
+    },
+    {
+     "id": "c45",
+     "title": "हिंदी निबंध-लेखन",
+     "items": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V13",
+   "title": "Current Affairs & Interview",
+   "chapters": [
+    {
+     "id": "c46",
+     "title": "Current Affairs: Method, Static Background and Tracking System",
+     "items": [
+      1
+     ]
+    },
+    {
+     "id": "c47",
+     "title": "Interview / Personality Test Preparation",
+     "items": [
+      89
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V14",
+   "title": "Practice: Mocks & Mains Papers",
+   "chapters": [
+    {
+     "id": "p01",
+     "title": "Prelims GS Mock Tests (generated)",
+     "items": []
+    },
+    {
+     "id": "p02",
+     "title": "CSAT Mock Tests (generated)",
+     "items": []
+    },
+    {
+     "id": "p03",
+     "title": "Mains Practice Papers with Model Answer Outlines (generated)",
+     "items": []
+    }
+   ]
+  }
+ ]
+}
