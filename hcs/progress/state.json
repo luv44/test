@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-19",
  "phase": "Foundational provisional study (Days 1-2); official data pending manual download",
- "day": 3,
+ "day": 4,
  "diagnostic": "not taken",
  "prelims_readiness": "unknown - no authentic data",
  "csat_readiness": "unknown",
@@ -12,5 +12,8 @@
   "all lessons UNVERIFIED"
  ],
  "review_rounds_used": 2,
- "holdout": "none yet"
+ "holdout": "none yet",
+ "review_round_3": "RESERVED for end-to-end independent verification on real HPSC data (leakage, scoring, teaching accuracy, prediction method)",
+ "official_documents_received": 0,
+ "software_development": "frozen except critical defects"
 }
