@@ -27,7 +27,7 @@ def front(md):
         md = m.group(2)
     return meta, md
 def pandoc(md, shift=2):
-    return subprocess.run(['pandoc', '-f', 'markdown+pipe_tables-smart', '-t', 'html5', '--wrap=none', f'--shift-heading-level-by={shift}'], input=md, capture_output=True, text=True, check=True).stdout
+    return subprocess.run(['pandoc', '-f', 'markdown+pipe_tables-smart-yaml_metadata_block', '-t', 'html5', '--wrap=none', f'--shift-heading-level-by={shift}'], input=md, capture_output=True, text=True, check=True).stdout
 def have(cid): return (C/'chapters'/f'{cid}.md').exists()
 def chapter_html(vol, ch):
     meta, body = front((C/'chapters'/f'{ch["id"]}.md').read_text(encoding='utf-8'))
